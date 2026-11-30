@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>99 SQUAD — 99SQ Studio</title>
+  <meta name="description" content="99 SQUAD (99SQ Studio) — сообщество программистов и разработчиков игр. Проекты Squadovka, Tokyo Incident и официальный лаунчер." />
+  <meta name="robots" content="index, follow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
@@ -811,7 +813,7 @@
               <text x="60" y="56" text-anchor="middle" fill="#fff" font-family="Unbounded, sans-serif" font-weight="800" font-size="22">99</text>
               <text x="60" y="78" text-anchor="middle" fill="#fff" font-family="Unbounded, sans-serif" font-weight="800" font-size="22">SQ</text>
             </svg>
-            <div style="font-size: 12px; opacity: 0.7;">Вставьте ссылку в SITE_CONFIG.images.hero</div>
+            <div style="font-size: 12px; opacity: 0.7;">Изображение hero не загрузилось</div>
           </div>
         </div>
       </div>
@@ -832,7 +834,7 @@
                 <polyline points="16 18 22 12 16 6"></polyline>
                 <polyline points="8 6 2 12 8 18"></polyline>
               </svg>
-              <span>Ссылка в SITE_CONFIG.images.programmers</span>
+              <span>Изображение programmers не загрузилось</span>
             </div>
           </div>
           <div class="card-body">
@@ -852,7 +854,7 @@
                 <circle cx="16" cy="11" r="1"></circle>
                 <circle cx="18" cy="13" r="1"></circle>
               </svg>
-              <span>Ссылка в SITE_CONFIG.images.gamedevs</span>
+              <span>Изображение gamedevs не загрузилось</span>
             </div>
           </div>
           <div class="card-body">
@@ -919,7 +921,7 @@
               <circle cx="405" cy="240" r="16"/>
             </g>
             <text x="400" y="325" text-anchor="middle" fill="#666" font-family="Inter, sans-serif" font-size="13">
-              Вставьте ссылку на картинку в SITE_CONFIG.images.sakura
+              Изображение sakura не загрузилось
             </text>
           </svg>
         </div>
@@ -957,7 +959,7 @@
         <button class="modal-close" data-close>&times;</button>
       </div>
       <p>Единый лаунчер для быстрого доступа к играм, программам и обновлениям от 99 SQUAD.</p>
-      <a href="#" data-link="launcher" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+      <a href="#" data-link="launcher" class="btn btn-primary" style="width: 100%;">
         Скачать для Windows (.exe)
       </a>
     </div>
@@ -980,19 +982,15 @@
   </div>
 
   <script>
-    /* =====================================================================
-       НАСТРОЙКИ САЙТА — ВСТАВЛЯЙТЕ ВАШИ ССЫЛКИ ПРЯМО СЮДА
-       ===================================================================== */
     const SITE_CONFIG = {
-      // Прямые ссылки на картинки (например, https://i.imgur.com/xxxx.jpg)
+      // Можно указывать прямую ссылку (https://...) ИЛИ имя файла из репозитория (например, "hero.jpg")
       images: {
-        hero: "https://i.postimg.cc/C5BprwtB/Gemini-Generated-Image-3bs4bp3bs4bp3bs4.jpg",         // Арт в шапке справа от 99 SQUAD
-        programmers: "https://t1.unipage.net/src/koc0kq.png",  // Картинка для карточки «Программисты»
-        gamedevs: "https://gb.ru/blog/wp-content/uploads/2021/10/shutterstock_645324130.jpg.webp",     // Картинка для карточки «Разработчики игр»
-        sakura: "https://img.magnific.com/premium-photo/beautiful-cherry-blossom-branch_1244100-34153.jpg?semt=ais_hybrid&w=740&q=80"        // Картинка ветки сакуры внизу
+        hero: "https://i.postimg.cc/C5BprwtB/Gemini-Generated-Image-3bs4bp3bs4bp3bs4.jpg",
+        programmers: "https://t1.unipage.net/src/koc0kq.png",
+        gamedevs: "https://gb.ru/blog/wp-content/uploads/2021/10/shutterstock_645324130.jpg.webp",
+        sakura: "https://img.magnific.com/premium-photo/beautiful-cherry-blossom-branch_1244100-34153.jpg?semt=ais_hybrid&w=740&q=80"
       },
 
-      // Ссылки на сайты и соцсети (начинайте с https://)
       links: {
         squadovka: "https://squadovka.onrender.com/",
         tokyoIncident: "https://ha1ne99sq.itch.io/tokyo-incident",
@@ -1002,27 +1000,27 @@
         youtube: "https://www.youtube.com/@Ha1ne99"
       }
     };
-    /* ===================================================================== */
 
-    // Автоматическая подстановка изображений
+    // Сразу вставляем <img> в DOM; заглушка возвращается только если ссылка реально недоступна
     document.querySelectorAll('[data-img-slot]').forEach((slot) => {
       const key = slot.dataset.imgSlot;
       const url = SITE_CONFIG.images[key]?.trim();
       if (!url) return;
 
+      const fallbackHTML = slot.innerHTML;
       const img = document.createElement('img');
-      img.src = url;
       img.alt = key;
-      img.loading = 'lazy';
-
-      // Показываем картинку только если ссылка рабочая, иначе оставляем заглушку
-      img.onload = () => {
-        slot.innerHTML = '';
-        slot.appendChild(img);
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = () => {
+        slot.innerHTML = fallbackHTML;
       };
+      img.src = url;
+
+      slot.innerHTML = '';
+      slot.appendChild(img);
     });
 
-    // Автоматическая подстановка всех ссылок
+    // Подстановка всех ссылок
     document.querySelectorAll('[data-link]').forEach((el) => {
       const key = el.dataset.link;
       const url = SITE_CONFIG.links[key]?.trim();
