@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>99 SQUAD — 99SQ Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08080a;
+      --surface: #111115;
+      --surface-hover: #17171d;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.22);
+      --text: #f4f4f6;
+      --muted: #9898a6;
+      --accent: #ffffff;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 50% at 15% 10%, rgba(255, 255, 255, 0.05), transparent 70%),
+        radial-gradient(50% 45% at 85% 30%, rgba(120, 130, 160, 0.07), transparent 70%),
+        radial-gradient(60% 50% at 50% 90%, rgba(255, 255, 255, 0.04), transparent 70%);
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 35%, black 20%, transparent 78%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Логотип 99SQ */
+    .logo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .logo-badge.large {
+      width: 88px;
+      height: 88px;
+      font-size: 24px;
+      line-height: 0.92;
+      border-width: 1.5px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Навигация */
+    .navbar-wrap {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 20px;
+    }
+
+    .navbar {
+      max-width: 1160px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 12px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(14, 14, 18, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #09090b;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero-секция */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 0 80px;
+      position: relative;
+    }
+
+    .hero-card {
+      position: relative;
+      width: 100%;
+      padding: 72px 56px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(20, 20, 26, 0.85), rgba(10, 10, 13, 0.92));
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-pill::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 12px #fff;
+    }
+
+    .hero h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #a1a1b0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-buttons .btn {
+      padding: 13px 26px;
+      font-size: 14.5px;
+    }
+
+    /* Слот под арт из шапки */
+    .hero-art {
+      position: relative;
+      height: 360px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 60% 35%, rgba(255, 255, 255, 0.12), transparent 62%),
+        #0c0c10;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-art img,
+    .card-media img,
+    .sakura-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-art-fallback {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+    }
+
+    .hero-art-fallback svg {
+      width: 120px;
+      height: 120px;
+      opacity: 0.9;
+      margin-bottom: 12px;
+    }
+
+    /* Секции */
+    section {
+      padding: 88px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 52px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Карточки двух групп */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.06),
+        transparent 55%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #16161c;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-media img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.04);
+    }
+
+    .media-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .media-placeholder.dev {
+      background: linear-gradient(135deg, #1b1a18 0%, #101014 100%);
+    }
+
+    .media-placeholder.gamedev {
+      background: linear-gradient(135deg, #0d1d2d 0%, #101018 100%);
+    }
+
+    .card-body {
+      padding: 28px;
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .card-body h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Проекты */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project-item {
+      padding: 28px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .project-item h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .project-item p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .arrow-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text);
+      transition: transform var(--transition), background var(--transition), color var(--transition);
+    }
+
+    .project-item:hover .arrow-circle {
+      background: #fff;
+      color: #000;
+      transform: rotate(45deg);
+    }
+
+    /* Манифест / Сакура */
+    .manifesto-box {
+      position: relative;
+      border-radius: 32px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #131318 0%, #0d0d11 100%);
+      overflow: hidden;
+      text-align: center;
+      padding: 72px 32px 0;
+    }
+
+    .manifesto-quote {
+      position: relative;
+      z-index: 2;
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1.25rem, 2.8vw, 1.95rem);
+      font-weight: 600;
+      line-height: 1.45;
+      max-width: 760px;
+      margin: 0 auto 48px;
+    }
+
+    .sakura-frame {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+      border-radius: 20px 20px 0 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      background: #e9e9ec;
+      aspect-ratio: 16 / 7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Футер */
+    footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      padding: 64px 0 48px;
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.6));
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Модальные окна */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: #131318;
+      border: 1px solid var(--border-hover);
+      border-radius: 24px;
+      padding: 32px;
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.15rem;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+
+    .social-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Анимация появления */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Мобильное меню */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 92px;
+      left: 20px;
+      right: 20px;
+      z-index: 99;
+      background: rgba(16, 16, 20, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 15px;
+    }
+
+    .mobile-drawer a:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 44px 28px;
+      }
+      .hero-art {
+        height: 240px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .groups-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-actions .btn-primary {
+        display: none;
+      }
+      .manifesto-box {
+        padding: 48px 20px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-ambient"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Навигация -->
+  <header class="navbar-wrap">
+    <nav class="navbar">
+      <a href="#top" class="brand">
+        <span class="logo-badge"><span>99</span><span>SQ</span></span>
+        <span>99SQ COMPANY</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#top" class="active">Главная</a></li>
+        <li><a href="#" data-link="squadovka" target="_blank" rel="noopener noreferrer">Squadovka</a></li>
+        <li><a href="#" data-link="tokyoIncident" target="_blank" rel="noopener noreferrer">Tokyo Incident</a></li>
+        <li><a href="#groups">Разработчики</a></li>
+        <li><a href="#" data-modal="socialsModal">Соцсети</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary" data-modal="launcherModal">Скачать лаунчер</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#top">Главная страница</a>
+    <a href="#" data-link="squadovka" target="_blank" rel="noopener noreferrer">Squadovka ↗</a>
+    <a href="#" data-link="tokyoIncident" target="_blank" rel="noopener noreferrer">Tokyo Incident ↗</a>
+    <a href="#groups">Разработчики сайта</a>
+    <a href="#" data-modal="socialsModal">Соц Сети</a>
+    <button class="btn btn-primary" style="margin-top: 8px;" data-modal="launcherModal">Скачать лаунчер</button>
+  </div>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card reveal">
+        <div class="hero-content">
+          <span class="hero-pill">99SQUAD STUDIO • 2026</span>
+          <h1>99 SQUAD</h1>
+          <p class="hero-desc">
+            Группа энтузиастов, создающая контент, программы, игры и много чего другого.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" data-modal="launcherModal">Скачать лаунчер</button>
+            <a href="#groups" class="btn btn-ghost">О сообществе</a>
+          </div>
+        </div>
+
+        <div class="hero-art" data-img-slot="hero">
+          <div class="hero-art-fallback">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="54" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <circle cx="60" cy="60" r="38" fill="#000" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+              <text x="60" y="56" text-anchor="middle" fill="#fff" font-family="Unbounded, sans-serif" font-weight="800" font-size="22">99</text>
+              <text x="60" y="78" text-anchor="middle" fill="#fff" font-family="Unbounded, sans-serif" font-weight="800" font-size="22">SQ</text>
+            </svg>
+            <div style="font-size: 12px; opacity: 0.7;">Вставьте ссылку в SITE_CONFIG.images.hero</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Разделение на две группы -->
+    <section id="groups">
+      <div class="section-header reveal">
+        <span class="section-tag">Структура</span>
+        <h2>Наша, так сказать, студия / сообщество — называйте как хотите — разделяется на две группы</h2>
+      </div>
+
+      <div class="groups-grid">
+        <article class="card reveal">
+          <div class="card-media" data-img-slot="programmers">
+            <div class="media-placeholder dev">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span>Ссылка в SITE_CONFIG.images.programmers</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-badge">Software & Tools</span>
+            <h3>Программисты</h3>
+            <p>Люди, пишущие программы, утилиты и другое программное обеспечение.</p>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-media" data-img-slot="gamedevs">
+            <div class="media-placeholder gamedev">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+                <line x1="6" y1="12" x2="10" y2="12"></line>
+                <line x1="8" y1="10" x2="8" y2="14"></line>
+                <circle cx="16" cy="11" r="1"></circle>
+                <circle cx="18" cy="13" r="1"></circle>
+              </svg>
+              <span>Ссылка в SITE_CONFIG.images.gamedevs</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-badge">Game Development</span>
+            <h3>Разработчики игр</h3>
+            <p>Люди, которые занимаются созданием и разработкой игр.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Проекты -->
+    <section id="projects" style="padding-top: 24px;">
+      <div class="section-header reveal">
+        <span class="section-tag">Проекты</span>
+        <h2>Актуальные разработки</h2>
+      </div>
+
+      <div class="projects-grid">
+        <a href="#" data-link="squadovka" target="_blank" rel="noopener noreferrer" class="card project-item reveal">
+          <div>
+            <span class="card-badge">Проект 01</span>
+            <h3>Squadovka</h3>
+            <p>Официальный сайт проекта Squadovka — переходите, чтобы узнать подробности и обновления.</p>
+          </div>
+          <span class="arrow-circle">↗</span>
+        </a>
+
+        <a href="#" data-link="tokyoIncident" target="_blank" rel="noopener noreferrer" class="card project-item reveal">
+          <div>
+            <span class="card-badge">Проект 02</span>
+            <h3>Tokyo Incident</h3>
+            <p>Игровой проект от участников 99 SQUAD. Материалы, новости разработки и доступ через лаунчер.</p>
+          </div>
+          <span class="arrow-circle">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Манифест / Сакура -->
+    <section>
+      <div class="manifesto-box reveal">
+        <p class="manifesto-quote">
+          «Каждый из нас формирует это общество, каждый из нас делает это целым.»
+        </p>
+
+        <div class="sakura-frame" data-img-slot="sakura">
+          <svg viewBox="0 0 800 350" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="350" fill="#efefef"/>
+            <g opacity="0.22" fill="#999">
+              <circle cx="140" cy="100" r="85"/>
+              <circle cx="230" cy="70" r="65"/>
+              <circle cx="80" cy="160" r="70"/>
+            </g>
+            <path d="M-10 270 Q 180 245, 310 195 T 570 115" stroke="#555" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <path d="M250 218 Q 330 235, 420 275" stroke="#666" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M370 170 Q 410 120, 440 75" stroke="#666" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <g fill="#fff" stroke="#777" stroke-width="1.5">
+              <circle cx="315" cy="185" r="18"/>
+              <circle cx="355" cy="160" r="22"/>
+              <circle cx="430" cy="140" r="24"/>
+              <circle cx="480" cy="115" r="20"/>
+              <circle cx="535" cy="128" r="17"/>
+              <circle cx="405" cy="240" r="16"/>
+            </g>
+            <text x="400" y="325" text-anchor="middle" fill="#666" font-family="Inter, sans-serif" font-size="13">
+              Вставьте ссылку на картинку в SITE_CONFIG.images.sakura
+            </text>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="logo-badge large">
+        <span>99</span>
+        <span>SQ</span>
+      </div>
+      <div class="footer-meta">
+        <span>99SQUAD STUDIO</span>
+        <span>2026 YEAR</span>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Главная</a>
+        <a href="#" data-link="squadovka" target="_blank" rel="noopener noreferrer">Squadovka</a>
+        <a href="#" data-link="tokyoIncident" target="_blank" rel="noopener noreferrer">Tokyo Incident</a>
+        <a href="#groups">Разработчики</a>
+        <a href="#" data-modal="launcherModal">Лаунчер</a>
+        <a href="#" data-modal="socialsModal">Соцсети</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модалка лаунчера -->
+  <div class="modal-backdrop" id="launcherModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>99SQ Launcher</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <p>Единый лаунчер для быстрого доступа к играм, программам и обновлениям от 99 SQUAD.</p>
+      <a href="#" data-link="launcher" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+        Скачать для Windows (.exe)
+      </a>
+    </div>
+  </div>
+
+  <!-- Модалка соцсетей -->
+  <div class="modal-backdrop" id="socialsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Соцсети 99 SQUAD</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <p>Подписывайтесь, чтобы следить за разработкой проектов и обновлениями студии.</p>
+      <div class="social-list">
+        <a href="#" data-link="telegram" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Telegram</a>
+        <a href="#" data-link="discord" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Discord</a>
+        <a href="#" data-link="youtube" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       НАСТРОЙКИ САЙТА — ВСТАВЛЯЙТЕ ВАШИ ССЫЛКИ ПРЯМО СЮДА
+       ===================================================================== */
+    const SITE_CONFIG = {
+      // Прямые ссылки на картинки (например, https://i.imgur.com/xxxx.jpg)
+      images: {
+        hero: "https://i.postimg.cc/C5BprwtB/Gemini-Generated-Image-3bs4bp3bs4bp3bs4.jpg",         // Арт в шапке справа от 99 SQUAD
+        programmers: "https://t1.unipage.net/src/koc0kq.png",  // Картинка для карточки «Программисты»
+        gamedevs: "https://gb.ru/blog/wp-content/uploads/2021/10/shutterstock_645324130.jpg.webp",     // Картинка для карточки «Разработчики игр»
+        sakura: "https://img.magnific.com/premium-photo/beautiful-cherry-blossom-branch_1244100-34153.jpg?semt=ais_hybrid&w=740&q=80"        // Картинка ветки сакуры внизу
+      },
+
+      // Ссылки на сайты и соцсети (начинайте с https://)
+      links: {
+        squadovka: "https://squadovka.onrender.com/",
+        tokyoIncident: "https://ha1ne99sq.itch.io/tokyo-incident",
+        launcher: "https://sites.google.com/view/99sq-www/скачать-лаунчер",
+        telegram: "https://t.me/deveddevedsquad",
+        discord: "https://discord.gg/wpga5X8v9",
+        youtube: "https://www.youtube.com/@Ha1ne99"
+      }
+    };
+    /* ===================================================================== */
+
+    // Автоматическая подстановка изображений
+    document.querySelectorAll('[data-img-slot]').forEach((slot) => {
+      const key = slot.dataset.imgSlot;
+      const url = SITE_CONFIG.images[key]?.trim();
+      if (!url) return;
+
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = key;
+      img.loading = 'lazy';
+
+      // Показываем картинку только если ссылка рабочая, иначе оставляем заглушку
+      img.onload = () => {
+        slot.innerHTML = '';
+        slot.appendChild(img);
+      };
+    });
+
+    // Автоматическая подстановка всех ссылок
+    document.querySelectorAll('[data-link]').forEach((el) => {
+      const key = el.dataset.link;
+      const url = SITE_CONFIG.links[key]?.trim();
+      if (url) {
+        el.href = url;
+      } else {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          alert(`Ссылка для "${key}" ещё не указана в SITE_CONFIG.`);
+        });
+      }
+    });
+
+    // Плавное появление элементов при прокрутке
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Подсветка карточек вслед за курсором
+    document.querySelectorAll('.card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Мобильное меню
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    menuToggle.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('open');
+    });
+    mobileDrawer.querySelectorAll('a, button').forEach((el) => {
+      el.addEventListener('click', () => mobileDrawer.classList.remove('open'));
+    });
+
+    // Модальные окна
+    document.querySelectorAll('[data-modal]').forEach((trigger) => {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        const modal = document.getElementById(trigger.dataset.modal);
+        if (modal) modal.classList.add('open');
+      });
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop || e.target.hasAttribute('data-close')) {
+          backdrop.classList.remove('open');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
