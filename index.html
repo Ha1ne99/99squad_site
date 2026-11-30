@@ -91,6 +91,78 @@
       padding: 0 24px;
     }
 
+    /* Новогодние гирлянды */
+    .garland-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      z-index: 115;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .garland-inline {
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 36px;
+      z-index: 6;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .garland-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bulb-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bulbTwinkle var(--dur, 2.4s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes bulbTwinkle {
+      0% {
+        opacity: 0.45;
+        filter: drop-shadow(0 0 2px currentColor);
+      }
+      100% {
+        opacity: 1;
+        filter: drop-shadow(0 0 9px currentColor) drop-shadow(0 0 16px currentColor);
+      }
+    }
+
+    /* Снежные шапки на кнопках */
+    .has-snow {
+      position: relative;
+      overflow: visible;
+    }
+
+    .has-snow::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 10px;
+      right: 10px;
+      height: 13px;
+      pointer-events: none;
+      z-index: 3;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 22' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23cfe9ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2,14 C2,6 16,2 30,5 C40,7 48,1 66,2 C84,3 92,8 106,5 C120,2 138,1 150,7 C157,10 159,13 158,15 C154,18 145,12 136,16 C128,19 122,12 110,14 C98,16 92,20 82,15 C72,11 62,19 52,15 C42,11 32,18 22,14 C14,11 6,18 2,14 Z' fill='url(%23g)'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      filter: drop-shadow(0 2px 3px rgba(4, 10, 22, 0.45));
+    }
+
+    .has-snow.snow-alt::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 22' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23d8efff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3,13 C8,4 28,1 46,6 C58,9 72,2 90,3 C108,4 118,9 134,5 C146,2 156,7 158,13 C156,17 146,16 138,13 C128,10 118,19 106,15 C94,11 82,17 70,14 C56,11 46,20 34,15 C22,10 10,17 3,13 Z' fill='url(%23g2)'/%3E%3C/svg%3E");
+    }
+
     /* Шапки Санта-Клауса */
     .santa-hat {
       position: absolute;
@@ -226,7 +298,7 @@
     /* Навигация */
     .navbar-wrap {
       position: fixed;
-      top: 18px;
+      top: 28px;
       left: 0;
       right: 0;
       z-index: 100;
@@ -431,7 +503,7 @@
       min-height: 92vh;
       display: flex;
       align-items: center;
-      padding: 140px 0 80px;
+      padding: 152px 0 80px;
       position: relative;
     }
 
@@ -491,13 +563,13 @@
       font-size: clamp(1rem, 1.8vw, 1.18rem);
       color: var(--muted);
       max-width: 520px;
-      margin-bottom: 36px;
+      margin-bottom: 38px;
     }
 
     .hero-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
     .hero-buttons .btn {
@@ -742,7 +814,7 @@
       border: 1.5px solid rgba(186, 230, 253, 0.22);
       background: linear-gradient(180deg, rgba(16, 25, 42, 0.88) 0%, rgba(9, 14, 26, 0.94) 100%);
       text-align: center;
-      padding: 84px 56px 64px;
+      padding: 96px 56px 64px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(224, 242, 254, 0.14);
     }
 
@@ -938,7 +1010,7 @@
 
     .social-list {
       display: grid;
-      gap: 10px;
+      gap: 14px;
     }
 
     /* Анимация появления */
@@ -957,7 +1029,7 @@
     .mobile-drawer {
       display: none;
       position: fixed;
-      top: 92px;
+      top: 102px;
       left: 20px;
       right: 20px;
       z-index: 99;
@@ -1027,7 +1099,7 @@
         height: 240px;
       }
       .manifesto-box {
-        padding: 64px 28px 44px;
+        padding: 76px 28px 44px;
       }
       .snowman-groups,
       .snowman-projects {
@@ -1044,8 +1116,12 @@
         display: none;
       }
       .manifesto-box {
-        padding: 52px 18px 28px;
+        padding: 64px 18px 28px;
         border-radius: 26px;
+      }
+      .garland-inline {
+        left: 12px;
+        right: 12px;
       }
       .sakura-frame {
         min-height: 220px;
@@ -1112,25 +1188,19 @@
 
       <!-- Снеговик с красным шарфом и шапкой Санты -->
       <symbol id="icon-snowman-red" viewBox="0 0 120 140">
-        <!-- Ветки-ручки -->
         <path d="M34 80 L10 66 M18 71 L14 60 M86 80 L110 66 M102 71 L106 60" stroke="#7c5032" stroke-width="4.5" stroke-linecap="round"/>
-        <!-- Тело -->
         <circle cx="60" cy="108" r="28" fill="url(#snowBody)"/>
         <circle cx="60" cy="74" r="21" fill="url(#snowBody)"/>
         <circle cx="60" cy="44" r="16" fill="url(#snowBody)"/>
-        <!-- Пуговицы -->
         <circle cx="60" cy="70" r="2.6" fill="#0f172a"/>
         <circle cx="60" cy="80" r="2.6" fill="#0f172a"/>
         <circle cx="60" cy="100" r="2.8" fill="#0f172a"/>
-        <!-- Шарф -->
         <rect x="42" y="55" width="36" height="8.5" rx="4" fill="url(#scarfRed)"/>
         <path d="M68 62 L75 82 L65 84 L61 62 Z" fill="url(#scarfRed)"/>
-        <!-- Лицо -->
         <circle cx="54" cy="41" r="2.3" fill="#0f172a"/>
         <circle cx="66" cy="41" r="2.3" fill="#0f172a"/>
         <polygon points="60,44 74,47 60,50" fill="#fb923c"/>
         <path d="M54 50 Q60 54 66 50" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-        <!-- Шапка Санты на снеговике -->
         <path d="M44 33 C47 16, 65 8, 82 18 C75 22, 77 28, 84 31 C76 34, 73 36, 74 37 Z" fill="url(#santaRed)"/>
         <circle cx="85" cy="31" r="4.8" fill="#ffffff"/>
         <rect x="41" y="30" width="38" height="8" rx="4" fill="#ffffff"/>
@@ -1138,25 +1208,19 @@
 
       <!-- Снеговик с голубым шарфом и цилиндром -->
       <symbol id="icon-snowman-blue" viewBox="0 0 120 140">
-        <!-- Ветки-ручки -->
         <path d="M34 80 L12 72 M18 74 L12 65 M86 80 L108 62 M100 69 L106 58" stroke="#7c5032" stroke-width="4.5" stroke-linecap="round"/>
-        <!-- Тело -->
         <circle cx="60" cy="108" r="28" fill="url(#snowBody)"/>
         <circle cx="60" cy="74" r="21" fill="url(#snowBody)"/>
         <circle cx="60" cy="44" r="16" fill="url(#snowBody)"/>
-        <!-- Пуговицы -->
         <circle cx="60" cy="72" r="2.6" fill="#0f172a"/>
         <circle cx="60" cy="82" r="2.6" fill="#0f172a"/>
         <circle cx="60" cy="102" r="2.8" fill="#0f172a"/>
-        <!-- Шарф -->
         <rect x="42" y="55" width="36" height="8.5" rx="4" fill="url(#scarfBlue)"/>
         <path d="M48 62 L42 82 L51 84 L55 62 Z" fill="url(#scarfBlue)"/>
-        <!-- Лицо -->
         <circle cx="54" cy="41" r="2.3" fill="#0f172a"/>
         <circle cx="66" cy="41" r="2.3" fill="#0f172a"/>
         <polygon points="60,44 46,47 60,50" fill="#fb923c"/>
         <path d="M54 50 Q60 54 66 50" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-        <!-- Шляпа-цилиндр со снежной лентой -->
         <rect x="38" y="27" width="44" height="6" rx="3" fill="#1e293b"/>
         <rect x="46" y="8" width="28" height="21" rx="4" fill="#1e293b"/>
         <rect x="46" y="22" width="28" height="5" fill="#38bdf8"/>
@@ -1167,6 +1231,9 @@
   <div class="bg-ambient"></div>
   <div class="bg-grid"></div>
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Верхняя гирлянда -->
+  <div class="garland-top" id="topGarland" aria-hidden="true"></div>
 
   <!-- Навигация -->
   <header class="navbar-wrap">
@@ -1204,7 +1271,7 @@
           </div>
         </div>
 
-        <button class="btn btn-primary" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+        <button class="btn btn-primary has-snow" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
         <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -1223,7 +1290,7 @@
     <a href="#" data-link="tokyoIncident" target="_blank" rel="noopener noreferrer">Tokyo Incident ↗</a>
     <a href="#groups" data-i18n="mobDevs">Разработчики сайта</a>
     <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
-    <button class="btn btn-primary" style="margin-top: 8px;" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+    <button class="btn btn-primary has-snow" style="margin-top: 10px;" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
     <div class="mobile-lang-grid">
       <button data-set-lang="ua">UA</button>
       <button data-set-lang="ru">RU</button>
@@ -1248,8 +1315,8 @@
             Группа энтузиастов, создающая контент, программы, игры и много чего другого.
           </p>
           <div class="hero-buttons">
-            <button class="btn btn-primary" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
-            <a href="#groups" class="btn btn-ghost" data-i18n="btnAbout">О сообществе</a>
+            <button class="btn btn-primary has-snow" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+            <a href="#groups" class="btn btn-ghost has-snow snow-alt" data-i18n="btnAbout">О сообществе</a>
           </div>
         </div>
 
@@ -1288,11 +1355,11 @@
                   <polyline points="16 18 22 12 16 6"></polyline>
                   <polyline points="8 6 2 12 8 18"></polyline>
                 </svg>
-                <span>Software & Tools</span>
+                <span data-i18n="progBadge">ПО и утилиты</span>
               </div>
             </div>
             <div class="card-body">
-              <span class="card-badge">Software & Tools</span>
+              <span class="card-badge" data-i18n="progBadge">ПО и утилиты</span>
               <h3 data-i18n="progTitle">Программисты</h3>
               <p data-i18n="progDesc">Люди, пишущие программы, утилиты и другое программное обеспечение.</p>
             </div>
@@ -1308,11 +1375,11 @@
                   <circle cx="16" cy="11" r="1"></circle>
                   <circle cx="18" cy="13" r="1"></circle>
                 </svg>
-                <span>Game Development</span>
+                <span data-i18n="gamedevBadge">Разработка игр</span>
               </div>
             </div>
             <div class="card-body">
-              <span class="card-badge">Game Development</span>
+              <span class="card-badge" data-i18n="gamedevBadge">Разработка игр</span>
               <h3 data-i18n="gamedevTitle">Разработчики игр</h3>
               <p data-i18n="gamedevDesc">Люди, которые занимаются созданием и разработкой игр.</p>
             </div>
@@ -1353,9 +1420,12 @@
       </div>
     </section>
 
-    <!-- Манифест / Сакура (увеличенное окно без обрезки) -->
+    <!-- Манифест / Сакура (увеличенное окно + гирлянда) -->
     <section>
       <div class="manifesto-box reveal">
+        <!-- Гирлянда внутри окна манифеста -->
+        <div class="garland-inline" id="manifestoGarland" aria-hidden="true"></div>
+
         <!-- Шапка Санты на углу окна манифеста -->
         <svg class="santa-hat hat-manifesto" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
 
@@ -1403,7 +1473,7 @@
       <div class="footer-meta">
         <span>99SQUAD STUDIO</span>
         <span>2026 YEAR</span>
-        <span class="holiday-badge" data-i18n="footerHoliday">❄️ С наступающим 2027!</span>
+        <span class="holiday-badge has-snow snow-alt" data-i18n="footerHoliday">❄️ С наступающим 2027!</span>
       </div>
 
       <div class="footer-credits">
@@ -1437,7 +1507,7 @@
         <button class="modal-close" data-close>&times;</button>
       </div>
       <p data-i18n="modalLauncherDesc">Единый лаунчер для быстрого доступа к играм, программам и обновлениям от 99 SQUAD.</p>
-      <a href="#" data-link="launcher" class="btn btn-primary" style="width: 100%;" data-i18n="modalLauncherBtn">
+      <a href="#" data-link="launcher" class="btn btn-primary has-snow" style="width: 100%;" data-i18n="modalLauncherBtn">
         Скачать для Windows (.exe)
       </a>
     </div>
@@ -1452,9 +1522,9 @@
       </div>
       <p data-i18n="modalSocialsDesc">Подписывайтесь, чтобы следить за разработкой проектов и обновлениями студии.</p>
       <div class="social-list">
-        <a href="#" data-link="telegram" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Telegram</a>
-        <a href="#" data-link="discord" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Discord</a>
-        <a href="#" data-link="youtube" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">YouTube</a>
+        <a href="#" data-link="telegram" target="_blank" rel="noopener noreferrer" class="btn btn-ghost has-snow">Telegram</a>
+        <a href="#" data-link="discord" target="_blank" rel="noopener noreferrer" class="btn btn-ghost has-snow snow-alt">Discord</a>
+        <a href="#" data-link="youtube" target="_blank" rel="noopener noreferrer" class="btn btn-ghost has-snow">YouTube</a>
       </div>
     </div>
   </div>
@@ -1494,8 +1564,10 @@
         btnAbout: "О сообществе",
         groupsTag: "Структура",
         groupsTitle: "Наша, так сказать, студия / сообщество — называйте как хотите — разделяется на две группы",
+        progBadge: "ПО и утилиты",
         progTitle: "Программисты",
         progDesc: "Люди, пишущие программы, утилиты и другое программное обеспечение.",
+        gamedevBadge: "Разработка игр",
         gamedevTitle: "Разработчики игр",
         gamedevDesc: "Люди, которые занимаются созданием и разработкой игр.",
         projectsTag: "Проекты",
@@ -1527,8 +1599,10 @@
         btnAbout: "Про спільноту",
         groupsTag: "Структура",
         groupsTitle: "Наша, так би мовити, студія / спільнота — називайте як хочете — поділяється на дві групи",
+        progBadge: "ПЗ та утиліти",
         progTitle: "Програмісти",
         progDesc: "Люди, які пишуть програми, утиліти та інше програмне забезпечення.",
+        gamedevBadge: "Розробка ігор",
         gamedevTitle: "Розробники ігор",
         gamedevDesc: "Люди, які займаються створенням та розробкою ігор.",
         projectsTag: "Проєкти",
@@ -1560,8 +1634,10 @@
         btnAbout: "About Us",
         groupsTag: "Structure",
         groupsTitle: "Our studio / community — call it whatever you like — is divided into two groups",
+        progBadge: "Software & Tools",
         progTitle: "Programmers",
         progDesc: "People who write applications, utilities, and other software.",
+        gamedevBadge: "Game Development",
         gamedevTitle: "Game Developers",
         gamedevDesc: "People dedicated to designing and developing games.",
         projectsTag: "Projects",
@@ -1593,8 +1669,10 @@
         btnAbout: "O społeczności",
         groupsTag: "Struktura",
         groupsTitle: "Nasze studio / społeczność — nazywajcie jak chcecie — dzieli się na dwie grupy",
+        progBadge: "Programy i narzędzia",
         progTitle: "Programiści",
         progDesc: "Ludzie piszący programy, narzędzia i inne oprogramowanie.",
+        gamedevBadge: "Tworzenie gier",
         gamedevTitle: "Twórcy gier",
         gamedevDesc: "Ludzie zajmujący się tworzeniem i rozwojem gier.",
         projectsTag: "Projekty",
@@ -1626,8 +1704,10 @@
         btnAbout: "Über uns",
         groupsTag: "Struktur",
         groupsTitle: "Unser Studio bzw. unsere Community — nennt es wie ihr wollt — teilt sich in zwei Gruppen",
+        progBadge: "Software & Werkzeuge",
         progTitle: "Programmierer",
         progDesc: "Leute, die Programme, Tools und andere Software schreiben.",
+        gamedevBadge: "Spieleentwicklung",
         gamedevTitle: "Spieleentwickler",
         gamedevDesc: "Leute, die sich mit der Erstellung und Entwicklung von Spielen beschäftigen.",
         projectsTag: "Projekte",
@@ -1659,8 +1739,10 @@
         btnAbout: "コミュニティについて",
         groupsTag: "構成",
         groupsTitle: "私たちのスタジオ（あるいはコミュニティ）は、2つのグループに分かれています",
+        progBadge: "ソフト＆ツール",
         progTitle: "プログラマー",
         progDesc: "プログラムやユーティリティ、各種ソフトウェアを開発するメンバー。",
+        gamedevBadge: "ゲーム開発",
         gamedevTitle: "ゲーム開発者",
         gamedevDesc: "ゲームの企画・開発を手がけるメンバー。",
         projectsTag: "プロジェクト",
@@ -1723,6 +1805,59 @@
 
     const savedLang = localStorage.getItem('99sq_lang');
     applyLanguage(savedLang && TRANSLATIONS[savedLang] ? savedLang : 'ru');
+
+    /* =====================================================================
+       ГЕНЕРАЦИЯ НОВОГОДНИХ ГИРЛЯНД
+       ===================================================================== */
+    const GARLAND_COLORS = ['#38bdf8', '#fbbf24', '#f87171', '#34d399', '#a78bfa'];
+
+    function buildGarland(container, step, sag) {
+      if (!container) return;
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || 40;
+      const count = Math.max(6, Math.ceil(width / step));
+      const segW = width / count;
+
+      let wirePath = `M 0 2`;
+      let bulbsMarkup = '';
+
+      for (let i = 0; i < count; i++) {
+        const x0 = i * segW;
+        const x1 = (i + 1) * segW;
+        const cx = (x0 + x1) / 2;
+        const cy = sag;
+        wirePath += ` Q ${cx.toFixed(1)} ${(cy * 1.45).toFixed(1)}, ${x1.toFixed(1)} 2`;
+
+        const color = GARLAND_COLORS[i % GARLAND_COLORS.length];
+        const bulbY = cy * 0.78 + 5;
+        const delay = ((i * 0.37) % 2.4).toFixed(2);
+        const dur = (1.9 + (i % 4) * 0.35).toFixed(2);
+
+        bulbsMarkup += `
+          <g transform="translate(${cx.toFixed(1)}, ${bulbY.toFixed(1)})">
+            <rect x="-2.4" y="-5" width="4.8" height="4.2" rx="1" fill="#334155"/>
+            <ellipse class="bulb-glow" cx="0" cy="4.2" rx="4.2" ry="6.2"
+              fill="${color}" style="color: ${color}; --delay: ${delay}s; --dur: ${dur}s;"/>
+            <circle cx="-1.3" cy="2.2" r="1.2" fill="#ffffff" opacity="0.75"/>
+          </g>
+        `;
+      }
+
+      container.innerHTML = `
+        <svg class="garland-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+          <path d="${wirePath}" stroke="rgba(148, 163, 184, 0.42)" stroke-width="1.8" fill="none"/>
+          ${bulbsMarkup}
+        </svg>
+      `;
+    }
+
+    function renderAllGarlands() {
+      buildGarland(document.getElementById('topGarland'), 58, 18);
+      buildGarland(document.getElementById('manifestoGarland'), 64, 15);
+    }
+
+    renderAllGarlands();
+    window.addEventListener('resize', renderAllGarlands);
 
     /* =====================================================================
        КАРТИНКИ И ССЫЛКИ
