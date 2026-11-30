@@ -11,14 +11,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #08080a;
-      --surface: #111115;
-      --surface-hover: #17171d;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 255, 255, 0.22);
-      --text: #f4f4f6;
-      --muted: #9898a6;
-      --accent: #ffffff;
+      --bg: #060911;
+      --surface: rgba(14, 21, 35, 0.78);
+      --surface-hover: rgba(20, 31, 52, 0.88);
+      --border: rgba(186, 230, 253, 0.12);
+      --border-hover: rgba(186, 230, 253, 0.32);
+      --text: #f0f7ff;
+      --muted: #93a8c4;
+      --ice: #7dd3fc;
+      --ice-soft: rgba(125, 211, 252, 0.14);
+      --accent: #e0f2fe;
       --radius-lg: 24px;
       --radius-md: 16px;
       --radius-pill: 999px;
@@ -44,27 +46,42 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Зимний фон с северным сиянием */
     .bg-ambient {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -3;
       pointer-events: none;
       background:
-        radial-gradient(60% 50% at 15% 10%, rgba(255, 255, 255, 0.05), transparent 70%),
-        radial-gradient(50% 45% at 85% 30%, rgba(120, 130, 160, 0.07), transparent 70%),
-        radial-gradient(60% 50% at 50% 90%, rgba(255, 255, 255, 0.04), transparent 70%);
+        radial-gradient(65% 50% at 15% 8%, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(50% 45% at 85% 25%, rgba(129, 140, 248, 0.13), transparent 70%),
+        radial-gradient(60% 50% at 50% 95%, rgba(186, 230, 253, 0.08), transparent 70%);
     }
 
     .bg-grid {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        linear-gradient(rgba(186, 230, 253, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(186, 230, 253, 0.03) 1px, transparent 1px);
       background-size: 64px 64px;
       mask-image: radial-gradient(circle at 50% 35%, black 20%, transparent 78%);
+    }
+
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    main, footer {
+      position: relative;
+      z-index: 2;
     }
 
     .container {
@@ -83,15 +100,16 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: #000;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #03060c;
+      border: 1px solid rgba(186, 230, 253, 0.3);
       font-family: 'Unbounded', sans-serif;
       font-weight: 800;
       font-size: 11px;
       line-height: 0.95;
       letter-spacing: -0.02em;
-      color: #fff;
+      color: #f0f9ff;
       flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(125, 211, 252, 0.15);
     }
 
     .logo-badge.large {
@@ -100,7 +118,7 @@
       font-size: 24px;
       line-height: 0.92;
       border-width: 1.5px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 12px 40px rgba(56, 189, 248, 0.18);
     }
 
     /* Навигация */
@@ -121,13 +139,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      background: rgba(14, 14, 18, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      gap: 12px;
+      background: rgba(10, 16, 29, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border);
       border-radius: var(--radius-pill);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
     .brand {
@@ -139,6 +157,7 @@
       font-weight: 600;
       font-size: 14px;
       letter-spacing: 0.08em;
+      white-space: nowrap;
     }
 
     .nav-links {
@@ -156,18 +175,102 @@
       padding: 8px 14px;
       border-radius: var(--radius-pill);
       transition: color var(--transition), background var(--transition);
+      white-space: nowrap;
     }
 
     .nav-links a:hover,
     .nav-links a.active {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(186, 230, 253, 0.1);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    /* Переключатель языков */
+    .lang-switcher {
+      position: relative;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(186, 230, 253, 0.07);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .lang-btn:hover {
+      background: rgba(186, 230, 253, 0.14);
+      border-color: var(--border-hover);
+    }
+
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 158px;
+      padding: 6px;
+      border-radius: 18px;
+      background: rgba(11, 18, 32, 0.96);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-hover);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: grid;
+      gap: 2px;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .lang-switcher.open .lang-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .lang-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-option:hover,
+    .lang-option.active {
+      background: rgba(125, 211, 252, 0.14);
+      color: var(--text);
+    }
+
+    .lang-code {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ice);
+      opacity: 0.85;
     }
 
     .btn {
@@ -183,26 +286,27 @@
       cursor: pointer;
       border: 1px solid transparent;
       transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #09090b;
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%);
+      color: #06101f;
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 28px rgba(125, 211, 252, 0.35);
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(186, 230, 253, 0.06);
       color: var(--text);
       border-color: var(--border);
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(186, 230, 253, 0.13);
       border-color: var(--border-hover);
       transform: translateY(-2px);
     }
@@ -213,7 +317,7 @@
       height: 40px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(186, 230, 253, 0.06);
       color: var(--text);
       cursor: pointer;
       align-items: center;
@@ -234,13 +338,25 @@
       width: 100%;
       padding: 72px 56px;
       border-radius: 32px;
-      background: linear-gradient(135deg, rgba(20, 20, 26, 0.85), rgba(10, 10, 13, 0.92));
+      background: linear-gradient(135deg, rgba(16, 26, 46, 0.82), rgba(8, 13, 24, 0.92));
       border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(224, 242, 254, 0.12);
       overflow: hidden;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       align-items: center;
       gap: 40px;
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.14), transparent 70%);
+      pointer-events: none;
     }
 
     .hero-content {
@@ -254,23 +370,14 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
+      background: rgba(125, 211, 252, 0.1);
+      border: 1px solid rgba(186, 230, 253, 0.22);
       font-size: 12px;
       font-weight: 500;
-      color: var(--muted);
+      color: #bae6fd;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       margin-bottom: 24px;
-    }
-
-    .hero-pill::before {
-      content: '';
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 0 12px #fff;
     }
 
     .hero h1 {
@@ -280,7 +387,7 @@
       line-height: 1.05;
       letter-spacing: -0.02em;
       margin-bottom: 20px;
-      background: linear-gradient(180deg, #ffffff 0%, #a1a1b0 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -310,12 +417,13 @@
       border-radius: 24px;
       border: 1px solid var(--border);
       background:
-        radial-gradient(circle at 60% 35%, rgba(255, 255, 255, 0.12), transparent 62%),
-        #0c0c10;
+        radial-gradient(circle at 60% 35%, rgba(125, 211, 252, 0.15), transparent 62%),
+        #080d18;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
     }
 
     .hero-art img,
@@ -347,7 +455,7 @@
 
     .section-header {
       text-align: center;
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto 52px;
     }
 
@@ -356,15 +464,15 @@
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: var(--muted);
+      color: var(--ice);
       margin-bottom: 12px;
     }
 
     .section-header h2 {
       font-family: 'Unbounded', sans-serif;
-      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     /* Карточки двух групп */
@@ -377,10 +485,12 @@
     .card {
       position: relative;
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
-      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+      transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
     }
 
     .card::before {
@@ -389,7 +499,7 @@
       inset: 0;
       background: radial-gradient(
         480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(255, 255, 255, 0.06),
+        rgba(125, 211, 252, 0.11),
         transparent 55%
       );
       opacity: 0;
@@ -401,6 +511,7 @@
       transform: translateY(-6px);
       border-color: var(--border-hover);
       background: var(--surface-hover);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
     }
 
     .card:hover::before {
@@ -411,7 +522,7 @@
       position: relative;
       aspect-ratio: 16 / 10;
       overflow: hidden;
-      background: #16161c;
+      background: #0b1322;
       border-bottom: 1px solid var(--border);
     }
 
@@ -436,11 +547,11 @@
     }
 
     .media-placeholder.dev {
-      background: linear-gradient(135deg, #1b1a18 0%, #101014 100%);
+      background: linear-gradient(135deg, #0f1b2e 0%, #09101d 100%);
     }
 
     .media-placeholder.gamedev {
-      background: linear-gradient(135deg, #0d1d2d 0%, #101018 100%);
+      background: linear-gradient(135deg, #0c2238 0%, #0a1020 100%);
     }
 
     .card-body {
@@ -453,10 +564,11 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--ice);
       padding: 4px 10px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
+      background: rgba(125, 211, 252, 0.08);
+      border: 1px solid rgba(186, 230, 253, 0.16);
       margin-bottom: 14px;
     }
 
@@ -514,8 +626,8 @@
     }
 
     .project-item:hover .arrow-circle {
-      background: #fff;
-      color: #000;
+      background: var(--accent);
+      color: #06101f;
       transform: rotate(45deg);
     }
 
@@ -524,20 +636,21 @@
       position: relative;
       border-radius: 32px;
       border: 1px solid var(--border);
-      background: linear-gradient(180deg, #131318 0%, #0d0d11 100%);
+      background: linear-gradient(180deg, rgba(16, 25, 42, 0.85) 0%, rgba(9, 14, 26, 0.92) 100%);
       overflow: hidden;
       text-align: center;
       padding: 72px 32px 0;
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.1);
     }
 
     .manifesto-quote {
       position: relative;
       z-index: 2;
       font-family: 'Unbounded', sans-serif;
-      font-size: clamp(1.25rem, 2.8vw, 1.95rem);
+      font-size: clamp(1.2rem, 2.6vw, 1.85rem);
       font-weight: 600;
       line-height: 1.45;
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto 48px;
     }
 
@@ -549,7 +662,7 @@
       overflow: hidden;
       border: 1px solid var(--border);
       border-bottom: none;
-      background: #e9e9ec;
+      background: #dbeafe;
       aspect-ratio: 16 / 7;
       display: flex;
       align-items: center;
@@ -560,8 +673,8 @@
     footer {
       margin-top: 40px;
       border-top: 1px solid var(--border);
-      padding: 64px 0 48px;
-      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.6));
+      padding: 64px 0 52px;
+      background: linear-gradient(180deg, transparent, rgba(4, 8, 16, 0.85));
     }
 
     .footer-inner {
@@ -575,11 +688,57 @@
     .footer-meta {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
       color: var(--muted);
       font-size: 13px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
+    }
+
+    .holiday-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16));
+      border: 1px solid rgba(186, 230, 253, 0.28);
+      color: #e0f2fe;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.15);
+    }
+
+    .footer-credits {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 640px;
+      width: 100%;
+      padding: 18px 24px;
+      border-radius: 20px;
+      background: rgba(14, 21, 35, 0.65);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .footer-credits strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .dev-handle {
+      color: var(--ice);
+      font-family: 'Unbounded', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
     }
 
     .footer-links {
@@ -587,7 +746,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 18px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .footer-links a {
@@ -606,8 +765,8 @@
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(10px);
+      background: rgba(3, 6, 14, 0.78);
+      backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -625,10 +784,11 @@
     .modal {
       width: 100%;
       max-width: 440px;
-      background: #131318;
+      background: #0d1526;
       border: 1px solid var(--border-hover);
       border-radius: 24px;
       padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       transform: translateY(16px) scale(0.98);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -650,7 +810,7 @@
     }
 
     .modal-close {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(186, 230, 253, 0.08);
       border: 1px solid var(--border);
       color: var(--text);
       width: 34px;
@@ -691,7 +851,7 @@
       left: 20px;
       right: 20px;
       z-index: 99;
-      background: rgba(16, 16, 20, 0.95);
+      background: rgba(10, 16, 29, 0.96);
       backdrop-filter: blur(20px);
       border: 1px solid var(--border);
       border-radius: 24px;
@@ -713,10 +873,36 @@
     }
 
     .mobile-drawer a:hover {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(186, 230, 253, 0.08);
     }
 
-    @media (max-width: 960px) {
+    .mobile-lang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-lang-grid button {
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(186, 230, 253, 0.05);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mobile-lang-grid button.active {
+      background: rgba(125, 211, 252, 0.2);
+      border-color: var(--ice);
+      color: var(--text);
+    }
+
+    @media (max-width: 1024px) {
       .nav-links {
         display: none;
       }
@@ -749,6 +935,7 @@
 <body>
   <div class="bg-ambient"></div>
   <div class="bg-grid"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
   <!-- Навигация -->
   <header class="navbar-wrap">
@@ -759,15 +946,31 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#top" class="active">Главная</a></li>
+        <li><a href="#top" class="active" data-i18n="navHome">Главная</a></li>
         <li><a href="#" data-link="squadovka" target="_blank" rel="noopener noreferrer">Squadovka</a></li>
         <li><a href="#" data-link="tokyoIncident" target="_blank" rel="noopener noreferrer">Tokyo Incident</a></li>
-        <li><a href="#groups">Разработчики</a></li>
-        <li><a href="#" data-modal="socialsModal">Соцсети</a></li>
+        <li><a href="#groups" data-i18n="navDevs">Разработчики</a></li>
+        <li><a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button class="btn btn-primary" data-modal="launcherModal">Скачать лаунчер</button>
+        <div class="lang-switcher" id="langSwitcher">
+          <button class="lang-btn" id="langToggle" aria-label="Выбрать язык">
+            <span>❄</span>
+            <span id="currentLangLabel">RU</span>
+            <span style="font-size: 10px; opacity: 0.7;">▾</span>
+          </button>
+          <div class="lang-menu" id="langMenu">
+            <button class="lang-option" data-set-lang="ua"><span>Українська</span><span class="lang-code">UA</span></button>
+            <button class="lang-option" data-set-lang="ru"><span>Русский</span><span class="lang-code">RU</span></button>
+            <button class="lang-option" data-set-lang="en"><span>English</span><span class="lang-code">EN</span></button>
+            <button class="lang-option" data-set-lang="pl"><span>Polski</span><span class="lang-code">PL</span></button>
+            <button class="lang-option" data-set-lang="de"><span>Deutsch</span><span class="lang-code">DE</span></button>
+            <button class="lang-option" data-set-lang="ja"><span>日本語</span><span class="lang-code">JP</span></button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
         <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -781,12 +984,20 @@
 
   <!-- Мобильное меню -->
   <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#top">Главная страница</a>
+    <a href="#top" data-i18n="mobHome">Главная страница</a>
     <a href="#" data-link="squadovka" target="_blank" rel="noopener noreferrer">Squadovka ↗</a>
     <a href="#" data-link="tokyoIncident" target="_blank" rel="noopener noreferrer">Tokyo Incident ↗</a>
-    <a href="#groups">Разработчики сайта</a>
-    <a href="#" data-modal="socialsModal">Соц Сети</a>
-    <button class="btn btn-primary" style="margin-top: 8px;" data-modal="launcherModal">Скачать лаунчер</button>
+    <a href="#groups" data-i18n="mobDevs">Разработчики сайта</a>
+    <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
+    <button class="btn btn-primary" style="margin-top: 8px;" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+    <div class="mobile-lang-grid">
+      <button data-set-lang="ua">UA</button>
+      <button data-set-lang="ru">RU</button>
+      <button data-set-lang="en">EN</button>
+      <button data-set-lang="pl">PL</button>
+      <button data-set-lang="de">DE</button>
+      <button data-set-lang="ja">JP</button>
+    </div>
   </div>
 
   <main class="container" id="top">
@@ -794,26 +1005,26 @@
     <section class="hero">
       <div class="hero-card reveal">
         <div class="hero-content">
-          <span class="hero-pill">99SQUAD STUDIO • 2026</span>
+          <span class="hero-pill" data-i18n="heroPill">❄️ 99SQUAD STUDIO • ЗИМА 2026</span>
           <h1>99 SQUAD</h1>
-          <p class="hero-desc">
+          <p class="hero-desc" data-i18n="heroDesc">
             Группа энтузиастов, создающая контент, программы, игры и много чего другого.
           </p>
           <div class="hero-buttons">
-            <button class="btn btn-primary" data-modal="launcherModal">Скачать лаунчер</button>
-            <a href="#groups" class="btn btn-ghost">О сообществе</a>
+            <button class="btn btn-primary" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+            <a href="#groups" class="btn btn-ghost" data-i18n="btnAbout">О сообществе</a>
           </div>
         </div>
 
         <div class="hero-art" data-img-slot="hero">
           <div class="hero-art-fallback">
             <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="60" cy="60" r="54" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-dasharray="6 6"/>
-              <circle cx="60" cy="60" r="38" fill="#000" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
-              <text x="60" y="56" text-anchor="middle" fill="#fff" font-family="Unbounded, sans-serif" font-weight="800" font-size="22">99</text>
-              <text x="60" y="78" text-anchor="middle" fill="#fff" font-family="Unbounded, sans-serif" font-weight="800" font-size="22">SQ</text>
+              <circle cx="60" cy="60" r="54" stroke="rgba(186,230,253,0.25)" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <circle cx="60" cy="60" r="38" fill="#03060c" stroke="rgba(186,230,253,0.4)" stroke-width="1.5"/>
+              <text x="60" y="56" text-anchor="middle" fill="#f0f9ff" font-family="Unbounded, sans-serif" font-weight="800" font-size="22">99</text>
+              <text x="60" y="78" text-anchor="middle" fill="#bae6fd" font-family="Unbounded, sans-serif" font-weight="800" font-size="22">SQ</text>
             </svg>
-            <div style="font-size: 12px; opacity: 0.7;">Изображение hero не загрузилось</div>
+            <div style="font-size: 12px; opacity: 0.7;">99 SQUAD ART</div>
           </div>
         </div>
       </div>
@@ -822,8 +1033,8 @@
     <!-- Разделение на две группы -->
     <section id="groups">
       <div class="section-header reveal">
-        <span class="section-tag">Структура</span>
-        <h2>Наша, так сказать, студия / сообщество — называйте как хотите — разделяется на две группы</h2>
+        <span class="section-tag" data-i18n="groupsTag">Структура</span>
+        <h2 data-i18n="groupsTitle">Наша, так сказать, студия / сообщество — называйте как хотите — разделяется на две группы</h2>
       </div>
 
       <div class="groups-grid">
@@ -834,13 +1045,13 @@
                 <polyline points="16 18 22 12 16 6"></polyline>
                 <polyline points="8 6 2 12 8 18"></polyline>
               </svg>
-              <span>Изображение programmers не загрузилось</span>
+              <span>Software & Tools</span>
             </div>
           </div>
           <div class="card-body">
             <span class="card-badge">Software & Tools</span>
-            <h3>Программисты</h3>
-            <p>Люди, пишущие программы, утилиты и другое программное обеспечение.</p>
+            <h3 data-i18n="progTitle">Программисты</h3>
+            <p data-i18n="progDesc">Люди, пишущие программы, утилиты и другое программное обеспечение.</p>
           </div>
         </article>
 
@@ -854,13 +1065,13 @@
                 <circle cx="16" cy="11" r="1"></circle>
                 <circle cx="18" cy="13" r="1"></circle>
               </svg>
-              <span>Изображение gamedevs не загрузилось</span>
+              <span>Game Development</span>
             </div>
           </div>
           <div class="card-body">
             <span class="card-badge">Game Development</span>
-            <h3>Разработчики игр</h3>
-            <p>Люди, которые занимаются созданием и разработкой игр.</p>
+            <h3 data-i18n="gamedevTitle">Разработчики игр</h3>
+            <p data-i18n="gamedevDesc">Люди, которые занимаются созданием и разработкой игр.</p>
           </div>
         </article>
       </div>
@@ -869,25 +1080,25 @@
     <!-- Проекты -->
     <section id="projects" style="padding-top: 24px;">
       <div class="section-header reveal">
-        <span class="section-tag">Проекты</span>
-        <h2>Актуальные разработки</h2>
+        <span class="section-tag" data-i18n="projectsTag">Проекты</span>
+        <h2 data-i18n="projectsTitle">Актуальные разработки</h2>
       </div>
 
       <div class="projects-grid">
         <a href="#" data-link="squadovka" target="_blank" rel="noopener noreferrer" class="card project-item reveal">
           <div>
-            <span class="card-badge">Проект 01</span>
+            <span class="card-badge" data-i18n="proj01Badge">Проект 01</span>
             <h3>Squadovka</h3>
-            <p>Официальный сайт проекта Squadovka — переходите, чтобы узнать подробности и обновления.</p>
+            <p data-i18n="proj01Desc">Официальный сайт проекта Squadovka — переходите, чтобы узнать подробности и обновления.</p>
           </div>
           <span class="arrow-circle">↗</span>
         </a>
 
         <a href="#" data-link="tokyoIncident" target="_blank" rel="noopener noreferrer" class="card project-item reveal">
           <div>
-            <span class="card-badge">Проект 02</span>
+            <span class="card-badge" data-i18n="proj02Badge">Проект 02</span>
             <h3>Tokyo Incident</h3>
-            <p>Игровой проект от участников 99 SQUAD. Материалы, новости разработки и доступ через лаунчер.</p>
+            <p data-i18n="proj02Desc">Игровой проект от участников 99 SQUAD. Материалы, новости разработки и доступ через лаунчер.</p>
           </div>
           <span class="arrow-circle">↗</span>
         </a>
@@ -897,22 +1108,22 @@
     <!-- Манифест / Сакура -->
     <section>
       <div class="manifesto-box reveal">
-        <p class="manifesto-quote">
+        <p class="manifesto-quote" data-i18n="manifestoQuote">
           «Каждый из нас формирует это общество, каждый из нас делает это целым.»
         </p>
 
         <div class="sakura-frame" data-img-slot="sakura">
           <svg viewBox="0 0 800 350" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <rect width="800" height="350" fill="#efefef"/>
-            <g opacity="0.22" fill="#999">
+            <rect width="800" height="350" fill="#e2eefb"/>
+            <g opacity="0.25" fill="#94a3b8">
               <circle cx="140" cy="100" r="85"/>
               <circle cx="230" cy="70" r="65"/>
               <circle cx="80" cy="160" r="70"/>
             </g>
-            <path d="M-10 270 Q 180 245, 310 195 T 570 115" stroke="#555" stroke-width="11" fill="none" stroke-linecap="round"/>
-            <path d="M250 218 Q 330 235, 420 275" stroke="#666" stroke-width="6" fill="none" stroke-linecap="round"/>
-            <path d="M370 170 Q 410 120, 440 75" stroke="#666" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <g fill="#fff" stroke="#777" stroke-width="1.5">
+            <path d="M-10 270 Q 180 245, 310 195 T 570 115" stroke="#475569" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <path d="M250 218 Q 330 235, 420 275" stroke="#64748b" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M370 170 Q 410 120, 440 75" stroke="#64748b" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <g fill="#ffffff" stroke="#7dd3fc" stroke-width="1.5">
               <circle cx="315" cy="185" r="18"/>
               <circle cx="355" cy="160" r="22"/>
               <circle cx="430" cy="140" r="24"/>
@@ -920,9 +1131,6 @@
               <circle cx="535" cy="128" r="17"/>
               <circle cx="405" cy="240" r="16"/>
             </g>
-            <text x="400" y="325" text-anchor="middle" fill="#666" font-family="Inter, sans-serif" font-size="13">
-              Изображение sakura не загрузилось
-            </text>
           </svg>
         </div>
       </div>
@@ -936,17 +1144,29 @@
         <span>99</span>
         <span>SQ</span>
       </div>
+
       <div class="footer-meta">
         <span>99SQUAD STUDIO</span>
         <span>2026 YEAR</span>
+        <span class="holiday-badge" data-i18n="footerHoliday">❄️ С наступающим 2027!</span>
       </div>
+
+      <div class="footer-credits">
+        <div>
+          <span data-i18n="creditHaineRole">Создатель сайта и технических работ</span> — <span class="dev-handle">Ha1ne</span>
+        </div>
+        <div>
+          <span data-i18n="creditR3takeRole">Создатель некоторых приложений и других технических работ</span> — <span class="dev-handle">R3take</span>
+        </div>
+      </div>
+
       <div class="footer-links">
-        <a href="#top">Главная</a>
+        <a href="#top" data-i18n="navHome">Главная</a>
         <a href="#" data-link="squadovka" target="_blank" rel="noopener noreferrer">Squadovka</a>
         <a href="#" data-link="tokyoIncident" target="_blank" rel="noopener noreferrer">Tokyo Incident</a>
-        <a href="#groups">Разработчики</a>
-        <a href="#" data-modal="launcherModal">Лаунчер</a>
-        <a href="#" data-modal="socialsModal">Соцсети</a>
+        <a href="#groups" data-i18n="navDevs">Разработчики</a>
+        <a href="#" data-modal="launcherModal" data-i18n="footerLauncher">Лаунчер</a>
+        <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
       </div>
     </div>
   </footer>
@@ -958,8 +1178,8 @@
         <h3>99SQ Launcher</h3>
         <button class="modal-close" data-close>&times;</button>
       </div>
-      <p>Единый лаунчер для быстрого доступа к играм, программам и обновлениям от 99 SQUAD.</p>
-      <a href="#" data-link="launcher" class="btn btn-primary" style="width: 100%;">
+      <p data-i18n="modalLauncherDesc">Единый лаунчер для быстрого доступа к играм, программам и обновлениям от 99 SQUAD.</p>
+      <a href="#" data-link="launcher" class="btn btn-primary" style="width: 100%;" data-i18n="modalLauncherBtn">
         Скачать для Windows (.exe)
       </a>
     </div>
@@ -969,10 +1189,10 @@
   <div class="modal-backdrop" id="socialsModal">
     <div class="modal">
       <div class="modal-head">
-        <h3>Соцсети 99 SQUAD</h3>
+        <h3 data-i18n="modalSocialsTitle">Соцсети 99 SQUAD</h3>
         <button class="modal-close" data-close>&times;</button>
       </div>
-      <p>Подписывайтесь, чтобы следить за разработкой проектов и обновлениями студии.</p>
+      <p data-i18n="modalSocialsDesc">Подписывайтесь, чтобы следить за разработкой проектов и обновлениями студии.</p>
       <div class="social-list">
         <a href="#" data-link="telegram" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Telegram</a>
         <a href="#" data-link="discord" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Discord</a>
@@ -983,14 +1203,12 @@
 
   <script>
     const SITE_CONFIG = {
-      // Можно указывать прямую ссылку (https://...) ИЛИ имя файла из репозитория (например, "hero.jpg")
       images: {
-        hero: "Logo.jpg",
-        programmers: "Програмист.png",
-        gamedevs: "image2.jpg",
-        sakura: "сакура.avif"
+        hero: "https://i.postimg.cc/C5BprwtB/Gemini-Generated-Image-3bs4bp3bs4bp3bs4.jpg",
+        programmers: "https://t1.unipage.net/src/koc0kq.png",
+        gamedevs: "https://gb.ru/blog/wp-content/uploads/2021/10/shutterstock_645324130.jpg.webp",
+        sakura: "https://img.magnific.com/premium-photo/beautiful-cherry-blossom-branch_1244100-34153.jpg?semt=ais_hybrid&w=740&q=80"
       },
-
       links: {
         squadovka: "https://squadovka.onrender.com/",
         tokyoIncident: "https://ha1ne99sq.itch.io/tokyo-incident",
@@ -1001,7 +1219,256 @@
       }
     };
 
-    // Сразу вставляем <img> в DOM; заглушка возвращается только если ссылка реально недоступна
+    /* =====================================================================
+       МУЛЬТИЯЗЫЧНОСТЬ (UA, RU, EN, PL, DE, JP)
+       ===================================================================== */
+    const TRANSLATIONS = {
+      ru: {
+        code: "RU",
+        navHome: "Главная",
+        mobHome: "Главная страница",
+        navDevs: "Разработчики",
+        mobDevs: "Разработчики сайта",
+        navSocials: "Соцсети",
+        btnLauncher: "Скачать лаунчер",
+        heroPill: "❄️ 99SQUAD STUDIO • ЗИМА 2026",
+        heroDesc: "Группа энтузиастов, создающая контент, программы, игры и много чего другого.",
+        btnAbout: "О сообществе",
+        groupsTag: "Структура",
+        groupsTitle: "Наша, так сказать, студия / сообщество — называйте как хотите — разделяется на две группы",
+        progTitle: "Программисты",
+        progDesc: "Люди, пишущие программы, утилиты и другое программное обеспечение.",
+        gamedevTitle: "Разработчики игр",
+        gamedevDesc: "Люди, которые занимаются созданием и разработкой игр.",
+        projectsTag: "Проекты",
+        projectsTitle: "Актуальные разработки",
+        proj01Badge: "Проект 01",
+        proj01Desc: "Официальный сайт проекта Squadovka — переходите, чтобы узнать подробности и обновления.",
+        proj02Badge: "Проект 02",
+        proj02Desc: "Игровой проект от участников 99 SQUAD. Материалы, новости разработки и доступ через лаунчер.",
+        manifestoQuote: "«Каждый из нас формирует это общество, каждый из нас делает это целым.»",
+        footerHoliday: "❄️ С наступающим 2027!",
+        creditHaineRole: "Создатель сайта и технических работ",
+        creditR3takeRole: "Создатель некоторых приложений и других технических работ",
+        footerLauncher: "Лаунчер",
+        modalLauncherDesc: "Единый лаунчер для быстрого доступа к играм, программам и обновлениям от 99 SQUAD.",
+        modalLauncherBtn: "Скачать для Windows (.exe)",
+        modalSocialsTitle: "Соцсети 99 SQUAD",
+        modalSocialsDesc: "Подписывайтесь, чтобы следить за разработкой проектов и обновлениями студии."
+      },
+      ua: {
+        code: "UA",
+        navHome: "Головна",
+        mobHome: "Головна сторінка",
+        navDevs: "Розробники",
+        mobDevs: "Розробники сайту",
+        navSocials: "Соцмережі",
+        btnLauncher: "Завантажити лаунчер",
+        heroPill: "❄️ 99SQUAD STUDIO • ЗИМА 2026",
+        heroDesc: "Група ентузіастів, яка створює контент, програми, ігри та багато чого іншого.",
+        btnAbout: "Про спільноту",
+        groupsTag: "Структура",
+        groupsTitle: "Наша, так би мовити, студія / спільнота — називайте як хочете — поділяється на дві групи",
+        progTitle: "Програмісти",
+        progDesc: "Люди, які пишуть програми, утиліти та інше програмне забезпечення.",
+        gamedevTitle: "Розробники ігор",
+        gamedevDesc: "Люди, які займаються створенням та розробкою ігор.",
+        projectsTag: "Проєкти",
+        projectsTitle: "Актуальні розробки",
+        proj01Badge: "Проєкт 01",
+        proj01Desc: "Офіційний сайт проєкту Squadovka — переходьте, щоб дізнатися подробиці та оновлення.",
+        proj02Badge: "Проєкт 02",
+        proj02Desc: "Ігровий проєкт від учасників 99 SQUAD. Матеріали, новини розробки та доступ через лаунчер.",
+        manifestoQuote: "«Кожен із нас формує цю спільноту, кожен із нас робить її цілісною.»",
+        footerHoliday: "❄️ З прийдешнім 2027!",
+        creditHaineRole: "Творець сайту та технічних робіт",
+        creditR3takeRole: "Творець деяких додатків та інших технічних робіт",
+        footerLauncher: "Лаунчер",
+        modalLauncherDesc: "Єдиний лаунчер для швидкого доступу до ігор, програм та оновлень від 99 SQUAD.",
+        modalLauncherBtn: "Завантажити для Windows (.exe)",
+        modalSocialsTitle: "Соцмережі 99 SQUAD",
+        modalSocialsDesc: "Підписуйтесь, щоб стежити за розробкою проєктів та оновленнями студії."
+      },
+      en: {
+        code: "EN",
+        navHome: "Home",
+        mobHome: "Home Page",
+        navDevs: "Developers",
+        mobDevs: "Site Developers",
+        navSocials: "Socials",
+        btnLauncher: "Download Launcher",
+        heroPill: "❄️ 99SQUAD STUDIO • WINTER 2026",
+        heroDesc: "A group of enthusiasts creating content, software, games, and much more.",
+        btnAbout: "About Us",
+        groupsTag: "Structure",
+        groupsTitle: "Our studio / community — call it whatever you like — is divided into two groups",
+        progTitle: "Programmers",
+        progDesc: "People who write applications, utilities, and other software.",
+        gamedevTitle: "Game Developers",
+        gamedevDesc: "People dedicated to designing and developing games.",
+        projectsTag: "Projects",
+        projectsTitle: "Active Projects",
+        proj01Badge: "Project 01",
+        proj01Desc: "Official website of the Squadovka project — visit to see details and updates.",
+        proj02Badge: "Project 02",
+        proj02Desc: "A game project by 99 SQUAD members. Devlogs, materials, and access via launcher.",
+        manifestoQuote: "“Each of us shapes this community, each of us makes it whole.”",
+        footerHoliday: "❄️ Happy Upcoming 2027!",
+        creditHaineRole: "Website Creator & Technical Work",
+        creditR3takeRole: "Creator of Selected Apps & Other Technical Work",
+        footerLauncher: "Launcher",
+        modalLauncherDesc: "All-in-one launcher for quick access to games, software, and updates from 99 SQUAD.",
+        modalLauncherBtn: "Download for Windows (.exe)",
+        modalSocialsTitle: "99 SQUAD Socials",
+        modalSocialsDesc: "Follow us to keep up with project development and studio updates."
+      },
+      pl: {
+        code: "PL",
+        navHome: "Główna",
+        mobHome: "Strona główna",
+        navDevs: "Twórcy",
+        mobDevs: "Twórcy strony",
+        navSocials: "Social Media",
+        btnLauncher: "Pobierz launcher",
+        heroPill: "❄️ 99SQUAD STUDIO • ZIMA 2026",
+        heroDesc: "Grupa entuzjastów tworząca treści, programy, gry i wiele więcej.",
+        btnAbout: "O społeczności",
+        groupsTag: "Struktura",
+        groupsTitle: "Nasze studio / społeczność — nazywajcie jak chcecie — dzieli się na dwie grupy",
+        progTitle: "Programiści",
+        progDesc: "Ludzie piszący programy, narzędzia i inne oprogramowanie.",
+        gamedevTitle: "Twórcy gier",
+        gamedevDesc: "Ludzie zajmujący się tworzeniem i rozwojem gier.",
+        projectsTag: "Projekty",
+        projectsTitle: "Aktualne projekty",
+        proj01Badge: "Projekt 01",
+        proj01Desc: "Oficjalna strona projektu Squadovka — przejdź, aby poznać szczegóły i aktualizacje.",
+        proj02Badge: "Projekt 02",
+        proj02Desc: "Projekt gry od członków 99 SQUAD. Materiały, nowości i dostęp przez launcher.",
+        manifestoQuote: "„Każdy z nas tworzy tę społeczność, każdy z nas czyni ją całością.”",
+        footerHoliday: "❄️ Szczęśliwego nadchodzącego 2027!",
+        creditHaineRole: "Twórca strony i prac technicznych",
+        creditR3takeRole: "Twórca wybranych aplikacji i innych prac technicznych",
+        footerLauncher: "Launcher",
+        modalLauncherDesc: "Jeden launcher do szybkiego dostępu do gier, programów i aktualizacji 99 SQUAD.",
+        modalLauncherBtn: "Pobierz dla Windows (.exe)",
+        modalSocialsTitle: "Social Media 99 SQUAD",
+        modalSocialsDesc: "Obserwuj nas, aby śledzić rozwój projektów i aktualizacje studia."
+      },
+      de: {
+        code: "DE",
+        navHome: "Startseite",
+        mobHome: "Startseite",
+        navDevs: "Entwickler",
+        mobDevs: "Website-Entwickler",
+        navSocials: "Netzwerke",
+        btnLauncher: "Launcher laden",
+        heroPill: "❄️ 99SQUAD STUDIO • WINTER 2026",
+        heroDesc: "Eine Gruppe von Enthusiasten, die Inhalte, Programme, Spiele und vieles mehr entwickelt.",
+        btnAbout: "Über uns",
+        groupsTag: "Struktur",
+        groupsTitle: "Unser Studio bzw. unsere Community — nennt es wie ihr wollt — teilt sich in zwei Gruppen",
+        progTitle: "Programmierer",
+        progDesc: "Leute, die Programme, Tools und andere Software schreiben.",
+        gamedevTitle: "Spieleentwickler",
+        gamedevDesc: "Leute, die sich mit der Erstellung und Entwicklung von Spielen beschäftigen.",
+        projectsTag: "Projekte",
+        projectsTitle: "Aktuelle Projekte",
+        proj01Badge: "Projekt 01",
+        proj01Desc: "Offizielle Website des Projekts Squadovka — hier gibt es Details und Updates.",
+        proj02Badge: "Projekt 02",
+        proj02Desc: "Ein Spieleprojekt von 99 SQUAD Mitgliedern. Neuigkeiten und Zugang über den Launcher.",
+        manifestoQuote: "„Jeder von uns prägt diese Gemeinschaft, jeder von uns macht sie vollständig.“",
+        footerHoliday: "❄️ Auf ein frohes Jahr 2027!",
+        creditHaineRole: "Website-Ersteller & technische Arbeiten",
+        creditR3takeRole: "Ersteller ausgewählter Apps & weiterer technischer Arbeiten",
+        footerLauncher: "Launcher",
+        modalLauncherDesc: "Zentraler Launcher für schnellen Zugriff auf Spiele, Programme und Updates von 99 SQUAD.",
+        modalLauncherBtn: "Für Windows laden (.exe)",
+        modalSocialsTitle: "99 SQUAD Netzwerke",
+        modalSocialsDesc: "Folge uns, um die Projektentwicklung und Studio-Updates zu verfolgen."
+      },
+      ja: {
+        code: "JP",
+        navHome: "ホーム",
+        mobHome: "ホーム",
+        navDevs: "開発者",
+        mobDevs: "サイト開発者",
+        navSocials: "SNS",
+        btnLauncher: "ランチャー取得",
+        heroPill: "❄️ 99SQUAD STUDIO • WINTER 2026",
+        heroDesc: "コンテンツ、ソフトウェア、ゲームなど様々なものを制作する有志のグループ。",
+        btnAbout: "コミュニティについて",
+        groupsTag: "構成",
+        groupsTitle: "私たちのスタジオ（あるいはコミュニティ）は、2つのグループに分かれています",
+        progTitle: "プログラマー",
+        progDesc: "プログラムやユーティリティ、各種ソフトウェアを開発するメンバー。",
+        gamedevTitle: "ゲーム開発者",
+        gamedevDesc: "ゲームの企画・開発を手がけるメンバー。",
+        projectsTag: "プロジェクト",
+        projectsTitle: "進行中のプロジェクト",
+        proj01Badge: "プロジェクト 01",
+        proj01Desc: "Squadovkaプロジェクトの公式サイト。詳細や最新アップデートはこちらから。",
+        proj02Badge: "プロジェクト 02",
+        proj02Desc: "99 SQUADメンバーによるゲームプロジェクト。開発情報やランチャーからのアクセスはこちら。",
+        manifestoQuote: "「私たち一人ひとりがこのコミュニティを形作り、ひとつの全体を作り上げている。」",
+        footerHoliday: "❄️ 良いお年を — 2027年へ！",
+        creditHaineRole: "サイト制作・技術担当",
+        creditR3takeRole: "一部アプリ開発・技術担当",
+        footerLauncher: "ランチャー",
+        modalLauncherDesc: "99 SQUADのゲームやアプリ、アップデートに素早くアクセスできる統合ランチャー。",
+        modalLauncherBtn: "Windows版をダウンロード (.exe)",
+        modalSocialsTitle: "99 SQUAD 公式SNS",
+        modalSocialsDesc: "プロジェクトの開発状況やスタジオの最新情報をフォローしよう。"
+      }
+    };
+
+    const langSwitcher = document.getElementById('langSwitcher');
+    const langToggle = document.getElementById('langToggle');
+    const currentLangLabel = document.getElementById('currentLangLabel');
+
+    function applyLanguage(lang) {
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.ru;
+      document.documentElement.lang = lang === 'ua' ? 'uk' : lang;
+      currentLangLabel.textContent = dict.code;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.setLang === lang);
+      });
+
+      localStorage.setItem('99sq_lang', lang);
+    }
+
+    langToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langSwitcher.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!langSwitcher.contains(e.target)) {
+        langSwitcher.classList.remove('open');
+      }
+    });
+
+    document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.dataset.setLang);
+        langSwitcher.classList.remove('open');
+        mobileDrawer.classList.remove('open');
+      });
+    });
+
+    const savedLang = localStorage.getItem('99sq_lang');
+    applyLanguage(savedLang && TRANSLATIONS[savedLang] ? savedLang : 'ru');
+
+    /* =====================================================================
+       КАРТИНКИ И ССЫЛКИ
+       ===================================================================== */
     document.querySelectorAll('[data-img-slot]').forEach((slot) => {
       const key = slot.dataset.imgSlot;
       const url = SITE_CONFIG.images[key]?.trim();
@@ -1020,7 +1487,6 @@
       slot.appendChild(img);
     });
 
-    // Подстановка всех ссылок
     document.querySelectorAll('[data-link]').forEach((el) => {
       const key = el.dataset.link;
       const url = SITE_CONFIG.links[key]?.trim();
@@ -1034,7 +1500,57 @@
       }
     });
 
-    // Плавное появление элементов при прокрутке
+    /* =====================================================================
+       АНИМАЦИЯ СНЕГА
+       ===================================================================== */
+    const snowCanvas = document.getElementById('snowCanvas');
+    const ctx = snowCanvas.getContext('2d');
+    let flakes = [];
+
+    function initSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      const count = Math.min(90, Math.floor(window.innerWidth / 16));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.2 + 0.7,
+        speed: Math.random() * 0.8 + 0.35,
+        drift: Math.random() * 0.5 - 0.25,
+        phase: Math.random() * Math.PI * 2,
+        opacity: Math.random() * 0.5 + 0.2
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      for (const f of flakes) {
+        f.y += f.speed;
+        f.phase += 0.012;
+        f.x += Math.sin(f.phase) * 0.35 + f.drift;
+
+        if (f.y > snowCanvas.height + 5) {
+          f.y = -5;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x > snowCanvas.width + 5) f.x = -5;
+        if (f.x < -5) f.x = snowCanvas.width + 5;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(224, 242, 254, ${f.opacity})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    initSnow();
+    drawSnow();
+    window.addEventListener('resize', initSnow);
+
+    /* =====================================================================
+       ИНТЕРАКТИВ (СКРОЛЛ, СВЕЧЕНИЕ, МЕНЮ, МОДАЛКИ)
+       ===================================================================== */
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -1046,7 +1562,6 @@
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-    // Подсветка карточек вслед за курсором
     document.querySelectorAll('.card').forEach((card) => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -1055,17 +1570,15 @@
       });
     });
 
-    // Мобильное меню
     const menuToggle = document.getElementById('menuToggle');
     const mobileDrawer = document.getElementById('mobileDrawer');
     menuToggle.addEventListener('click', () => {
       mobileDrawer.classList.toggle('open');
     });
-    mobileDrawer.querySelectorAll('a, button').forEach((el) => {
+    mobileDrawer.querySelectorAll('a, button:not([data-set-lang])').forEach((el) => {
       el.addEventListener('click', () => mobileDrawer.classList.remove('open'));
     });
 
-    // Модальные окна
     document.querySelectorAll('[data-modal]').forEach((trigger) => {
       trigger.addEventListener('click', (e) => {
         e.preventDefault();
