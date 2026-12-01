@@ -1,3 +1,4 @@
+// База новостей 99 SQUAD (редактируется через editor.html)
 window.NEWS_DB = [
   {
     id: 4,
