@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новости — 99 SQUAD (99SQ Studio)</title>
+  <meta name="description" content="Новости, девлоги и обновления проектов 99 SQUAD: 99SQ Launcher, Squadovka, Tokyo Incident." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060911;
+      --surface: rgba(14, 21, 35, 0.92);
+      --surface-hover: rgba(20, 31, 52, 0.96);
+      --border: rgba(186, 230, 253, 0.14);
+      --border-hover: rgba(186, 230, 253, 0.34);
+      --text: #f0f7ff;
+      --muted: #93a8c4;
+      --ice: #7dd3fc;
+      --accent: #e0f2fe;
+      --btn-grad: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%);
+      --btn-shadow: rgba(125, 211, 252, 0.3);
+      --pill-bg: rgba(125, 211, 252, 0.1);
+      --pill-border: rgba(186, 230, 253, 0.22);
+      --pill-text: #bae6fd;
+      --ambient:
+        radial-gradient(65% 50% at 15% 8%, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(50% 45% at 85% 25%, rgba(129, 140, 248, 0.13), transparent 70%),
+        radial-gradient(60% 50% at 50% 95%, rgba(186, 230, 253, 0.08), transparent 70%);
+      --grid-color: rgba(186, 230, 253, 0.025);
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body[data-atmosphere="sakura"] {
+      --bg: #0c0710;
+      --surface: rgba(26, 15, 32, 0.92);
+      --surface-hover: rgba(38, 21, 46, 0.96);
+      --border: rgba(249, 168, 212, 0.16);
+      --border-hover: rgba(249, 168, 212, 0.38);
+      --text: #fdf2f8;
+      --muted: #c4a3ba;
+      --ice: #f9a8d4;
+      --accent: #fce7f3;
+      --btn-grad: linear-gradient(135deg, #ffffff 0%, #fbcfe8 100%);
+      --btn-shadow: rgba(249, 168, 212, 0.32);
+      --pill-bg: rgba(244, 114, 182, 0.12);
+      --pill-border: rgba(249, 168, 212, 0.26);
+      --pill-text: #fbcfe8;
+      --ambient:
+        radial-gradient(65% 50% at 15% 10%, rgba(244, 114, 182, 0.15), transparent 70%),
+        radial-gradient(50% 45% at 85% 25%, rgba(192, 132, 252, 0.14), transparent 70%),
+        radial-gradient(60% 50% at 50% 95%, rgba(251, 207, 232, 0.08), transparent 70%);
+      --grid-color: rgba(249, 168, 212, 0.03);
+    }
+
+    body[data-atmosphere="classic"] {
+      --bg: #07080d;
+      --surface: rgba(16, 18, 28, 0.92);
+      --surface-hover: rgba(24, 27, 42, 0.96);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-hover: rgba(255, 255, 255, 0.26);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --ice: #a5b4fc;
+      --accent: #e2e8f0;
+      --btn-grad: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      --btn-shadow: rgba(255, 255, 255, 0.18);
+      --pill-bg: rgba(165, 180, 252, 0.1);
+      --pill-border: rgba(165, 180, 252, 0.22);
+      --pill-text: #c7d2fe;
+      --ambient:
+        radial-gradient(60% 45% at 20% 10%, rgba(99, 102, 241, 0.11), transparent 70%),
+        radial-gradient(50% 45% at 85% 30%, rgba(148, 163, 184, 0.08), transparent 70%);
+      --grid-color: rgba(255, 255, 255, 0.025);
+    }
+
+    body:not([data-atmosphere="winter"]) .garland-top,
+    body:not([data-atmosphere="winter"]) .santa-hat,
+    body:not([data-atmosphere="winter"]) .has-snow::before {
+      display: none !important;
+    }
+
+    body:not([data-atmosphere="winter"]) .navbar-wrap {
+      top: 16px;
+    }
+
+    body[data-atmosphere="classic"] #snowCanvas {
+      display: none;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background: var(--ambient);
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+
+    footer { position: relative; z-index: 2; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Гирлянда */
+    .garland-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      z-index: 115;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .garland-svg { width: 100%; height: 100%; display: block; }
+
+    .bulb-unit {
+      animation: bulbTwinkle var(--dur, 2.6s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes bulbTwinkle {
+      0% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    .has-snow { position: relative; overflow: visible; }
+    .has-snow::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 10px;
+      right: 10px;
+      height: 13px;
+      pointer-events: none;
+      z-index: 3;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 22' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23cfe9ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2,14 C2,6 16,2 30,5 C40,7 48,1 66,2 C84,3 92,8 106,5 C120,2 138,1 150,7 C157,10 159,13 158,15 C154,18 145,12 136,16 C128,19 122,12 110,14 C98,16 92,20 82,15 C72,11 62,19 52,15 C42,11 32,18 22,14 C14,11 6,18 2,14 Z' fill='url(%23g)'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+
+    .santa-hat { position: absolute; pointer-events: none; z-index: 15; user-select: none; }
+    .santa-hat.hat-nav { width: 30px; top: -13px; right: -7px; transform: rotate(18deg); }
+
+    .logo-badge {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #03060c;
+      border: 1px solid var(--border-hover);
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    /* Навигация */
+    .navbar-wrap {
+      position: fixed;
+      top: 28px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 20px;
+      transition: top 0.3s ease;
+    }
+
+    .navbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 12px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 11px;
+      border-radius: var(--radius-pill);
+      transition: color var(--transition), background var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 6px; }
+
+    .dropdown-switcher { position: relative; }
+
+    .icon-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition);
+      white-space: nowrap;
+    }
+
+    .icon-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-hover);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 170px;
+      padding: 6px;
+      border-radius: 18px;
+      background: var(--bg);
+      border: 1px solid var(--border-hover);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      display: grid;
+      gap: 2px;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .dropdown-switcher.open .dropdown-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .dropdown-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .dropdown-option:hover,
+    .dropdown-option.active {
+      background: var(--pill-bg);
+      color: var(--text);
+    }
+
+    .opt-code { font-size: 11px; font-weight: 600; color: var(--ice); opacity: 0.9; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--btn-grad); color: #06101f; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px var(--btn-shadow); }
+
+    .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.11); border-color: var(--border-hover); transform: translateY(-2px); }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Заголовок страницы новостей */
+    .news-hero {
+      padding: 152px 0 40px;
+      text-align: center;
+    }
+
+    .news-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--pill-text);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .news-hero h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 16px;
+      background: var(--btn-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .news-hero p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 32px;
+      font-size: 1.04rem;
+    }
+
+    /* Фильтры категорий */
+    .news-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 42px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    .filter-btn.active {
+      background: var(--btn-grad);
+      color: #06101f;
+      border-color: transparent;
+    }
+
+    /* Сетка новостей */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      padding-bottom: 84px;
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .news-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .news-card.featured {
+      grid-column: 1 / -1;
+      padding: 36px;
+      background: linear-gradient(135deg, var(--surface), rgba(10, 14, 26, 0.96));
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .news-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ice);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+    }
+
+    .news-date {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .news-card h2 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.38;
+      margin-bottom: 12px;
+    }
+
+    .news-card.featured h2 {
+      font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    }
+
+    .news-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .news-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ice);
+    }
+
+    .news-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    /* Футер */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 42px 0;
+      background: rgba(4, 6, 12, 0.7);
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    /* Модальные окна */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(3, 6, 14, 0.84);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--border-hover);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal { transform: translateY(0) scale(1); }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-head h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.2rem;
+      line-height: 1.35;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .modal-article-body {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.75;
+      white-space: pre-line;
+      margin-bottom: 24px;
+    }
+
+    .social-list { display: grid; gap: 12px; }
+
+    /* Мобильное меню */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 96px;
+      left: 20px;
+      right: 20px;
+      z-index: 99;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+      flex-direction: column;
+      gap: 6px;
+      max-height: calc(100vh - 116px);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open { display: flex; }
+
+    .mobile-drawer a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 15px;
+    }
+
+    .mobile-drawer a:hover,
+    .mobile-drawer a.active { background: rgba(255, 255, 255, 0.08); }
+
+    .mobile-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-controls-grid button {
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mobile-controls-grid button.active {
+      background: var(--pill-bg);
+      border-color: var(--ice);
+      color: var(--text);
+    }
+
+    @media (max-width: 1140px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+    }
+
+    @media (max-width: 720px) {
+      .news-grid { grid-template-columns: 1fr; }
+      .news-card.featured { padding: 24px; }
+      .nav-actions .btn-primary { display: none; }
+      .atmo-text-label { display: none; }
+      .footer-row { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body data-atmosphere="winter">
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="santaRed" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f87171"/>
+        <stop offset="50%" stop-color="#dc2626"/>
+        <stop offset="100%" stop-color="#991b1b"/>
+      </linearGradient>
+      <symbol id="icon-santa-hat" viewBox="0 0 120 96">
+        <path d="M18 68 C22 28, 56 8, 96 22 C82 28, 86 42, 102 48 C88 54, 80 62, 82 70 Z" fill="url(#santaRed)"/>
+        <circle cx="104" cy="48" r="11" fill="#f8fafc"/>
+        <rect x="8" y="64" width="84" height="20" rx="10" fill="#f8fafc"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="bg-ambient"></div>
+  <div class="bg-grid"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div class="garland-top" id="topGarland" aria-hidden="true"></div>
+
+  <!-- Навигация -->
+  <header class="navbar-wrap">
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <span class="logo-badge">
+          <svg class="santa-hat hat-nav" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
+          <span>99</span><span>SQ</span>
+        </span>
+        <span>99SQ COMPANY</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="navHome">Главная</a></li>
+        <li><a href="news.html" class="active" data-i18n="navNews">Новости</a></li>
+        <li><a href="#" data-link="squadovka" target="_blank" rel="noopener noreferrer">Squadovka</a></li>
+        <li><a href="#" data-link="tokyoIncident" target="_blank" rel="noopener noreferrer">Tokyo Incident</a></li>
+        <li><a href="index.html#groups" data-i18n="navDevs">Разработчики</a></li>
+        <li><a href="index.html#faq" data-i18n="navFaq">FAQ</a></li>
+        <li><a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="dropdown-switcher" id="atmoSwitcher">
+          <button class="icon-pill-btn" id="atmoToggle" aria-label="Сменить атмосферу">
+            <span id="currentAtmoIcon">❄️</span>
+            <span class="atmo-text-label" id="currentAtmoLabel" data-i18n="atmoWinter">Зима</span>
+            <span style="font-size: 10px; opacity: 0.7;">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-option" data-set-atmo="winter"><span data-i18n="atmoWinter">Зима</span><span class="opt-code">❄️</span></button>
+            <button class="dropdown-option" data-set-atmo="sakura"><span data-i18n="atmoSakura">Сакура</span><span class="opt-code">🌸</span></button>
+            <button class="dropdown-option" data-set-atmo="classic"><span data-i18n="atmoClassic">Классика</span><span class="opt-code">🌙</span></button>
+          </div>
+        </div>
+
+        <div class="dropdown-switcher" id="langSwitcher">
+          <button class="icon-pill-btn" id="langToggle" aria-label="Выбрать язык">
+            <span id="currentLangLabel">RU</span>
+            <span style="font-size: 10px; opacity: 0.7;">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-option" data-set-lang="ua"><span>Українська</span><span class="opt-code">UA</span></button>
+            <button class="dropdown-option" data-set-lang="ru"><span>Русский</span><span class="opt-code">RU</span></button>
+            <button class="dropdown-option" data-set-lang="en"><span>English</span><span class="opt-code">EN</span></button>
+            <button class="dropdown-option" data-set-lang="pl"><span>Polski</span><span class="opt-code">PL</span></button>
+            <button class="dropdown-option" data-set-lang="de"><span>Deutsch</span><span class="opt-code">DE</span></button>
+            <button class="dropdown-option" data-set-lang="ja"><span>日本語</span><span class="opt-code">JP</span></button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary has-snow" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" data-i18n="mobHome">Главная страница</a>
+    <a href="news.html" class="active" data-i18n="navNews">Новости</a>
+    <a href="#" data-link="squadovka" target="_blank" rel="noopener noreferrer">Squadovka ↗</a>
+    <a href="#" data-link="tokyoIncident" target="_blank" rel="noopener noreferrer">Tokyo Incident ↗</a>
+    <a href="index.html#groups" data-i18n="mobDevs">Разработчики сайта</a>
+    <a href="index.html#faq" data-i18n="navFaq">FAQ</a>
+    <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
+    <button class="btn btn-primary has-snow" style="margin-top: 8px;" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+
+    <div class="mobile-controls-grid">
+      <button data-set-atmo="winter">❄️ <span data-i18n="atmoWinter">Зима</span></button>
+      <button data-set-atmo="sakura">🌸 <span data-i18n="atmoSakura">Сакура</span></button>
+      <button data-set-atmo="classic">🌙 <span data-i18n="atmoClassic">Классика</span></button>
+    </div>
+
+    <div class="mobile-controls-grid">
+      <button data-set-lang="ua">UA</button>
+      <button data-set-lang="ru">RU</button>
+      <button data-set-lang="en">EN</button>
+      <button data-set-lang="pl">PL</button>
+      <button data-set-lang="de">DE</button>
+      <button data-set-lang="ja">JP</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="news-hero">
+      <span class="news-pill" data-i18n="newsPill">📰 DEVBLOG • 99SQ STUDIO</span>
+      <h1 data-i18n="newsPageTitle">Новости и обновления</h1>
+      <p data-i18n="newsPageDesc">
+        Девлоги, релизы лаунчера, обновления Squadovka и Tokyo Incident, а также главные события сообщества 99 SQUAD.
+      </p>
+
+      <div class="news-filters" id="newsFilters">
+        <button class="filter-btn active" data-filter="all" data-i18n="catAll">Все</button>
+        <button class="filter-btn" data-filter="studio" data-i18n="catStudio">Студия</button>
+        <button class="filter-btn" data-filter="launcher" data-i18n="catLauncher">Лаунчер</button>
+        <button class="filter-btn" data-filter="games" data-i18n="catGames">Игры</button>
+      </div>
+    </section>
+
+    <section class="news-grid" id="newsGrid"></section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>99SQUAD STUDIO • 2026</span>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="navHome">Главная</a>
+        <a href="index.html#faq" data-i18n="navFaq">FAQ</a>
+        <a href="#" data-modal="launcherModal" data-i18n="footerLauncher">Лаунчер</a>
+        <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модалка чтения новости -->
+  <div class="modal-backdrop" id="articleModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="news-badge" id="articleBadge" style="margin-bottom: 10px;"></span>
+          <h3 id="articleTitle"></h3>
+          <div class="news-date" id="articleDate" style="margin-top: 6px;"></div>
+        </div>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <div class="modal-article-body" id="articleBody"></div>
+      <a href="#" id="articleActionLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:none; width:100%;"></a>
+    </div>
+  </div>
+
+  <!-- Модалка лаунчера -->
+  <div class="modal-backdrop" id="launcherModal">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-head">
+        <h3>99SQ Launcher</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 22px;" data-i18n="modalLauncherDesc">
+        Единый лаунчер для быстрого доступа к играм, программам и обновлениям от 99 SQUAD.
+      </p>
+      <a href="#" data-link="launcher" class="btn btn-primary has-snow" style="width: 100%;" data-i18n="modalLauncherBtn">
+        Скачать для Windows (.exe)
+      </a>
+    </div>
+  </div>
+
+  <!-- Модалка соцсетей -->
+  <div class="modal-backdrop" id="socialsModal">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-head">
+        <h3 data-i18n="modalSocialsTitle">Соцсети 99 SQUAD</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 22px;" data-i18n="modalSocialsDesc">
+        Подписывайтесь, чтобы следить за разработкой проектов и обновлениями студии.
+      </p>
+      <div class="social-list">
+        <a href="#" data-link="telegram" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Telegram</a>
+        <a href="#" data-link="discord" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Discord</a>
+        <a href="#" data-link="youtube" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SITE_CONFIG = {
+      links: {
+        squadovka: "https://squadovka.onrender.com/",
+        tokyoIncident: "https://ha1ne99sq.itch.io/tokyo-incident",
+        launcher: "https://sites.google.com/view/99sq-www/скачать-лаунчер",
+        telegram: "https://t.me/deveddevedsquad",
+        discord: "https://discord.gg/wpga5X8v9",
+        youtube: "https://www.youtube.com/@Ha1ne99"
+      }
+    };
+
+    /* =====================================================================
+       СПИСОК НОВОСТЕЙ — добавляйте новые посты прямо в начало этого массива.
+       Поля title / summary / content можно писать обычной строкой ("Текст")
+       или объектом с переводами ({ ru: "...", ua: "...", en: "..." }).
+       ===================================================================== */
+    const NEWS_ITEMS = [
+      {
+        id: 1,
+        featured: true,
+        category: "studio",
+        date: "01.12.2026",
+        title: {
+          ru: "Большое зимнее обновление сайта 99 SQUAD",
+          ua: "Велике зимове оновлення сайту 99 SQUAD",
+          en: "Major Winter Redesign of the 99 SQUAD Website",
+          pl: "Wielka zimowa aktualizacja strony 99 SQUAD",
+          de: "Großes Winter-Update der 99 SQUAD Website",
+          ja: "99 SQUAD 公式サイト 大型ウィンターアップデート"
+        },
+        summary: {
+          ru: "Мы обновили дизайн сайта, добавили переключатель атмосферы (Зима, Сакура и Классика), раздел FAQ и отдельную вкладку новостей.",
+          ua: "Ми оновили дизайн сайту, додали перемикач атмосфери (Зима, Сакура та Класика), розділ FAQ і окрему вкладку новин.",
+          en: "We redesigned the site and added an atmosphere switcher (Winter, Sakura, Classic), an FAQ section, and a dedicated News hub.",
+          pl: "Odświeżyliśmy stronę, dodaliśmy przełącznik atmosfery (Zima, Sakura, Klasyka), sekcję FAQ oraz osobną zakładkę nowości.",
+          de: "Wir haben das Design erneuert und einen Atmosphären-Schalter, einen FAQ-Bereich sowie eine eigene News-Seite hinzugefügt.",
+          ja: "サイトデザインを刷新し、テーマ切替（冬・桜・クラシック）、FAQ、そして専用のニュースページを追加しました。"
+        },
+        content: {
+          ru: "К зимнему сезону и наступающему 2027 году сайт 99SQ Studio получил масштабное обновление.\n\nЧто нового:\n• Переключатель атмосферы прямо в шапке — можно выбрать праздничную Зиму, спокойную Сакуру с лепестками или строгую Классику без анимаций.\n• Оптимизирована производительность: убраны тяжёлые размытия и оптимизирована отрисовка частиц.\n• Добавлены 6 языков интерфейса, блок FAQ и отдельная страница новостей.\n\nНад сайтом и технической частью работал Ha1ne, над приложениями и рядом технических решений — R3take.",
+          ua: "До зимового сезону та прийдешнього 2027 року сайт 99SQ Studio отримав масштабне оновлення.\n\nЩо нового:\n• Перемикач атмосфери прямо в шапці — Зима, Сакура або Класика.\n• Оптимізована продуктивність і плавність анімацій.\n• Додано 6 мов інтерфейсу, блок FAQ та окрему сторінку новин.",
+          en: "Ahead of the winter season and upcoming 2027, the 99SQ Studio website received a major overhaul.\n\nHighlights:\n• Atmosphere switcher right in the header: Winter, Sakura petals, or clean Classic mode.\n• Improved rendering performance and reduced CPU/GPU load.\n• 6 languages, an interactive FAQ section, and this dedicated News hub."
+        },
+        linkUrl: "https://t.me/deveddevedsquad",
+        linkLabel: {
+          ru: "Обсудить в Telegram ↗",
+          ua: "Обговорити в Telegram ↗",
+          en: "Discuss on Telegram ↗"
+        }
+      },
+      {
+        id: 2,
+        category: "launcher",
+        date: "30.11.2026",
+        title: {
+          ru: "99SQ Launcher — единый доступ к проектам студии",
+          ua: "99SQ Launcher — єдиний доступ до проєктів студії",
+          en: "99SQ Launcher — All Studio Projects in One Client",
+          pl: "99SQ Launcher — wszystkie projekty w jednym miejscu",
+          de: "99SQ Launcher — Alle Projekte in einem Client",
+          ja: "99SQ Launcher — 全プロジェクトをひとつに"
+        },
+        summary: {
+          ru: "Официальный лаунчер для Windows упрощает скачивание и запуск наших игр и программ без лишних шагов.",
+          ua: "Офіційний лаунчер для Windows спрощує завантаження та запуск наших ігор і програм без зайвих кроків.",
+          en: "Our official Windows launcher simplifies downloading and running 99 SQUAD games and tools with zero friction."
+        },
+        content: {
+          ru: "99SQ Launcher объединяет актуальные релизы сообщества в одном окне.\n\nЧерез лаунчер можно быстро скачивать свежие билды, получать доступ к нашим утилитам и не пропустить новые обновления. Скачать актуальную версию для Windows (.exe) можно прямо по кнопке «Скачать лаунчер» в верхнем меню.",
+          ua: "99SQ Launcher об'єднує актуальні релізи спільноти в одному вікні.\n\nЗавантажити свіжу версію для Windows (.exe) можна за кнопкою «Завантажити лаунчер» у верхньому меню.",
+          en: "99SQ Launcher brings our community releases together in one lightweight desktop app.\n\nGrab the latest Windows (.exe) build using the Download Launcher button in the navigation bar."
+        },
+        linkUrl: SITE_CONFIG.links.launcher,
+        linkLabel: {
+          ru: "Перейти к загрузке ↗",
+          ua: "Перейти до завантаження ↗",
+          en: "Go to Download ↗"
+        }
+      },
+      {
+        id: 3,
+        category: "games",
+        date: "24.11.2026",
+        title: {
+          ru: "Tokyo Incident и Squadovka — статус активных разработок",
+          ua: "Tokyo Incident та Squadovka — статус активних розробок",
+          en: "Tokyo Incident & Squadovka — Development Update",
+          pl: "Tokyo Incident i Squadovka — status prac",
+          de: "Tokyo Incident & Squadovka — Entwicklungsstatus",
+          ja: "Tokyo Incident & Squadovka — 開発状況"
+        },
+        summary: {
+          ru: "Продолжаем развивать наши ключевые направления: игровой проект Tokyo Incident на itch.io и веб-платформу Squadovka.",
+          ua: "Продовжуємо розвивати ключові напрямки: ігровий проєкт Tokyo Incident на itch.io та вебплатформу Squadovka.",
+          en: "Work continues on our flagship projects: the Tokyo Incident game on itch.io and the Squadovka web project."
+        },
+        content: {
+          ru: "Обе ветки 99 SQUAD — программисты и разработчики игр — активно работают над обновлениями.\n\n• Tokyo Incident доступен на нашей странице itch.io — заглядывайте за материалами и новыми сборками.\n• Squadovka продолжает развиваться на собственном домене и получает регулярные правки.\n\nСледите за ближайшими девлогами здесь и в нашем Telegram!",
+          ua: "Обидва напрямки 99 SQUAD активно працюють над оновленнями.\n\n• Tokyo Incident доступний на itch.io.\n• Squadovka продовжує розвиватися та отримує регулярні покращення.",
+          en: "Both branches of 99 SQUAD—programmers and game developers—are actively pushing updates.\n\nCheck out Tokyo Incident on itch.io and visit Squadovka directly from the navigation bar."
+        },
+        linkUrl: SITE_CONFIG.links.tokyoIncident,
+        linkLabel: {
+          ru: "Открыть Tokyo Incident ↗",
+          ua: "Відкрити Tokyo Incident ↗",
+          en: "Open Tokyo Incident ↗"
+        }
+      }
+    ];
+
+    const TRANSLATIONS = {
+      ru: {
+        code: "RU", navHome: "Главная", navNews: "Новости", mobHome: "Главная страница",
+        navDevs: "Разработчики", mobDevs: "Разработчики сайта", navFaq: "FAQ", navSocials: "Соцсети",
+        atmoWinter: "Зима", atmoSakura: "Сакура", atmoClassic: "Классика",
+        btnLauncher: "Скачать лаунчер", footerLauncher: "Лаунчер",
+        newsPill: "📰 DEVBLOG • 99SQ STUDIO", newsPageTitle: "Новости и обновления",
+        newsPageDesc: "Девлоги, релизы лаунчера, обновления Squadovka и Tokyo Incident, а также главные события сообщества 99 SQUAD.",
+        catAll: "Все", catStudio: "Студия", catLauncher: "Лаунчер", catGames: "Игры",
+        readMore: "Читать полностью →", emptyNews: "В этой категории пока нет новостей.",
+        modalLauncherDesc: "Единый лаунчер для быстрого доступа к играм, программам и обновлениям от 99 SQUAD.",
+        modalLauncherBtn: "Скачать для Windows (.exe)",
+        modalSocialsTitle: "Соцсети 99 SQUAD",
+        modalSocialsDesc: "Подписывайтесь, чтобы следить за разработкой проектов и обновлениями студии."
+      },
+      ua: {
+        code: "UA", navHome: "Головна", navNews: "Новини", mobHome: "Головна сторінка",
+        navDevs: "Розробники", mobDevs: "Розробники сайту", navFaq: "FAQ", navSocials: "Соцмережі",
+        atmoWinter: "Зима", atmoSakura: "Сакура", atmoClassic: "Класика",
+        btnLauncher: "Завантажити лаунчер", footerLauncher: "Лаунчер",
+        newsPill: "📰 DEVBLOG • 99SQ STUDIO", newsPageTitle: "Новини та оновлення",
+        newsPageDesc: "Девлоги, релізи лаунчера, оновлення Squadovka і Tokyo Incident, а також головні події спільноти 99 SQUAD.",
+        catAll: "Усі", catStudio: "Студія", catLauncher: "Лаунчер", catGames: "Ігри",
+        readMore: "Читати повністю →", emptyNews: "У цій категорії поки немає новин.",
+        modalLauncherDesc: "Єдиний лаунчер для швидкого доступу до ігор, програм та оновлень від 99 SQUAD.",
+        modalLauncherBtn: "Завантажити для Windows (.exe)",
+        modalSocialsTitle: "Соцмережі 99 SQUAD",
+        modalSocialsDesc: "Підписуйтесь, щоб стежити за розробкою проєктів та оновленнями студії."
+      },
+      en: {
+        code: "EN", navHome: "Home", navNews: "News", mobHome: "Home Page",
+        navDevs: "Developers", mobDevs: "Site Developers", navFaq: "FAQ", navSocials: "Socials",
+        atmoWinter: "Winter", atmoSakura: "Sakura", atmoClassic: "Classic",
+        btnLauncher: "Download Launcher", footerLauncher: "Launcher",
+        newsPill: "📰 DEVBLOG • 99SQ STUDIO", newsPageTitle: "News & Updates",
+        newsPageDesc: "Devlogs, launcher releases, Squadovka & Tokyo Incident updates, and 99 SQUAD studio announcements.",
+        catAll: "All", catStudio: "Studio", catLauncher: "Launcher", catGames: "Games",
+        readMore: "Read more →", emptyNews: "No news posts in this category yet.",
+        modalLauncherDesc: "All-in-one launcher for quick access to games, software, and updates from 99 SQUAD.",
+        modalLauncherBtn: "Download for Windows (.exe)",
+        modalSocialsTitle: "99 SQUAD Socials",
+        modalSocialsDesc: "Follow us to keep up with project development and studio updates."
+      },
+      pl: {
+        code: "PL", navHome: "Główna", navNews: "Nowości", mobHome: "Strona główna",
+        navDevs: "Twórcy", mobDevs: "Twórcy strony", navFaq: "FAQ", navSocials: "Social Media",
+        atmoWinter: "Zima", atmoSakura: "Sakura", atmoClassic: "Klasyka",
+        btnLauncher: "Pobierz launcher", footerLauncher: "Launcher",
+        newsPill: "📰 DEVBLOG • 99SQ STUDIO", newsPageTitle: "Nowości i aktualizacje",
+        newsPageDesc: "Devlogi, wydania launchera, aktualizacje Squadovka i Tokyo Incident oraz ogłoszenia 99 SQUAD.",
+        catAll: "Wszystkie", catStudio: "Studio", catLauncher: "Launcher", catGames: "Gry",
+        readMore: "Czytaj dalej →", emptyNews: "Brak wpisów w tej kategorii.",
+        modalLauncherDesc: "Jeden launcher do szybkiego dostępu do gier, programów i aktualizacji 99 SQUAD.",
+        modalLauncherBtn: "Pobierz dla Windows (.exe)",
+        modalSocialsTitle: "Social Media 99 SQUAD",
+        modalSocialsDesc: "Obserwuj nas, aby śledzić rozwój projektów i aktualizacje studia."
+      },
+      de: {
+        code: "DE", navHome: "Startseite", navNews: "Neuigkeiten", mobHome: "Startseite",
+        navDevs: "Entwickler", mobDevs: "Website-Entwickler", navFaq: "FAQ", navSocials: "Netzwerke",
+        atmoWinter: "Winter", atmoSakura: "Sakura", atmoClassic: "Klassik",
+        btnLauncher: "Launcher laden", footerLauncher: "Launcher",
+        newsPill: "📰 DEVBLOG • 99SQ STUDIO", newsPageTitle: "Neuigkeiten & Updates",
+        newsPageDesc: "Devlogs, Launcher-Releases, Updates zu Squadovka & Tokyo Incident sowie Ankündigungen von 99 SQUAD.",
+        catAll: "Alle", catStudio: "Studio", catLauncher: "Launcher", catGames: "Spiele",
+        readMore: "Weiterlesen →", emptyNews: "Noch keine Beiträge in dieser Kategorie.",
+        modalLauncherDesc: "Zentraler Launcher für schnellen Zugriff auf Spiele, Programme und Updates von 99 SQUAD.",
+        modalLauncherBtn: "Für Windows laden (.exe)",
+        modalSocialsTitle: "99 SQUAD Netzwerke",
+        modalSocialsDesc: "Folge uns, um die Projektentwicklung und Studio-Updates zu verfolgen."
+      },
+      ja: {
+        code: "JP", navHome: "ホーム", navNews: "ニュース", mobHome: "ホーム",
+        navDevs: "開発者", mobDevs: "サイト開発者", navFaq: "FAQ", navSocials: "SNS",
+        atmoWinter: "冬", atmoSakura: "桜", atmoClassic: "クラシック",
+        btnLauncher: "ランチャー取得", footerLauncher: "ランチャー",
+        newsPill: "📰 DEVBLOG • 99SQ STUDIO", newsPageTitle: "ニュース＆アップデート",
+        newsPageDesc: "99 SQUADの開発ブログ、ランチャー更新、SquadovkaやTokyo Incidentの最新情報をお届けします。",
+        catAll: "すべて", catStudio: "スタジオ", catLauncher: "ランチャー", catGames: "ゲーム",
+        readMore: "続きを読む →", emptyNews: "このカテゴリの記事はまだありません。",
+        modalLauncherDesc: "99 SQUADのゲームやアプリ、アップデートに素早くアクセスできる統合ランチャー。",
+        modalLauncherBtn: "Windows版をダウンロード (.exe)",
+        modalSocialsTitle: "99 SQUAD 公式SNS",
+        modalSocialsDesc: "プロジェクトの開発状況やスタジオの最新情報をフォローしよう。"
+      }
+    };
+
+    const CAT_KEY_MAP = { studio: 'catStudio', launcher: 'catLauncher', games: 'catGames' };
+    const ATMO_META = {
+      winter: { icon: '❄️', key: 'atmoWinter' },
+      sakura: { icon: '🌸', key: 'atmoSakura' },
+      classic: { icon: '🌙', key: 'atmoClassic' }
+    };
+
+    const langSwitcher = document.getElementById('langSwitcher');
+    const atmoSwitcher = document.getElementById('atmoSwitcher');
+    const currentLangLabel = document.getElementById('currentLangLabel');
+    const currentAtmoIcon = document.getElementById('currentAtmoIcon');
+    const currentAtmoLabel = document.getElementById('currentAtmoLabel');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const newsGrid = document.getElementById('newsGrid');
+
+    let currentLang = localStorage.getItem('99sq_lang') || 'ru';
+    if (!TRANSLATIONS[currentLang]) currentLang = 'ru';
+
+    let currentAtmo = localStorage.getItem('99sq_atmosphere') || 'winter';
+    if (!ATMO_META[currentAtmo]) currentAtmo = 'winter';
+
+    let currentFilter = 'all';
+
+    function tField(val) {
+      if (!val) return '';
+      if (typeof val === 'string') return val;
+      return val[currentLang] || val.en || val.ru || Object.values(val)[0];
+    }
+
+    function renderNews() {
+      const dict = TRANSLATIONS[currentLang];
+      const filtered = currentFilter === 'all'
+        ? NEWS_ITEMS
+        : NEWS_ITEMS.filter((item) => item.category === currentFilter);
+
+      if (!filtered.length) {
+        newsGrid.innerHTML = `<div class="news-empty">${dict.emptyNews}</div>`;
+        return;
+      }
+
+      newsGrid.innerHTML = filtered.map((item) => {
+        const badgeText = dict[CAT_KEY_MAP[item.category]] || item.category;
+        const featuredClass = item.featured && currentFilter === 'all' ? 'featured' : '';
+        return `
+          <article class="news-card ${featuredClass}" data-news-id="${item.id}">
+            <div>
+              <div class="news-meta">
+                <span class="news-badge">${badgeText}</span>
+                <span class="news-date">${item.date}</span>
+              </div>
+              <h2>${tField(item.title)}</h2>
+              <p>${tField(item.summary)}</p>
+            </div>
+            <div class="news-card-foot">
+              <span>${dict.readMore}</span>
+              <span>↗</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      newsGrid.querySelectorAll('.news-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = Number(card.dataset.newsId);
+          const item = NEWS_ITEMS.find((n) => n.id === id);
+          if (item) openArticleModal(item);
+        });
+      });
+    }
+
+    function openArticleModal(item) {
+      const dict = TRANSLATIONS[currentLang];
+      document.getElementById('articleBadge').textContent = dict[CAT_KEY_MAP[item.category]] || item.category;
+      document.getElementById('articleTitle').textContent = tField(item.title);
+      document.getElementById('articleDate').textContent = item.date;
+      document.getElementById('articleBody').textContent = tField(item.content);
+
+      const actionLink = document.getElementById('articleActionLink');
+      if (item.linkUrl) {
+        actionLink.href = item.linkUrl;
+        actionLink.textContent = tField(item.linkLabel) || '↗';
+        actionLink.style.display = 'inline-flex';
+      } else {
+        actionLink.style.display = 'none';
+      }
+
+      document.getElementById('articleModal').classList.add('open');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderNews();
+      });
+    });
+
+    function updateAtmoLabel() {
+      const meta = ATMO_META[currentAtmo];
+      const dict = TRANSLATIONS[currentLang];
+      currentAtmoIcon.textContent = meta.icon;
+      currentAtmoLabel.dataset.i18n = meta.key;
+      currentAtmoLabel.textContent = dict[meta.key];
+    }
+
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : 'ru';
+      const dict = TRANSLATIONS[currentLang];
+      document.documentElement.lang = currentLang === 'ua' ? 'uk' : currentLang;
+      currentLangLabel.textContent = dict.code;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.setLang === currentLang);
+      });
+
+      updateAtmoLabel();
+      localStorage.setItem('99sq_lang', currentLang);
+      renderNews();
+    }
+
+    function applyAtmosphere(atmo) {
+      currentAtmo = ATMO_META[atmo] ? atmo : 'winter';
+      document.body.dataset.atmosphere = currentAtmo;
+
+      document.querySelectorAll('[data-set-atmo]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.setAtmo === currentAtmo);
+      });
+
+      updateAtmoLabel();
+      localStorage.setItem('99sq_atmosphere', currentAtmo);
+
+      if (currentAtmo === 'winter') buildTopGarland();
+      restartParticles();
+    }
+
+    document.getElementById('langToggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      atmoSwitcher.classList.remove('open');
+      langSwitcher.classList.toggle('open');
+    });
+
+    document.getElementById('atmoToggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      langSwitcher.classList.remove('open');
+      atmoSwitcher.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!langSwitcher.contains(e.target)) langSwitcher.classList.remove('open');
+      if (!atmoSwitcher.contains(e.target)) atmoSwitcher.classList.remove('open');
+    });
+
+    document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.dataset.setLang);
+        langSwitcher.classList.remove('open');
+        mobileDrawer.classList.remove('open');
+      });
+    });
+
+    document.querySelectorAll('[data-set-atmo]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyAtmosphere(btn.dataset.setAtmo);
+        atmoSwitcher.classList.remove('open');
+        mobileDrawer.classList.remove('open');
+      });
+    });
+
+    document.querySelectorAll('[data-link]').forEach((el) => {
+      const url = SITE_CONFIG.links[el.dataset.link]?.trim();
+      if (url) el.href = url;
+    });
+
+    /* Гирлянда */
+    const GARLAND_COLORS = ['#38bdf8', '#fbbf24', '#f87171', '#34d399', '#a78bfa'];
+    function buildTopGarland() {
+      const container = document.getElementById('topGarland');
+      if (!container) return;
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || 40;
+      const count = Math.max(6, Math.ceil(width / 66));
+      const segW = width / count;
+      let wirePath = `M 0 2`;
+      let bulbsMarkup = '';
+
+      for (let i = 0; i < count; i++) {
+        const x0 = i * segW;
+        const x1 = (i + 1) * segW;
+        const cx = (x0 + x1) / 2;
+        wirePath += ` Q ${cx.toFixed(1)} 26.1, ${x1.toFixed(1)} 2`;
+        const color = GARLAND_COLORS[i % GARLAND_COLORS.length];
+        const delay = ((i * 0.37) % 2.4).toFixed(2);
+        const dur = (2.1 + (i % 4) * 0.35).toFixed(2);
+        bulbsMarkup += `
+          <g transform="translate(${cx.toFixed(1)}, 19)">
+            <rect x="-2.4" y="-5" width="4.8" height="4.2" rx="1" fill="#334155"/>
+            <g class="bulb-unit" style="--delay:${delay}s; --dur:${dur}s;">
+              <circle cx="0" cy="4.2" r="11" fill="${color}" opacity="0.22"/>
+              <ellipse cx="0" cy="4.2" rx="4.2" ry="6.2" fill="${color}"/>
+              <circle cx="-1.3" cy="2.2" r="1.2" fill="#ffffff" opacity="0.8"/>
+            </g>
+          </g>
+        `;
+      }
+
+      container.innerHTML = `
+        <svg class="garland-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+          <path d="${wirePath}" stroke="rgba(148, 163, 184, 0.42)" stroke-width="1.8" fill="none"/>
+          ${bulbsMarkup}
+        </svg>
+      `;
+    }
+
+    /* Частицы */
+    const snowCanvas = document.getElementById('snowCanvas');
+    const ctx = snowCanvas.getContext('2d');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const PARTICLE_LAYERS = [
+      { winter: 'rgba(224, 242, 254, 0.25)', sakura: 'rgba(251, 207, 232, 0.35)', items: [] },
+      { winter: 'rgba(224, 242, 254, 0.45)', sakura: 'rgba(249, 168, 212, 0.55)', items: [] },
+      { winter: 'rgba(224, 242, 254, 0.68)', sakura: 'rgba(244, 114, 182, 0.72)', items: [] }
+    ];
+    let animId = null;
+
+    function initParticles() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      PARTICLE_LAYERS.forEach((l) => { l.items = []; });
+      const isSakura = currentAtmo === 'sakura';
+      const count = Math.min(isSakura ? 34 : 55, Math.floor(window.innerWidth / (isSakura ? 36 : 26)));
+
+      for (let i = 0; i < count; i++) {
+        const layer = PARTICLE_LAYERS[i % PARTICLE_LAYERS.length];
+        layer.items.push({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          r: isSakura ? Math.random() * 3.2 + 2.4 : Math.random() * 1.9 + 0.8,
+          speed: isSakura ? Math.random() * 0.7 + 0.45 : Math.random() * 0.75 + 0.35,
+          drift: isSakura ? Math.random() * 0.5 + 0.15 : Math.random() * 0.4 - 0.2,
+          phase: Math.random() * Math.PI * 2,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.03
+        });
+      }
+    }
+
+    function drawParticles() {
+      if (document.hidden || prefersReducedMotion || currentAtmo === 'classic') {
+        animId = null;
+        return;
+      }
+      const w = snowCanvas.width;
+      const h = snowCanvas.height;
+      const isSakura = currentAtmo === 'sakura';
+      ctx.clearRect(0, 0, w, h);
+
+      for (const layer of PARTICLE_LAYERS) {
+        ctx.fillStyle = isSakura ? layer.sakura : layer.winter;
+        if (!isSakura) {
+          ctx.beginPath();
+          for (const f of layer.items) {
+            f.y += f.speed;
+            f.phase += 0.012;
+            f.x += Math.sin(f.phase) * 0.3 + f.drift;
+            if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+            if (f.x > w + 5) f.x = -5;
+            if (f.x < -5) f.x = w + 5;
+            ctx.moveTo(f.x + f.r, f.y);
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          }
+          ctx.fill();
+        } else {
+          for (const p of layer.items) {
+            p.y += p.speed;
+            p.phase += 0.018;
+            p.rot += p.rotSpeed;
+            p.x += Math.sin(p.phase) * 0.55 + p.drift;
+            if (p.y > h + 10) { p.y = -10; p.x = Math.random() * w; }
+            if (p.x > w + 10) p.x = -10;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+      }
+      animId = requestAnimationFrame(drawParticles);
+    }
+
+    function restartParticles() {
+      if (animId) { cancelAnimationFrame(animId); animId = null; }
+      ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      if (!prefersReducedMotion && currentAtmo !== 'classic') {
+        initParticles();
+        drawParticles();
+      }
+    }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (currentAtmo === 'winter') buildTopGarland();
+        if (!prefersReducedMotion && currentAtmo !== 'classic') initParticles();
+      }, 150);
+    });
+
+    /* Меню и модалки */
+    document.getElementById('menuToggle').addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+    mobileDrawer.querySelectorAll('a, button:not([data-set-lang]):not([data-set-atmo])').forEach((el) => {
+      el.addEventListener('click', () => mobileDrawer.classList.remove('open'));
+    });
+
+    document.querySelectorAll('[data-modal]').forEach((trigger) => {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        const modal = document.getElementById(trigger.dataset.modal);
+        if (modal) modal.classList.add('open');
+      });
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop || e.target.hasAttribute('data-close')) {
+          backdrop.classList.remove('open');
+        }
+      });
+    });
+
+    applyLanguage(currentLang);
+    applyAtmosphere(currentAtmo);
+  </script>
+</body>
+</html>
