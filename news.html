@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Новости — 99 SQUAD (99SQ Studio)</title>
   <meta name="description" content="Новости, девлоги и обновления проектов 99 SQUAD: 99SQ Launcher, Squadovka, Tokyo Incident." />
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
-  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap)" rel="stylesheet" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="darkreader-lock" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: dark;
       --bg: #060911;
       --surface: rgba(14, 21, 35, 0.92);
       --surface-hover: rgba(20, 31, 52, 0.96);
@@ -19,7 +22,8 @@
       --muted: #93a8c4;
       --ice: #7dd3fc;
       --accent: #e0f2fe;
-      --btn-grad: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%);
+      --btn-grad: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 100%);
+      --title-grad: linear-gradient(180deg, #f0f9ff 0%, #7dd3fc 100%);
       --btn-shadow: rgba(125, 211, 252, 0.3);
       --pill-bg: rgba(125, 211, 252, 0.1);
       --pill-border: rgba(186, 230, 253, 0.22);
@@ -44,7 +48,8 @@
       --muted: #c4a3ba;
       --ice: #f9a8d4;
       --accent: #fce7f3;
-      --btn-grad: linear-gradient(135deg, #ffffff 0%, #fbcfe8 100%);
+      --btn-grad: linear-gradient(135deg, #fce7f3 0%, #f472b6 100%);
+      --title-grad: linear-gradient(180deg, #fdf2f8 0%, #f9a8d4 100%);
       --btn-shadow: rgba(249, 168, 212, 0.32);
       --pill-bg: rgba(244, 114, 182, 0.12);
       --pill-border: rgba(249, 168, 212, 0.26);
@@ -66,7 +71,8 @@
       --muted: #94a3b8;
       --ice: #a5b4fc;
       --accent: #e2e8f0;
-      --btn-grad: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      --btn-grad: linear-gradient(135deg, #e2e8f0 0%, #a5b4fc 100%);
+      --title-grad: linear-gradient(180deg, #f8fafc 0%, #a5b4fc 100%);
       --btn-shadow: rgba(255, 255, 255, 0.18);
       --pill-bg: rgba(165, 180, 252, 0.1);
       --pill-border: rgba(165, 180, 252, 0.22);
@@ -170,7 +176,7 @@
       height: 13px;
       pointer-events: none;
       z-index: 3;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)' viewBox='0 0 160 22' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23cfe9ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2,14 C2,6 16,2 30,5 C40,7 48,1 66,2 C84,3 92,8 106,5 C120,2 138,1 150,7 C157,10 159,13 158,15 C154,18 145,12 136,16 C128,19 122,12 110,14 C98,16 92,20 82,15 C72,11 62,19 52,15 C42,11 32,18 22,14 C14,11 6,18 2,14 Z' fill='url(%23g)'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 22' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23cfe9ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2,14 C2,6 16,2 30,5 C40,7 48,1 66,2 C84,3 92,8 106,5 C120,2 138,1 150,7 C157,10 159,13 158,15 C154,18 145,12 136,16 C128,19 122,12 110,14 C98,16 92,20 82,15 C72,11 62,19 52,15 C42,11 32,18 22,14 C14,11 6,18 2,14 Z' fill='url(%23g)'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-size: 100% 100%;
     }
@@ -394,7 +400,9 @@
       font-weight: 800;
       line-height: 1.12;
       margin-bottom: 16px;
-      background: var(--btn-grad);
+      color: var(--text);
+      background: var(--title-grad);
+      background-clip: text;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -429,7 +437,13 @@
     }
 
     .filter-btn:hover { color: var(--text); border-color: var(--border-hover); }
-    .filter-btn.active { background: var(--btn-grad); color: #06101f; border-color: transparent; }
+
+    .filter-btn.active {
+      background: var(--btn-grad);
+      color: #06101f;
+      border-color: transparent;
+      box-shadow: 0 6px 20px var(--btn-shadow);
+    }
 
     /* Сетка новостей */
     .news-grid {
@@ -882,12 +896,12 @@
   <script>
     const SITE_CONFIG = {
       links: {
-        squadovka: "[https://squadovka.onrender.com/](https://squadovka.onrender.com/)",
-        tokyoIncident: "[https://ha1ne99sq.itch.io/tokyo-incident](https://ha1ne99sq.itch.io/tokyo-incident)",
-        launcher: "[https://sites.google.com/view/99sq-www/скачать-лаунчер](https://sites.google.com/view/99sq-www/скачать-лаунчер)",
-        telegram: "[https://t.me/deveddevedsquad](https://t.me/deveddevedsquad)",
-        discord: "[https://discord.gg/wpga5X8v9](https://discord.gg/wpga5X8v9)",
-        youtube: "[https://www.youtube.com/@Ha1ne99](https://www.youtube.com/@Ha1ne99)"
+        squadovka: "https://squadovka.onrender.com/",
+        tokyoIncident: "https://ha1ne99sq.itch.io/tokyo-incident",
+        launcher: "https://sites.google.com/view/99sq-www/скачать-лаунчер",
+        telegram: "https://t.me/deveddevedsquad",
+        discord: "https://discord.gg/wpga5X8v9",
+        youtube: "https://www.youtube.com/@Ha1ne99"
       }
     };
 
@@ -1091,7 +1105,9 @@
         if (b.disabled || !b.url) {
           return `<button class="${cls}" disabled>${text}</button>`;
         }
-        return `<a href="${escHtml(b.url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${text}</a>`;
+        const isExternal = /^https?:\/\//i.test(b.url);
+        const targetAttrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
+        return `<a href="${escHtml(b.url)}" ${targetAttrs} class="${cls}">${text}</a>`;
       }).join('');
 
       document.getElementById('articleModal').classList.add('open');
