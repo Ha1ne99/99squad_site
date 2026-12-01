@@ -58,7 +58,7 @@
       --grid-color: rgba(249, 168, 212, 0.03);
     }
 
-    /* Атмосфера: Классика (минимализм без частиц и декора) */
+    /* Атмосфера: Классика */
     body[data-atmosphere="classic"] {
       --bg: #07080d;
       --surface: rgba(16, 18, 28, 0.92);
@@ -80,7 +80,6 @@
       --grid-color: rgba(255, 255, 255, 0.025);
     }
 
-    /* Отключение зимнего декора вне режима Зимы */
     body:not([data-atmosphere="winter"]) .garland-top,
     body:not([data-atmosphere="winter"]) .garland-inline,
     body:not([data-atmosphere="winter"]) .santa-hat,
@@ -451,6 +450,7 @@
       gap: 8px;
       padding: 10px 18px;
       border-radius: var(--radius-pill);
+      font-family: inherit;
       font-size: 13px;
       font-weight: 600;
       text-decoration: none;
@@ -480,6 +480,13 @@
       background: rgba(255, 255, 255, 0.11);
       border-color: var(--border-hover);
       transform: translateY(-2px);
+    }
+
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
     }
 
     .menu-toggle {
@@ -683,7 +690,9 @@
     .card-body { padding: 28px; }
 
     .card-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.08em;
@@ -741,6 +750,100 @@
       background: var(--accent);
       color: #06101f;
       transform: rotate(45deg);
+    }
+
+    /* Блок последних новостей на главной (из news-db.js) */
+    .home-news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .home-news-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .home-news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .home-news-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .home-news-date {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge-planned {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.36);
+      color: #fde68a;
+    }
+
+    .home-news-card h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.04rem;
+      line-height: 1.38;
+      margin-bottom: 8px;
+    }
+
+    .home-news-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .home-news-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ice);
+    }
+
+    .home-news-more {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .home-news-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      font-size: 0.95rem;
+    }
+
+    .article-body {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      white-space: pre-line;
+      margin-bottom: 24px;
+    }
+
+    .article-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     /* Манифест / Сакура */
@@ -861,9 +964,7 @@
       grid-template-rows: 1fr;
     }
 
-    .faq-answer {
-      overflow: hidden;
-    }
+    .faq-answer { overflow: hidden; }
 
     .faq-answer p {
       padding: 0 26px 24px;
@@ -976,6 +1077,8 @@
     .modal {
       width: 100%;
       max-width: 440px;
+      max-height: 86vh;
+      overflow-y: auto;
       background: var(--bg);
       border: 1px solid var(--border-hover);
       border-radius: 24px;
@@ -985,16 +1088,25 @@
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .modal.modal-wide {
+      max-width: 580px;
+    }
+
     .modal-backdrop.open .modal { transform: translateY(0) scale(1); }
 
     .modal-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
+      gap: 14px;
       margin-bottom: 16px;
     }
 
-    .modal-head h3 { font-family: 'Unbounded', sans-serif; font-size: 1.15rem; }
+    .modal-head h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
 
     .modal-close {
       background: rgba(255, 255, 255, 0.08);
@@ -1005,6 +1117,7 @@
       border-radius: 50%;
       cursor: pointer;
       font-size: 18px;
+      flex-shrink: 0;
     }
 
     .modal p { color: var(--muted); font-size: 0.94rem; margin-bottom: 24px; }
@@ -1085,6 +1198,7 @@
     @media (max-width: 1024px) {
       .hero-card { grid-template-columns: 1fr; padding: 48px 28px; }
       .hero-art { height: 240px; }
+      .home-news-grid { grid-template-columns: 1fr; }
       .manifesto-box { padding: 76px 28px 44px; }
       .snowman-groups, .snowman-projects { width: 54px; }
     }
@@ -1096,7 +1210,7 @@
       .manifesto-box { padding: 64px 18px 28px; border-radius: 26px; }
       .garland-inline { left: 12px; right: 12px; }
       .sakura-frame { min-height: 220px; padding: 8px; border-radius: 18px; }
-      .faq-question { padding: 18px 18px; font-size: 0.9rem; }
+      .faq-question { padding: 18px; font-size: 0.9rem; }
       .faq-answer p { padding: 0 18px 18px; }
       .santa-hat.hat-title { width: 48px; top: -24px; left: -12px; }
       .santa-hat.hat-manifesto { width: 56px; top: -24px; right: 12px; }
@@ -1186,8 +1300,6 @@
   <div class="bg-ambient"></div>
   <div class="bg-grid"></div>
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
-
-  <!-- Верхняя гирлянда -->
   <div class="garland-top" id="topGarland" aria-hidden="true"></div>
 
   <!-- Навигация -->
@@ -1220,15 +1332,9 @@
             <span style="font-size: 10px; opacity: 0.7;">▾</span>
           </button>
           <div class="dropdown-menu">
-            <button class="dropdown-option" data-set-atmo="winter">
-              <span data-i18n="atmoWinter">Зима</span><span class="opt-code">❄️</span>
-            </button>
-            <button class="dropdown-option" data-set-atmo="sakura">
-              <span data-i18n="atmoSakura">Сакура</span><span class="opt-code">🌸</span>
-            </button>
-            <button class="dropdown-option" data-set-atmo="classic">
-              <span data-i18n="atmoClassic">Классика</span><span class="opt-code">🌙</span>
-            </button>
+            <button class="dropdown-option" data-set-atmo="winter"><span data-i18n="atmoWinter">Зима</span><span class="opt-code">❄️</span></button>
+            <button class="dropdown-option" data-set-atmo="sakura"><span data-i18n="atmoSakura">Сакура</span><span class="opt-code">🌸</span></button>
+            <button class="dropdown-option" data-set-atmo="classic"><span data-i18n="atmoClassic">Классика</span><span class="opt-code">🌙</span></button>
           </div>
         </div>
 
@@ -1403,6 +1509,20 @@
       </div>
     </section>
 
+    <!-- Последние новости из news-db.js -->
+    <section id="latest-news" style="padding-top: 24px;">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="homeNewsTag">Девлог</span>
+        <h2 data-i18n="homeNewsTitle">Последние новости</h2>
+      </div>
+
+      <div class="home-news-grid" id="homeNewsGrid"></div>
+
+      <div class="home-news-more reveal">
+        <a href="news.html" class="btn btn-ghost has-snow" data-i18n="homeNewsAll">Все новости →</a>
+      </div>
+    </section>
+
     <!-- Манифест / Сакура -->
     <section>
       <div class="manifesto-box reveal">
@@ -1452,11 +1572,9 @@
             <span data-i18n="faqQ1">Что такое 99SQ Launcher и зачем он нужен?</span>
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer">
-              <p data-i18n="faqA1">99SQ Launcher — это единый клиент для Windows, в котором собраны игры, программы и актуальные обновления от участников 99 SQUAD. Не нужно искать ссылки вручную — всё скачивается и запускается в одном месте.</p>
-            </div>
-          </div>
+          <div class="faq-answer-wrap"><div class="faq-answer">
+            <p data-i18n="faqA1">99SQ Launcher — это единый клиент для Windows, в котором собраны игры, программы и актуальные обновления от участников 99 SQUAD. Не нужно искать ссылки вручную — всё скачивается и запускается в одном месте.</p>
+          </div></div>
         </div>
 
         <div class="faq-item reveal">
@@ -1464,11 +1582,9 @@
             <span data-i18n="faqQ2">Безопасен ли лаунчер, если Windows SmartScreen показывает предупреждение?</span>
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer">
-              <p data-i18n="faqA2">Да. Windows SmartScreen часто реагирует на независимые .exe-файлы без платного сертификата цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае», если скачали файл с нашего официального сайта.</p>
-            </div>
-          </div>
+          <div class="faq-answer-wrap"><div class="faq-answer">
+            <p data-i18n="faqA2">Да. Windows SmartScreen часто реагирует на независимые .exe-файлы без платного сертификата цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае», если скачали файл с нашего официального сайта.</p>
+          </div></div>
         </div>
 
         <div class="faq-item reveal">
@@ -1476,11 +1592,9 @@
             <span data-i18n="faqQ3">Все проекты и игры 99 SQUAD бесплатные?</span>
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer">
-              <p data-i18n="faqA3">Большинство наших утилит, сервисов и инди-проектов, включая Squadovka и Tokyo Incident, доступны бесплатно. Мы создаём проекты ради идеи, опыта и комьюнити.</p>
-            </div>
-          </div>
+          <div class="faq-answer-wrap"><div class="faq-answer">
+            <p data-i18n="faqA3">Большинство наших утилит, сервисов и инди-проектов, включая Squadovka и Tokyo Incident, доступны бесплатно. Мы создаём проекты ради идеи, опыта и комьюнити.</p>
+          </div></div>
         </div>
 
         <div class="faq-item reveal">
@@ -1488,11 +1602,9 @@
             <span data-i18n="faqQ4">Как присоединиться к 99 SQUAD или предложить идею?</span>
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer">
-              <p data-i18n="faqA4">Заходите в наш Discord или Telegram (кнопка «Соцсети» в меню). Если вы пишете код, делаете игры, рисуете или просто хотите помочь с тестированием — будем рады пообщаться.</p>
-            </div>
-          </div>
+          <div class="faq-answer-wrap"><div class="faq-answer">
+            <p data-i18n="faqA4">Заходите в наш Discord или Telegram (кнопка «Соцсети» в меню). Если вы пишете код, делаете игры, рисуете или просто хотите помочь с тестированием — будем рады пообщаться.</p>
+          </div></div>
         </div>
 
         <div class="faq-item reveal">
@@ -1500,11 +1612,9 @@
             <span data-i18n="faqQ5">Где отслеживать девлоги и свежие обновления?</span>
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer">
-              <p data-i18n="faqA5">Все главные анонсы публикуются на отдельной вкладке «Новости» на этом сайте, а оперативные посты, скриншоты и ранние билды — в нашем Telegram-канале и Discord-сервере.</p>
-            </div>
-          </div>
+          <div class="faq-answer-wrap"><div class="faq-answer">
+            <p data-i18n="faqA5">Все главные анонсы публикуются на отдельной вкладке «Новости» на этом сайте, а оперативные посты, скриншоты и ранние билды — в нашем Telegram-канале и Discord-сервере.</p>
+          </div></div>
         </div>
       </div>
     </section>
@@ -1515,8 +1625,7 @@
     <div class="container footer-inner">
       <div class="logo-badge large">
         <svg class="santa-hat hat-footer" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
-        <span>99</span>
-        <span>SQ</span>
+        <span>99</span><span>SQ</span>
       </div>
 
       <div class="footer-meta">
@@ -1526,12 +1635,8 @@
       </div>
 
       <div class="footer-credits">
-        <div>
-          <span data-i18n="creditHaineRole">Создатель сайта и технических работ</span> — <span class="dev-handle">Ha1ne</span>
-        </div>
-        <div>
-          <span data-i18n="creditR3takeRole">Создатель некоторых приложений и других технических работ</span> — <span class="dev-handle">R3take</span>
-        </div>
+        <div><span data-i18n="creditHaineRole">Создатель сайта и технических работ</span> — <span class="dev-handle">Ha1ne</span></div>
+        <div><span data-i18n="creditR3takeRole">Создатель некоторых приложений и других технических работ</span> — <span class="dev-handle">R3take</span></div>
       </div>
 
       <div class="footer-links">
@@ -1548,6 +1653,22 @@
       <svg class="snowman-deco snowman-footer" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-red"/></svg>
     </div>
   </footer>
+
+  <!-- Модалка чтения новости -->
+  <div class="modal-backdrop" id="homeArticleModal">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div>
+          <div class="home-news-badges" id="homeArticleBadges" style="margin-bottom: 10px;"></div>
+          <h3 id="homeArticleTitle"></h3>
+          <div class="home-news-date" id="homeArticleDate" style="margin-top: 6px;"></div>
+        </div>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <div class="article-body" id="homeArticleBody"></div>
+      <div class="article-buttons" id="homeArticleButtons"></div>
+    </div>
+  </div>
 
   <!-- Модалка лаунчера -->
   <div class="modal-backdrop" id="launcherModal">
@@ -1579,18 +1700,20 @@
     </div>
   </div>
 
+  <!-- Подключение единой базы новостей -->
+  <script src="news-db.js"></script>
   <script>
     const SITE_CONFIG = {
       images: {
-        hero: "Logo.jpg",
-        programmers: "Програмист.png",
-        gamedevs: "image2.jpg",
-        sakura: "сакура.avif"
+        hero: "https://i.postimg.cc/C5BprwtB/Gemini-Generated-Image-3bs4bp3bs4bp3bs4.jpg",
+        programmers: "https://t1.unipage.net/src/koc0kq.png",
+        gamedevs: "https://gb.ru/blog/wp-content/uploads/2021/10/shutterstock_645324130.jpg.webp",
+        sakura: "https://img.magnific.com/premium-photo/beautiful-cherry-blossom-branch_1244100-34153.jpg?semt=ais_hybrid&w=740&q=80"
       },
       links: {
         squadovka: "https://squadovka.onrender.com/",
         tokyoIncident: "https://ha1ne99sq.itch.io/tokyo-incident",
-        launcher: "https://github.com/Ha1ne99/-/releases/download/latest/99SQLauncher.exe",
+        launcher: "https://sites.google.com/view/99sq-www/скачать-лаунчер",
         telegram: "https://t.me/deveddevedsquad",
         discord: "https://discord.gg/wpga5X8v9",
         youtube: "https://www.youtube.com/@Ha1ne99"
@@ -1599,38 +1722,29 @@
 
     const TRANSLATIONS = {
       ru: {
-        code: "RU",
-        navHome: "Главная",
-        navNews: "Новости",
-        mobHome: "Главная страница",
-        navDevs: "Разработчики",
-        mobDevs: "Разработчики сайта",
-        navFaq: "FAQ",
-        navSocials: "Соцсети",
-        atmoWinter: "Зима",
-        atmoSakura: "Сакура",
-        atmoClassic: "Классика",
-        btnLauncher: "Скачать лаунчер",
-        btnNews: "Читать новости",
+        code: "RU", navHome: "Главная", navNews: "Новости", mobHome: "Главная страница",
+        navDevs: "Разработчики", mobDevs: "Разработчики сайта", navFaq: "FAQ", navSocials: "Соцсети",
+        atmoWinter: "Зима", atmoSakura: "Сакура", atmoClassic: "Классика",
+        btnLauncher: "Скачать лаунчер", btnNews: "Читать новости",
         heroPill: "❄️ 99SQUAD STUDIO • ЗИМА 2026",
         heroDesc: "Группа энтузиастов, создающая контент, программы, игры и много чего другого.",
         groupsTag: "Структура",
         groupsTitle: "Наша, так сказать, студия / сообщество — называйте как хотите — разделяется на две группы",
-        progBadge: "ПО и утилиты",
-        progTitle: "Программисты",
+        progBadge: "ПО и утилиты", progTitle: "Программисты",
         progDesc: "Люди, пишущие программы, утилиты и другое программное обеспечение.",
-        gamedevBadge: "Разработка игр",
-        gamedevTitle: "Разработчики игр",
+        gamedevBadge: "Разработка игр", gamedevTitle: "Разработчики игр",
         gamedevDesc: "Люди, которые занимаются созданием и разработкой игр.",
-        projectsTag: "Проекты",
-        projectsTitle: "Актуальные разработки",
+        projectsTag: "Проекты", projectsTitle: "Актуальные разработки",
         proj01Badge: "Проект 01",
         proj01Desc: "Официальный сайт проекта Squadovka — переходите, чтобы узнать подробности и обновления.",
         proj02Badge: "Проект 02",
         proj02Desc: "Игровой проект от участников 99 SQUAD. Материалы, новости разработки и доступ через лаунчер.",
+        homeNewsTag: "Девлог", homeNewsTitle: "Последние новости", homeNewsAll: "Все новости →",
+        newsReadMore: "Читать полностью →", newsPlanned: "🕒 Запланировано",
+        newsEmpty: "Новостей пока нет — проверьте файл news-db.js.",
+        catStudio: "Студия", catLauncher: "Лаунчер", catGames: "Игры",
         manifestoQuote: "«Каждый из нас формирует это общество, каждый из нас делает это целым.»",
-        faqTag: "FAQ",
-        faqTitle: "Частые вопросы",
+        faqTag: "FAQ", faqTitle: "Частые вопросы",
         faqQ1: "Что такое 99SQ Launcher и зачем он нужен?",
         faqA1: "99SQ Launcher — это единый клиент для Windows, в котором собраны игры, программы и актуальные обновления от участников 99 SQUAD. Не нужно искать ссылки вручную — всё скачивается и запускается в одном месте.",
         faqQ2: "Безопасен ли лаунчер, если Windows SmartScreen показывает предупреждение?",
@@ -1651,38 +1765,29 @@
         modalSocialsDesc: "Подписывайтесь, чтобы следить за разработкой проектов и обновлениями студии."
       },
       ua: {
-        code: "UA",
-        navHome: "Головна",
-        navNews: "Новини",
-        mobHome: "Головна сторінка",
-        navDevs: "Розробники",
-        mobDevs: "Розробники сайту",
-        navFaq: "FAQ",
-        navSocials: "Соцмережі",
-        atmoWinter: "Зима",
-        atmoSakura: "Сакура",
-        atmoClassic: "Класика",
-        btnLauncher: "Завантажити лаунчер",
-        btnNews: "Читати новини",
+        code: "UA", navHome: "Головна", navNews: "Новини", mobHome: "Головна сторінка",
+        navDevs: "Розробники", mobDevs: "Розробники сайту", navFaq: "FAQ", navSocials: "Соцмережі",
+        atmoWinter: "Зима", atmoSakura: "Сакура", atmoClassic: "Класика",
+        btnLauncher: "Завантажити лаунчер", btnNews: "Читати новини",
         heroPill: "❄️ 99SQUAD STUDIO • ЗИМА 2026",
         heroDesc: "Група ентузіастів, яка створює контент, програми, ігри та багато чого іншого.",
         groupsTag: "Структура",
         groupsTitle: "Наша, так би мовити, студія / спільнота — називайте як хочете — поділяється на дві групи",
-        progBadge: "ПЗ та утиліти",
-        progTitle: "Програмісти",
+        progBadge: "ПЗ та утиліти", progTitle: "Програмісти",
         progDesc: "Люди, які пишуть програми, утиліти та інше програмне забезпечення.",
-        gamedevBadge: "Розробка ігор",
-        gamedevTitle: "Розробники ігор",
+        gamedevBadge: "Розробка ігор", gamedevTitle: "Розробники ігор",
         gamedevDesc: "Люди, які займаються створенням та розробкою ігор.",
-        projectsTag: "Проєкти",
-        projectsTitle: "Актуальні розробки",
+        projectsTag: "Проєкти", projectsTitle: "Актуальні розробки",
         proj01Badge: "Проєкт 01",
         proj01Desc: "Офіційний сайт проєкту Squadovka — переходьте, щоб дізнатися подробиці та оновлення.",
         proj02Badge: "Проєкт 02",
         proj02Desc: "Ігровий проєкт від учасників 99 SQUAD. Матеріали, новини розробки та доступ через лаунчер.",
+        homeNewsTag: "Девлог", homeNewsTitle: "Останні новини", homeNewsAll: "Усі новини →",
+        newsReadMore: "Читати повністю →", newsPlanned: "🕒 Заплановано",
+        newsEmpty: "Новин поки немає — перевірте файл news-db.js.",
+        catStudio: "Студія", catLauncher: "Лаунчер", catGames: "Ігри",
         manifestoQuote: "«Кожен із нас формує цю спільноту, кожен із нас робить її цілісною.»",
-        faqTag: "FAQ",
-        faqTitle: "Часті запитання",
+        faqTag: "FAQ", faqTitle: "Часті запитання",
         faqQ1: "Що таке 99SQ Launcher і навіщо він потрібен?",
         faqA1: "99SQ Launcher — це єдиний клієнт для Windows, у якому зібрані ігри, програми та актуальні оновлення від учасників 99 SQUAD. Усе завантажується й запускається в одному місці.",
         faqQ2: "Чи безпечний лаунчер, якщо Windows SmartScreen показує попередження?",
@@ -1703,38 +1808,29 @@
         modalSocialsDesc: "Підписуйтесь, щоб стежити за розробкою проєктів та оновленнями студії."
       },
       en: {
-        code: "EN",
-        navHome: "Home",
-        navNews: "News",
-        mobHome: "Home Page",
-        navDevs: "Developers",
-        mobDevs: "Site Developers",
-        navFaq: "FAQ",
-        navSocials: "Socials",
-        atmoWinter: "Winter",
-        atmoSakura: "Sakura",
-        atmoClassic: "Classic",
-        btnLauncher: "Download Launcher",
-        btnNews: "Read News",
+        code: "EN", navHome: "Home", navNews: "News", mobHome: "Home Page",
+        navDevs: "Developers", mobDevs: "Site Developers", navFaq: "FAQ", navSocials: "Socials",
+        atmoWinter: "Winter", atmoSakura: "Sakura", atmoClassic: "Classic",
+        btnLauncher: "Download Launcher", btnNews: "Read News",
         heroPill: "❄️ 99SQUAD STUDIO • WINTER 2026",
         heroDesc: "A group of enthusiasts creating content, software, games, and much more.",
         groupsTag: "Structure",
         groupsTitle: "Our studio / community — call it whatever you like — is divided into two groups",
-        progBadge: "Software & Tools",
-        progTitle: "Programmers",
+        progBadge: "Software & Tools", progTitle: "Programmers",
         progDesc: "People who write applications, utilities, and other software.",
-        gamedevBadge: "Game Development",
-        gamedevTitle: "Game Developers",
+        gamedevBadge: "Game Development", gamedevTitle: "Game Developers",
         gamedevDesc: "People dedicated to designing and developing games.",
-        projectsTag: "Projects",
-        projectsTitle: "Active Projects",
+        projectsTag: "Projects", projectsTitle: "Active Projects",
         proj01Badge: "Project 01",
         proj01Desc: "Official website of the Squadovka project — visit to see details and updates.",
         proj02Badge: "Project 02",
         proj02Desc: "A game project by 99 SQUAD members. Devlogs, materials, and access via launcher.",
+        homeNewsTag: "Devblog", homeNewsTitle: "Latest News", homeNewsAll: "All News →",
+        newsReadMore: "Read more →", newsPlanned: "🕒 Planned",
+        newsEmpty: "No news posts yet — check news-db.js.",
+        catStudio: "Studio", catLauncher: "Launcher", catGames: "Games",
         manifestoQuote: "“Each of us shapes this community, each of us makes it whole.”",
-        faqTag: "FAQ",
-        faqTitle: "Frequently Asked Questions",
+        faqTag: "FAQ", faqTitle: "Frequently Asked Questions",
         faqQ1: "What is 99SQ Launcher and why do I need it?",
         faqA1: "99SQ Launcher is an all-in-one Windows client gathering games, utilities, and the latest updates from 99 SQUAD in one convenient place.",
         faqQ2: "Is the launcher safe if Windows SmartScreen shows a warning?",
@@ -1755,38 +1851,29 @@
         modalSocialsDesc: "Follow us to keep up with project development and studio updates."
       },
       pl: {
-        code: "PL",
-        navHome: "Główna",
-        navNews: "Nowości",
-        mobHome: "Strona główna",
-        navDevs: "Twórcy",
-        mobDevs: "Twórcy strony",
-        navFaq: "FAQ",
-        navSocials: "Social Media",
-        atmoWinter: "Zima",
-        atmoSakura: "Sakura",
-        atmoClassic: "Klasyka",
-        btnLauncher: "Pobierz launcher",
-        btnNews: "Czytaj nowości",
+        code: "PL", navHome: "Główna", navNews: "Nowości", mobHome: "Strona główna",
+        navDevs: "Twórcy", mobDevs: "Twórcy strony", navFaq: "FAQ", navSocials: "Social Media",
+        atmoWinter: "Zima", atmoSakura: "Sakura", atmoClassic: "Klasyka",
+        btnLauncher: "Pobierz launcher", btnNews: "Czytaj nowości",
         heroPill: "❄️ 99SQUAD STUDIO • ZIMA 2026",
         heroDesc: "Grupa entuzjastów tworząca treści, programy, gry i wiele więcej.",
         groupsTag: "Struktura",
         groupsTitle: "Nasze studio / społeczność — nazywajcie jak chcecie — dzieli się na dwie grupy",
-        progBadge: "Programy i narzędzia",
-        progTitle: "Programiści",
+        progBadge: "Programy i narzędzia", progTitle: "Programiści",
         progDesc: "Ludzie piszący programy, narzędzia i inne oprogramowanie.",
-        gamedevBadge: "Tworzenie gier",
-        gamedevTitle: "Twórcy gier",
+        gamedevBadge: "Tworzenie gier", gamedevTitle: "Twórcy gier",
         gamedevDesc: "Ludzie zajmujący się tworzeniem i rozwojem gier.",
-        projectsTag: "Projekty",
-        projectsTitle: "Aktualne projekty",
+        projectsTag: "Projekty", projectsTitle: "Aktualne projekty",
         proj01Badge: "Projekt 01",
         proj01Desc: "Oficjalna strona projektu Squadovka — przejdź, aby poznać szczegóły i aktualizacje.",
         proj02Badge: "Projekt 02",
         proj02Desc: "Projekt gry od członków 99 SQUAD. Materiały, nowości i dostęp przez launcher.",
+        homeNewsTag: "Devlog", homeNewsTitle: "Ostatnie nowości", homeNewsAll: "Wszystkie nowości →",
+        newsReadMore: "Czytaj dalej →", newsPlanned: "🕒 Planowane",
+        newsEmpty: "Brak wpisów w bazie news-db.js.",
+        catStudio: "Studio", catLauncher: "Launcher", catGames: "Gry",
         manifestoQuote: "„Każdy z nas tworzy tę społeczność, każdy z nas czyni ją całością.”",
-        faqTag: "FAQ",
-        faqTitle: "Częste pytania",
+        faqTag: "FAQ", faqTitle: "Częste pytania",
         faqQ1: "Czym jest 99SQ Launcher i do czego służy?",
         faqA1: "99SQ Launcher to jeden klient dla Windows łączący gry, programy i najnowsze aktualizacje od 99 SQUAD w jednym miejscu.",
         faqQ2: "Czy launcher jest bezpieczny, jeśli Windows SmartScreen wyświetla ostrzeżenie?",
@@ -1807,38 +1894,29 @@
         modalSocialsDesc: "Obserwuj nas, aby śledzić rozwój projektów i aktualizacje studia."
       },
       de: {
-        code: "DE",
-        navHome: "Startseite",
-        navNews: "Neuigkeiten",
-        mobHome: "Startseite",
-        navDevs: "Entwickler",
-        mobDevs: "Website-Entwickler",
-        navFaq: "FAQ",
-        navSocials: "Netzwerke",
-        atmoWinter: "Winter",
-        atmoSakura: "Sakura",
-        atmoClassic: "Klassik",
-        btnLauncher: "Launcher laden",
-        btnNews: "Neuigkeiten lesen",
+        code: "DE", navHome: "Startseite", navNews: "Neuigkeiten", mobHome: "Startseite",
+        navDevs: "Entwickler", mobDevs: "Website-Entwickler", navFaq: "FAQ", navSocials: "Netzwerke",
+        atmoWinter: "Winter", atmoSakura: "Sakura", atmoClassic: "Klassik",
+        btnLauncher: "Launcher laden", btnNews: "Neuigkeiten lesen",
         heroPill: "❄️ 99SQUAD STUDIO • WINTER 2026",
         heroDesc: "Eine Gruppe von Enthusiasten, die Inhalte, Programme, Spiele und vieles mehr entwickelt.",
         groupsTag: "Struktur",
         groupsTitle: "Unser Studio bzw. unsere Community — nennt es wie ihr wollt — teilt sich in zwei Gruppen",
-        progBadge: "Software & Werkzeuge",
-        progTitle: "Programmierer",
+        progBadge: "Software & Werkzeuge", progTitle: "Programmierer",
         progDesc: "Leute, die Programme, Tools und andere Software schreiben.",
-        gamedevBadge: "Spieleentwicklung",
-        gamedevTitle: "Spieleentwickler",
+        gamedevBadge: "Spieleentwicklung", gamedevTitle: "Spieleentwickler",
         gamedevDesc: "Leute, die sich mit der Erstellung und Entwicklung von Spielen beschäftigen.",
-        projectsTag: "Projekte",
-        projectsTitle: "Aktuelle Projekte",
+        projectsTag: "Projekte", projectsTitle: "Aktuelle Projekte",
         proj01Badge: "Projekt 01",
         proj01Desc: "Offizielle Website des Projekts Squadovka — hier gibt es Details und Updates.",
         proj02Badge: "Projekt 02",
         proj02Desc: "Ein Spieleprojekt von 99 SQUAD Mitgliedern. Neuigkeiten und Zugang über den Launcher.",
+        homeNewsTag: "Devlog", homeNewsTitle: "Aktuelle Neuigkeiten", homeNewsAll: "Alle Neuigkeiten →",
+        newsReadMore: "Weiterlesen →", newsPlanned: "🕒 Geplant",
+        newsEmpty: "Keine Einträge in news-db.js gefunden.",
+        catStudio: "Studio", catLauncher: "Launcher", catGames: "Spiele",
         manifestoQuote: "„Jeder von uns prägt diese Gemeinschaft, jeder von uns macht sie vollständig.“",
-        faqTag: "FAQ",
-        faqTitle: "Häufige Fragen",
+        faqTag: "FAQ", faqTitle: "Häufige Fragen",
         faqQ1: "Was ist der 99SQ Launcher?",
         faqA1: "Der 99SQ Launcher ist ein zentraler Windows-Client für alle Spiele, Tools und Updates von 99 SQUAD.",
         faqQ2: "Ist der Launcher sicher, wenn Windows SmartScreen warnt?",
@@ -1859,38 +1937,29 @@
         modalSocialsDesc: "Folge uns, um die Projektentwicklung und Studio-Updates zu verfolgen."
       },
       ja: {
-        code: "JP",
-        navHome: "ホーム",
-        navNews: "ニュース",
-        mobHome: "ホーム",
-        navDevs: "開発者",
-        mobDevs: "サイト開発者",
-        navFaq: "FAQ",
-        navSocials: "SNS",
-        atmoWinter: "冬",
-        atmoSakura: "桜",
-        atmoClassic: "クラシック",
-        btnLauncher: "ランチャー取得",
-        btnNews: "ニュースを見る",
+        code: "JP", navHome: "ホーム", navNews: "ニュース", mobHome: "ホーム",
+        navDevs: "開発者", mobDevs: "サイト開発者", navFaq: "FAQ", navSocials: "SNS",
+        atmoWinter: "冬", atmoSakura: "桜", atmoClassic: "クラシック",
+        btnLauncher: "ランチャー取得", btnNews: "ニュースを見る",
         heroPill: "❄️ 99SQUAD STUDIO • WINTER 2026",
         heroDesc: "コンテンツ、ソフトウェア、ゲームなど様々なものを制作する有志のグループ。",
         groupsTag: "構成",
         groupsTitle: "私たちのスタジオ（あるいはコミュニティ）は、2つのグループに分かれています",
-        progBadge: "ソフト＆ツール",
-        progTitle: "プログラマー",
+        progBadge: "ソフト＆ツール", progTitle: "プログラマー",
         progDesc: "プログラムやユーティリティ、各種ソフトウェアを開発するメンバー。",
-        gamedevBadge: "ゲーム開発",
-        gamedevTitle: "ゲーム開発者",
+        gamedevBadge: "ゲーム開発", gamedevTitle: "ゲーム開発者",
         gamedevDesc: "ゲームの企画・開発を手がけるメンバー。",
-        projectsTag: "プロジェクト",
-        projectsTitle: "進行中のプロジェクト",
+        projectsTag: "プロジェクト", projectsTitle: "進行中のプロジェクト",
         proj01Badge: "プロジェクト 01",
         proj01Desc: "Squadovkaプロジェクトの公式サイト。詳細や最新アップデートはこちらから。",
         proj02Badge: "プロジェクト 02",
         proj02Desc: "99 SQUADメンバーによるゲームプロジェクト。開発情報やランチャーからのアクセスはこちら。",
+        homeNewsTag: "開発ブログ", homeNewsTitle: "最新ニュース", homeNewsAll: "すべてのニュース →",
+        newsReadMore: "続きを読む →", newsPlanned: "🕒 予定",
+        newsEmpty: "news-db.js に記事がありません。",
+        catStudio: "スタジオ", catLauncher: "ランチャー", catGames: "ゲーム",
         manifestoQuote: "「私たち一人ひとりがこのコミュニティを形作り、ひとつの全体を作り上げている。」",
-        faqTag: "FAQ",
-        faqTitle: "よくある質問",
+        faqTag: "FAQ", faqTitle: "よくある質問",
         faqQ1: "99SQ Launcherとは何ですか？",
         faqA1: "99 SQUADのゲームやアプリ、最新アップデートを一括で管理・起動できるWindows向け統合ランチャーです。",
         faqQ2: "Windows SmartScreenの警告が出ても安全ですか？",
@@ -1912,9 +1981,13 @@
       }
     };
 
-    /* =====================================================================
-       ЯЗЫКИ И ПЕРЕКЛЮЧАТЕЛЬ АТМОСФЕРЫ
-       ===================================================================== */
+    const CAT_KEY_MAP = { studio: 'catStudio', launcher: 'catLauncher', games: 'catGames' };
+    const ATMO_META = {
+      winter: { icon: '❄️', key: 'atmoWinter' },
+      sakura: { icon: '🌸', key: 'atmoSakura' },
+      classic: { icon: '🌙', key: 'atmoClassic' }
+    };
+
     const langSwitcher = document.getElementById('langSwitcher');
     const atmoSwitcher = document.getElementById('atmoSwitcher');
     const currentLangLabel = document.getElementById('currentLangLabel');
@@ -1922,21 +1995,113 @@
     const currentAtmoLabel = document.getElementById('currentAtmoLabel');
     const mobileDrawer = document.getElementById('mobileDrawer');
 
-    const ATMO_META = {
-      winter: { icon: '❄️', key: 'atmoWinter' },
-      sakura: { icon: '🌸', key: 'atmoSakura' },
-      classic: { icon: '🌙', key: 'atmoClassic' }
-    };
-
     let currentLang = localStorage.getItem('99sq_lang') || 'ru';
     if (!TRANSLATIONS[currentLang]) currentLang = 'ru';
 
     let currentAtmo = localStorage.getItem('99sq_atmosphere') || 'winter';
     if (!ATMO_META[currentAtmo]) currentAtmo = 'winter';
 
+    /* =====================================================================
+       БАЗА НОВОСТЕЙ (news-db.js + черновик предпросмотра из editor.html)
+       ===================================================================== */
+    function getNewsDatabase() {
+      try {
+        const draft = localStorage.getItem('99sq_news_preview');
+        if (draft) return JSON.parse(draft);
+      } catch (_) {}
+      return Array.isArray(window.NEWS_DB) ? window.NEWS_DB : [];
+    }
+
+    function tNewsField(val) {
+      if (!val) return '';
+      if (typeof val === 'string') return val;
+      return val[currentLang] || val.ru || val.en || Object.values(val).find(Boolean) || '';
+    }
+
+    function escHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderHomeNews() {
+      const grid = document.getElementById('homeNewsGrid');
+      if (!grid) return;
+      const dict = TRANSLATIONS[currentLang];
+      const items = getNewsDatabase().filter((n) => n.showOnHome !== false).slice(0, 3);
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="home-news-empty">${escHtml(dict.newsEmpty)}</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((item) => {
+        const catLabel = dict[CAT_KEY_MAP[item.category]] || item.category || '';
+        const isPlan = item.status === 'planned';
+        return `
+          <article class="card home-news-card" data-home-news-id="${escHtml(item.id)}">
+            <div>
+              <div class="home-news-meta">
+                <div class="home-news-badges">
+                  <span class="card-badge" style="margin:0;">${escHtml(catLabel)}</span>
+                  ${isPlan ? `<span class="card-badge badge-planned" style="margin:0;">${escHtml(dict.newsPlanned)}</span>` : ''}
+                </div>
+                <span class="home-news-date">${escHtml(item.date)}</span>
+              </div>
+              <h3>${escHtml(tNewsField(item.title))}</h3>
+              <p>${escHtml(tNewsField(item.summary))}</p>
+            </div>
+            <div class="home-news-foot">
+              <span>${escHtml(dict.newsReadMore)}</span>
+              <span>↗</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-home-news-id]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const item = items.find((n) => String(n.id) === card.dataset.homeNewsId);
+          if (item) openHomeArticleModal(item);
+        });
+      });
+    }
+
+    function openHomeArticleModal(item) {
+      const dict = TRANSLATIONS[currentLang];
+      const catLabel = dict[CAT_KEY_MAP[item.category]] || item.category || '';
+      const isPlan = item.status === 'planned';
+
+      document.getElementById('homeArticleBadges').innerHTML = `
+        <span class="card-badge" style="margin:0;">${escHtml(catLabel)}</span>
+        ${isPlan ? `<span class="card-badge badge-planned" style="margin:0;">${escHtml(dict.newsPlanned)}</span>` : ''}
+      `;
+      document.getElementById('homeArticleTitle').textContent = tNewsField(item.title);
+      document.getElementById('homeArticleDate').textContent = item.date || '';
+      document.getElementById('homeArticleBody').textContent = tNewsField(item.content) || tNewsField(item.summary);
+
+      const btnsWrap = document.getElementById('homeArticleButtons');
+      const buttons = Array.isArray(item.buttons) ? item.buttons : [];
+      btnsWrap.innerHTML = buttons.map((b) => {
+        const text = escHtml(tNewsField(b.label) || '↗');
+        const cls = b.style === 'primary' ? 'btn btn-primary' : 'btn btn-ghost';
+        if (b.disabled || !b.url) {
+          return `<button class="${cls}" disabled>${text}</button>`;
+        }
+        return `<a href="${escHtml(b.url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${text}</a>`;
+      }).join('');
+
+      document.getElementById('homeArticleModal').classList.add('open');
+    }
+
+    /* =====================================================================
+       ЯЗЫКИ И АТМОСФЕРА
+       ===================================================================== */
     function updateAtmoLabel() {
       const meta = ATMO_META[currentAtmo];
-      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ru;
+      const dict = TRANSLATIONS[currentLang];
       currentAtmoIcon.textContent = meta.icon;
       currentAtmoLabel.dataset.i18n = meta.key;
       currentAtmoLabel.textContent = dict[meta.key];
@@ -1959,6 +2124,7 @@
 
       updateAtmoLabel();
       localStorage.setItem('99sq_lang', currentLang);
+      renderHomeNews();
     }
 
     function applyAtmosphere(atmo) {
@@ -2028,11 +2194,10 @@
         const x0 = i * segW;
         const x1 = (i + 1) * segW;
         const cx = (x0 + x1) / 2;
-        const cy = sag;
-        wirePath += ` Q ${cx.toFixed(1)} ${(cy * 1.45).toFixed(1)}, ${x1.toFixed(1)} 2`;
+        wirePath += ` Q ${cx.toFixed(1)} ${(sag * 1.45).toFixed(1)}, ${x1.toFixed(1)} 2`;
 
         const color = GARLAND_COLORS[i % GARLAND_COLORS.length];
-        const bulbY = cy * 0.78 + 5;
+        const bulbY = sag * 0.78 + 5;
         const delay = ((i * 0.37) % 2.4).toFixed(2);
         const dur = (2.1 + (i % 4) * 0.35).toFixed(2);
 
@@ -2081,20 +2246,12 @@
     });
 
     document.querySelectorAll('[data-link]').forEach((el) => {
-      const key = el.dataset.link;
-      const url = SITE_CONFIG.links[key]?.trim();
-      if (url) {
-        el.href = url;
-      } else {
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          alert(`Ссылка для "${key}" ещё не указана в SITE_CONFIG.`);
-        });
-      }
+      const url = SITE_CONFIG.links[el.dataset.link]?.trim();
+      if (url) el.href = url;
     });
 
     /* =====================================================================
-       ЧАСТИЦЫ: СНЕГ (WINTER) / ЛЕПЕСТКИ (SAKURA) / ВЫКЛ (CLASSIC)
+       ЧАСТИЦЫ: СНЕГ / ЛЕПЕСТКИ САКУРЫ / ВЫКЛ
        ===================================================================== */
     const snowCanvas = document.getElementById('snowCanvas');
     const ctx = snowCanvas.getContext('2d');
@@ -2142,7 +2299,6 @@
 
       for (const layer of PARTICLE_LAYERS) {
         ctx.fillStyle = isSakura ? layer.sakura : layer.winter;
-
         if (!isSakura) {
           ctx.beginPath();
           for (const f of layer.items) {
@@ -2164,7 +2320,6 @@
             p.x += Math.sin(p.phase) * 0.55 + p.drift;
             if (p.y > h + 10) { p.y = -10; p.x = Math.random() * w; }
             if (p.x > w + 10) p.x = -10;
-
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.rotate(p.rot);
@@ -2175,15 +2330,11 @@
           }
         }
       }
-
       animId = requestAnimationFrame(drawParticles);
     }
 
     function restartParticles() {
-      if (animId) {
-        cancelAnimationFrame(animId);
-        animId = null;
-      }
+      if (animId) { cancelAnimationFrame(animId); animId = null; }
       ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
       if (!prefersReducedMotion && currentAtmo !== 'classic') {
         initParticles();
@@ -2192,9 +2343,7 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && !animId && currentAtmo !== 'classic' && !prefersReducedMotion) {
-        drawParticles();
-      }
+      if (!document.hidden && !animId && currentAtmo !== 'classic' && !prefersReducedMotion) drawParticles();
     });
 
     let resizeTimer;
@@ -2207,7 +2356,7 @@
     });
 
     /* =====================================================================
-       FAQ АККОРДЕОН, СНЕГОВИКИ, СКРОЛЛ, МОДАЛКИ
+       FAQ, СНЕГОВИКИ, СКРОЛЛ, МЕНЮ, МОДАЛКИ
        ===================================================================== */
     document.querySelectorAll('.faq-question').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -2245,8 +2394,7 @@
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-    const menuToggle = document.getElementById('menuToggle');
-    menuToggle.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+    document.getElementById('menuToggle').addEventListener('click', () => mobileDrawer.classList.toggle('open'));
     mobileDrawer.querySelectorAll('a, button:not([data-set-lang]):not([data-set-atmo])').forEach((el) => {
       el.addEventListener('click', () => mobileDrawer.classList.remove('open'));
     });
@@ -2267,7 +2415,6 @@
       });
     });
 
-    /* Инициализация */
     applyLanguage(currentLang);
     applyAtmosphere(currentAtmo);
   </script>
