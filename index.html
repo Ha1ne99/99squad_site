@@ -6,11 +6,14 @@
   <title>99 SQUAD — 99SQ Studio</title>
   <meta name="description" content="99 SQUAD (99SQ Studio) — сообщество программистов и разработчиков игр. Проекты Squadovka, Tokyo Incident и официальный лаунчер." />
   <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="darkreader-lock" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: dark;
       --bg: #060911;
       --surface: rgba(14, 21, 35, 0.92);
       --surface-hover: rgba(20, 31, 52, 0.96);
@@ -20,7 +23,8 @@
       --muted: #93a8c4;
       --ice: #7dd3fc;
       --accent: #e0f2fe;
-      --btn-grad: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%);
+      --btn-grad: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 100%);
+      --title-grad: linear-gradient(180deg, #f0f9ff 0%, #7dd3fc 100%);
       --btn-shadow: rgba(125, 211, 252, 0.3);
       --pill-bg: rgba(125, 211, 252, 0.1);
       --pill-border: rgba(186, 230, 253, 0.22);
@@ -46,7 +50,8 @@
       --muted: #c4a3ba;
       --ice: #f9a8d4;
       --accent: #fce7f3;
-      --btn-grad: linear-gradient(135deg, #ffffff 0%, #fbcfe8 100%);
+      --btn-grad: linear-gradient(135deg, #fce7f3 0%, #f472b6 100%);
+      --title-grad: linear-gradient(180deg, #fdf2f8 0%, #f9a8d4 100%);
       --btn-shadow: rgba(249, 168, 212, 0.32);
       --pill-bg: rgba(244, 114, 182, 0.12);
       --pill-border: rgba(249, 168, 212, 0.26);
@@ -69,7 +74,8 @@
       --muted: #94a3b8;
       --ice: #a5b4fc;
       --accent: #e2e8f0;
-      --btn-grad: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      --btn-grad: linear-gradient(135deg, #e2e8f0 0%, #a5b4fc 100%);
+      --title-grad: linear-gradient(180deg, #f8fafc 0%, #a5b4fc 100%);
       --btn-shadow: rgba(255, 255, 255, 0.18);
       --pill-bg: rgba(165, 180, 252, 0.1);
       --pill-border: rgba(165, 180, 252, 0.22);
@@ -555,7 +561,9 @@
       font-weight: 800;
       line-height: 1.05;
       letter-spacing: -0.02em;
-      background: var(--btn-grad);
+      color: var(--text);
+      background: var(--title-grad);
+      background-clip: text;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -2090,8 +2098,16 @@
         if (b.disabled || !b.url) {
           return `<button class="${cls}" disabled>${text}</button>`;
         }
-        return `<a href="${escHtml(b.url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${text}</a>`;
+        const isExternal = /^https?:\/\//i.test(b.url);
+        const targetAttrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : 'data-close-modal="homeArticleModal"';
+        return `<a href="${escHtml(b.url)}" ${targetAttrs} class="${cls}">${text}</a>`;
       }).join('');
+
+      btnsWrap.querySelectorAll('[data-close-modal]').forEach((a) => {
+        a.addEventListener('click', () => {
+          document.getElementById('homeArticleModal').classList.remove('open');
+        });
+      });
 
       document.getElementById('homeArticleModal').classList.add('open');
     }
