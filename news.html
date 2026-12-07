@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новости — 99 SQUAD</title>
+  <meta name="description" content="Новости, девблоги и обновления проектов 99 SQUAD: ChudoOS, новый сайт, 99SQ Launcher и Tokyo Incident." />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="darkreader-lock" />
+  <meta name="theme-color" content="#060911" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2303060c' stroke='%237dd3fc' stroke-width='3'/%3E%3Ctext x='32' y='30' text-anchor='middle' fill='%23f0f9ff' font-family='sans-serif' font-weight='800' font-size='18'%3E99%3C/text%3E%3Ctext x='32' y='48' text-anchor='middle' fill='%237dd3fc' font-family='sans-serif' font-weight='800' font-size='18'%3ESQ%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="99 SQUAD" />
+  <meta property="og:title" content="Новости — 99 SQUAD" />
+  <meta property="og:description" content="Свежие релизы, обновления 99SQ Launcher, новости по ChudoOS, Tokyo Incident и жизни студии." />
+  <meta property="og:image" content="https://i.postimg.cc/C5BprwtB/Gemini-Generated-Image-3bs4bp3bs4bp3bs4.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Новости — 99 SQUAD" />
+  <meta name="twitter:description" content="Девлоги и новости проектов 99 SQUAD." />
+  <meta name="twitter:image" content="https://i.postimg.cc/C5BprwtB/Gemini-Generated-Image-3bs4bp3bs4bp3bs4.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* Шапка страницы новостей */
+    .news-hero {
+      padding: 152px 0 40px;
+      position: relative;
+    }
+
+    .news-header-card {
+      position: relative;
+      padding: 48px 44px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, var(--surface), rgba(8, 10, 18, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .news-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--pill-text);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .news-header-card h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      background: var(--title-grad);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .news-header-card p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    /* Фильтры категорий */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .filter-btn:hover { color: var(--text); border-color: var(--border-hover); }
+    .filter-btn.active {
+      background: var(--btn-grad);
+      color: #06101f;
+      border-color: transparent;
+    }
+
+    /* Лента новостей */
+    .news-section { padding: 16px 0 88px; }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .news-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .news-card.featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--surface-hover), var(--surface));
+      border-color: var(--border-hover);
+    }
+
+    .news-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .news-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .news-date { font-size: 12.5px; color: var(--muted); }
+
+    .news-card h2 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .news-card p { color: var(--muted); font-size: 0.96rem; line-height: 1.65; }
+
+    .news-highlights {
+      list-style: none;
+      margin-top: 14px;
+      display: grid;
+      gap: 7px;
+      color: var(--text);
+      opacity: 0.9;
+      font-size: 0.92rem;
+    }
+
+    .news-highlights li::before {
+      content: '• ';
+      color: var(--ice);
+      font-weight: 700;
+    }
+
+    .news-card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .news-author { color: var(--ice); font-weight: 600; }
+
+    .news-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 760px) {
+      .news-grid { grid-template-columns: 1fr; }
+      .news-header-card { padding: 34px 22px; }
+    }
+  </style>
+</head>
+<body data-atmosphere="winter">
+  <div class="bg-ambient"></div>
+  <div class="bg-grid"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div class="garland-top" id="topGarland" aria-hidden="true"></div>
+
+  <!-- Навигация -->
+  <header class="navbar-wrap">
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <span class="logo-badge">
+          <svg class="santa-hat hat-nav" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
+          <span>99</span><span>SQ</span>
+        </span>
+        <span>99SQ COMPANY</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="navHome">Главная</a></li>
+        <li><a href="news.html" class="active" data-i18n="navNews">Новости</a></li>
+        <li><a href="index.html#projects" data-i18n="navProjects">Проекты</a></li>
+        <li><a href="index.html#team" data-i18n="navTeam">Команда</a></li>
+        <li><a href="index.html#roadmap" data-i18n="navRoadmap">Дорожная карта</a></li>
+        <li><a href="index.html#faq" data-i18n="navFaq">FAQ</a></li>
+        <li><a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="dropdown-switcher" id="atmoSwitcher">
+          <button class="icon-pill-btn" id="atmoToggle" aria-label="Сменить атмосферу">
+            <span id="currentAtmoIcon">❄️</span>
+            <span class="atmo-text-label" id="currentAtmoLabel" data-i18n="atmoWinter">Зима</span>
+            <span style="font-size: 10px; opacity: 0.7;">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-option" data-set-atmo="winter"><span data-i18n="atmoWinter">Зима</span><span class="opt-code">❄️</span></button>
+            <button class="dropdown-option" data-set-atmo="sakura"><span data-i18n="atmoSakura">Сакура</span><span class="opt-code">🌸</span></button>
+            <button class="dropdown-option" data-set-atmo="classic"><span data-i18n="atmoClassic">Классика</span><span class="opt-code">🌙</span></button>
+          </div>
+        </div>
+
+        <div class="dropdown-switcher" id="langSwitcher">
+          <button class="icon-pill-btn" id="langToggle" aria-label="Выбрать язык">
+            <span id="currentLangLabel">RU</span>
+            <span style="font-size: 10px; opacity: 0.7;">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-option" data-set-lang="ua"><span>Українська</span><span class="opt-code">UA</span></button>
+            <button class="dropdown-option" data-set-lang="ru"><span>Русский</span><span class="opt-code">RU</span></button>
+            <button class="dropdown-option" data-set-lang="en"><span>English</span><span class="opt-code">EN</span></button>
+            <button class="dropdown-option" data-set-lang="pl"><span>Polski</span><span class="opt-code">PL</span></button>
+            <button class="dropdown-option" data-set-lang="de"><span>Deutsch</span><span class="opt-code">DE</span></button>
+            <button class="dropdown-option" data-set-lang="ja"><span>日本語</span><span class="opt-code">JP</span></button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary has-snow" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" data-i18n="mobHome">Главная страница</a>
+    <a href="news.html" class="active" data-i18n="navNews">Новости</a>
+    <a href="index.html#projects" data-i18n="navProjects">Проекты</a>
+    <a href="index.html#team" data-i18n="navTeam">Команда</a>
+    <a href="index.html#roadmap" data-i18n="navRoadmap">Дорожная карта</a>
+    <a href="index.html#faq" data-i18n="navFaq">FAQ</a>
+    <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
+    <button class="btn btn-primary has-snow" style="margin-top: 8px;" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+
+    <div class="mobile-controls-grid">
+      <button data-set-atmo="winter">❄️ <span data-i18n="atmoWinter">Зима</span></button>
+      <button data-set-atmo="sakura">🌸 <span data-i18n="atmoSakura">Сакура</span></button>
+      <button data-set-atmo="classic">🌙 <span data-i18n="atmoClassic">Классика</span></button>
+    </div>
+
+    <div class="mobile-controls-grid">
+      <button data-set-lang="ua">UA</button>
+      <button data-set-lang="ru">RU</button>
+      <button data-set-lang="en">EN</button>
+      <button data-set-lang="pl">PL</button>
+      <button data-set-lang="de">DE</button>
+      <button data-set-lang="ja">JP</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="news-hero">
+      <div class="news-header-card">
+        <span class="news-pill" data-i18n="newsPill">❄️ ДЕВБЛОГ И ОБНОВЛЕНИЯ</span>
+        <h1 data-i18n="newsHeading">Новости 99 SQUAD</h1>
+        <p data-i18n="newsSubtitle">
+          Свежие релизы, обновления 99SQ Launcher, новости по ChudoOS, Tokyo Incident и жизни студии.
+        </p>
+
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-filter="all" data-i18n="catAll">Все</button>
+          <button class="filter-btn" data-filter="studio" data-i18n="catStudio">Студия</button>
+          <button class="filter-btn" data-filter="launcher" data-i18n="catLauncher">Лаунчер</button>
+          <button class="filter-btn" data-filter="games" data-i18n="catGames">Игры</button>
+        </div>
+
+        <svg class="snowman-deco snowman-header" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-blue"/></svg>
+      </div>
+    </section>
+
+    <section class="news-section">
+      <div class="news-grid" id="newsGrid"></div>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="logo-badge large">
+        <svg class="santa-hat hat-footer" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
+        <span>99</span><span>SQ</span>
+      </div>
+
+      <div class="footer-meta">
+        <span>99SQUAD STUDIO</span>
+        <span>2026 YEAR</span>
+        <span class="holiday-badge has-snow snow-alt" data-i18n="footerHoliday">❄️ С наступающим 2027!</span>
+      </div>
+
+      <div class="footer-credits">
+        <div><span class="dev-handle">Ha1ne</span> — <span data-i18n="creditHaineRole">Создатель сайта, разработчик и тех. администратор</span></div>
+        <div><span class="dev-handle">R3take</span> — <span data-i18n="creditR3takeRole">Создатель некоторых приложений и других технических работ</span></div>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html" data-i18n="navHome">Главная</a>
+        <a href="news.html" data-i18n="navNews">Новости</a>
+        <a href="index.html#projects" data-i18n="navProjects">Проекты</a>
+        <a href="index.html#team" data-i18n="navTeam">Команда</a>
+        <a href="index.html#roadmap" data-i18n="navRoadmap">Дорожная карта</a>
+        <a href="index.html#faq" data-i18n="navFaq">FAQ</a>
+        <a href="#" data-modal="launcherModal" data-i18n="footerLauncher">Лаунчер</a>
+        <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
+      </div>
+
+      <svg class="snowman-deco snowman-footer" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-red"/></svg>
+    </div>
+  </footer>
+
+  <!-- Модалка чтения статьи -->
+  <div class="modal-backdrop" id="newsArticleModal">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div>
+          <div class="news-badges" id="newsArticleBadges" style="margin-bottom: 10px;"></div>
+          <h3 id="newsArticleTitle"></h3>
+          <div class="news-date" id="newsArticleDate" style="margin-top: 6px;"></div>
+        </div>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <div class="article-body" id="newsArticleBody"></div>
+      <div class="article-buttons" id="newsArticleButtons"></div>
+    </div>
+  </div>
+
+  <!-- Модалка лаунчера -->
+  <div class="modal-backdrop" id="launcherModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>99SQ Launcher</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <p data-i18n="modalLauncherDesc">Единый лаунчер для быстрого доступа к играм, программам и обновлениям от 99 SQUAD.</p>
+      <a href="#" data-link="launcher" class="btn btn-primary has-snow" style="width: 100%;" data-i18n="modalLauncherBtn">Скачать для Windows (.exe)</a>
+    </div>
+  </div>
+
+  <!-- Модалка соцсетей -->
+  <div class="modal-backdrop" id="socialsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="modalSocialsTitle">Соцсети 99 SQUAD</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <p data-i18n="modalSocialsDesc">Подписывайтесь, чтобы следить за разработкой проектов и обновлениями студии.</p>
+      <div class="social-list">
+        <a href="#" data-link="telegram" class="btn btn-ghost has-snow">Telegram</a>
+        <a href="#" data-link="discord" class="btn btn-ghost has-snow snow-alt">Discord</a>
+        <a href="#" data-link="youtube" class="btn btn-ghost has-snow">YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="news-db.js"></script>
+  <script>
+    window.PAGE_TRANSLATIONS = {
+      ru: {
+        pageTitle: "Новости — 99 SQUAD",
+        newsPill: "❄️ ДЕВБЛОГ И ОБНОВЛЕНИЯ",
+        newsHeading: "Новости 99 SQUAD",
+        newsSubtitle: "Свежие релизы, обновления 99SQ Launcher, новости по ChudoOS, Tokyo Incident и жизни студии.",
+        catAll: "Все",
+        emptyNews: "В этой категории пока нет новостей."
+      },
+      ua: {
+        pageTitle: "Новини — 99 SQUAD",
+        newsPill: "❄️ ДЕВБЛОГ ТА ОНОВЛЕННЯ",
+        newsHeading: "Новини 99 SQUAD",
+        newsSubtitle: "Свіжі релізи, оновлення 99SQ Launcher, новини про ChudoOS, Tokyo Incident та життя студії.",
+        catAll: "Усі",
+        emptyNews: "У цій категорії поки немає новин."
+      },
+      en: {
+        pageTitle: "News — 99 SQUAD",
+        newsPill: "❄️ DEVLOG & UPDATES",
+        newsHeading: "99 SQUAD News",
+        newsSubtitle: "Latest releases, 99SQ Launcher updates, ChudoOS & Tokyo Incident devlogs, and studio announcements.",
+        catAll: "All",
+        emptyNews: "No posts in this category yet."
+      },
+      pl: {
+        pageTitle: "Aktualności — 99 SQUAD",
+        newsPill: "❄️ DEVLOG I AKTUALIZACJE",
+        newsHeading: "Aktualności 99 SQUAD",
+        newsSubtitle: "Najnowsze wydania, aktualizacje 99SQ Launcher oraz wieści o ChudoOS i Tokyo Incident.",
+        catAll: "Wszystkie",
+        emptyNews: "Brak wpisów w tej kategorii."
+      },
+      de: {
+        pageTitle: "Neuigkeiten — 99 SQUAD",
+        newsPill: "❄️ DEVLOG & UPDATES",
+        newsHeading: "99 SQUAD Neuigkeiten",
+        newsSubtitle: "Aktuelle Releases, Updates für den 99SQ Launcher sowie News zu ChudoOS und Tokyo Incident.",
+        catAll: "Alle",
+        emptyNews: "Noch keine Beiträge in dieser Kategorie."
+      },
+      ja: {
+        pageTitle: "ニュース — 99 SQUAD",
+        newsPill: "❄️ 開発ブログ＆アップデート",
+        newsHeading: "99 SQUAD ニュース",
+        newsSubtitle: "最新リリース、99SQ Launcherの更新情報、ChudoOS・Tokyo Incidentの開発ニュース。",
+        catAll: "すべて",
+        emptyNews: "このカテゴリーにはまだ投稿がありません。"
+      }
+    };
+  </script>
+  <script src="shared.js"></script>
+  <script>
+    let currentFilter = "all";
+
+    function renderNewsFeed() {
+      const grid = document.getElementById("newsGrid");
+      if (!grid) return;
+      const lang = getSiteLang();
+      const dict = getMergedDict(lang);
+      const allPosts = getNewsDatabase();
+
+      const items = currentFilter === "all"
+        ? allPosts
+        : allPosts.filter((post) => {
+            const cat = post.category === "site" ? "studio" : post.category;
+            return cat === currentFilter;
+          });
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="news-card featured"><p>${escHtml(dict.emptyNews)}</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((post) => {
+        const title = tNewsField(post.title);
+        const summary = tNewsField(post.summary || post.text);
+        const highlights = post.highlights ? tNewsField(post.highlights) : null;
+        const catLabel = dict[CAT_KEY_MAP[post.category]] || post.category || "";
+        const isPlan = post.status === "planned";
+        const cardClass = post.featured && currentFilter === "all" ? "news-card featured" : "news-card";
+
+        const highlightsHTML = Array.isArray(highlights) && highlights.length
+          ? `<ul class="news-highlights">${highlights.map((h) => `<li>${escHtml(h)}</li>`).join("")}</ul>`
+          : "";
+
+        const authorHTML = post.author
+          ? `<span>${escHtml(dict.authorLabel)} <span class="news-author">${escHtml(post.author)}</span></span>`
+          : `<span>99 SQUAD</span>`;
+
+        return `
+          <article class="${cardClass}">
+            <div>
+              <div class="news-meta">
+                <div class="news-badges">
+                  <span class="card-badge" style="margin:0;">${escHtml(catLabel)}</span>
+                  ${isPlan ? `<span class="card-badge badge-planned" style="margin:0;">${escHtml(dict.newsPlanned)}</span>` : ""}
+                </div>
+                <span class="news-date">${escHtml(post.date)}</span>
+              </div>
+              <h2>${escHtml(title)}</h2>
+              <p>${escHtml(summary)}</p>
+              ${highlightsHTML}
+            </div>
+            <div class="news-card-footer">
+              ${authorHTML}
+              <div class="news-footer-actions">
+                <button class="btn btn-ghost" data-read-news="${escHtml(post.id)}">${escHtml(dict.newsReadMore)}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-read-news]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const post = items.find((n) => String(n.id) === btn.dataset.readNews);
+          if (post) openNewsArticleModal(post);
+        });
+      });
+    }
+
+    function openNewsArticleModal(item) {
+      const lang = getSiteLang();
+      const dict = getMergedDict(lang);
+      const catLabel = dict[CAT_KEY_MAP[item.category]] || item.category || "";
+      const isPlan = item.status === "planned";
+
+      document.getElementById("newsArticleBadges").innerHTML = `
+        <span class="card-badge" style="margin:0;">${escHtml(catLabel)}</span>
+        ${isPlan ? `<span class="card-badge badge-planned" style="margin:0;">${escHtml(dict.newsPlanned)}</span>` : ""}
+      `;
+      document.getElementById("newsArticleTitle").textContent = tNewsField(item.title);
+      document.getElementById("newsArticleDate").textContent = item.date || "";
+      document.getElementById("newsArticleBody").textContent = tNewsField(item.content) || tNewsField(item.summary);
+
+      const btnsWrap = document.getElementById("newsArticleButtons");
+      const buttons = Array.isArray(item.buttons) ? item.buttons : [];
+      btnsWrap.innerHTML = buttons.map((b) => {
+        const text = escHtml(tNewsField(b.label) || "↗");
+        const cls = b.style === "primary" ? "btn btn-primary" : "btn btn-ghost";
+        if (b.disabled || !b.url) {
+          return `<button class="${cls}" disabled>${text}</button>`;
+        }
+        const isExternal = /^https?:\/\//i.test(b.url);
+        const targetAttrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : 'data-close-modal="newsArticleModal"';
+        return `<a href="${escHtml(b.url)}" ${targetAttrs} class="${cls}">${text}</a>`;
+      }).join("");
+
+      btnsWrap.querySelectorAll("[data-close-modal]").forEach((a) => {
+        a.addEventListener("click", () => {
+          document.getElementById("newsArticleModal").classList.remove("open");
+        });
+      });
+
+      document.getElementById("newsArticleModal").classList.add("open");
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderNewsFeed();
+      });
+    });
+
+    window.onSiteLanguageChange = () => renderNewsFeed();
+    initSharedSite();
+  </script>
+</body>
+</html>

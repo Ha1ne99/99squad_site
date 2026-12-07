@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChudoOS — 99 SQUAD</title>
+  <meta name="description" content="ChudoOS — лаунчер интерфейса и функций iOS для Android от 99 SQUAD. Готовность 90%, доработка до идеала этой зимой." />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="darkreader-lock" />
+  <meta name="theme-color" content="#060911" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2303060c' stroke='%237dd3fc' stroke-width='3'/%3E%3Ctext x='32' y='30' text-anchor='middle' fill='%23f0f9ff' font-family='sans-serif' font-weight='800' font-size='18'%3E99%3C/text%3E%3Ctext x='32' y='48' text-anchor='middle' fill='%237dd3fc' font-family='sans-serif' font-weight='800' font-size='18'%3ESQ%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="99 SQUAD" />
+  <meta property="og:title" content="ChudoOS — 99 SQUAD" />
+  <meta property="og:description" content="Лаунчер интерфейса и функций iOS для Android. Готовность 90%, планы довести до идеала этой зимой." />
+  <meta property="og:image" content="https://i.postimg.cc/C5BprwtB/Gemini-Generated-Image-3bs4bp3bs4bp3bs4.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ChudoOS — 99 SQUAD" />
+  <meta name="twitter:description" content="Лаунчер интерфейса и функций iOS для Android от 99 SQUAD." />
+  <meta name="twitter:image" content="https://i.postimg.cc/C5BprwtB/Gemini-Generated-Image-3bs4bp3bs4bp3bs4.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .project-hero {
+      padding: 152px 0 36px;
+    }
+
+    .project-hero-card {
+      position: relative;
+      padding: 52px 48px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, var(--surface), rgba(8, 10, 18, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-bottom: 22px;
+      transition: color var(--transition);
+    }
+
+    .back-link:hover { color: var(--ice); }
+
+    .project-hero-card h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 16px;
+      background: var(--title-grad);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .project-lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .progress-box {
+      max-width: 520px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 90%;
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--btn-grad);
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-bottom: 48px;
+    }
+
+    .detail-card {
+      padding: 28px;
+    }
+
+    .detail-card h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+    }
+
+    .detail-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 900px) {
+      .details-grid { grid-template-columns: 1fr; }
+      .project-hero-card { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body data-atmosphere="winter">
+  <div class="bg-ambient"></div>
+  <div class="bg-grid"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div class="garland-top" id="topGarland" aria-hidden="true"></div>
+
+  <!-- Навигация -->
+  <header class="navbar-wrap">
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <span class="logo-badge">
+          <svg class="santa-hat hat-nav" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
+          <span>99</span><span>SQ</span>
+        </span>
+        <span>99SQ COMPANY</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="navHome">Главная</a></li>
+        <li><a href="news.html" data-i18n="navNews">Новости</a></li>
+        <li><a href="index.html#projects" class="active" data-i18n="navProjects">Проекты</a></li>
+        <li><a href="index.html#team" data-i18n="navTeam">Команда</a></li>
+        <li><a href="index.html#roadmap" data-i18n="navRoadmap">Дорожная карта</a></li>
+        <li><a href="index.html#faq" data-i18n="navFaq">FAQ</a></li>
+        <li><a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="dropdown-switcher" id="atmoSwitcher">
+          <button class="icon-pill-btn" id="atmoToggle" aria-label="Сменить атмосферу">
+            <span id="currentAtmoIcon">❄️</span>
+            <span class="atmo-text-label" id="currentAtmoLabel" data-i18n="atmoWinter">Зима</span>
+            <span style="font-size: 10px; opacity: 0.7;">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-option" data-set-atmo="winter"><span data-i18n="atmoWinter">Зима</span><span class="opt-code">❄️</span></button>
+            <button class="dropdown-option" data-set-atmo="sakura"><span data-i18n="atmoSakura">Сакура</span><span class="opt-code">🌸</span></button>
+            <button class="dropdown-option" data-set-atmo="classic"><span data-i18n="atmoClassic">Классика</span><span class="opt-code">🌙</span></button>
+          </div>
+        </div>
+
+        <div class="dropdown-switcher" id="langSwitcher">
+          <button class="icon-pill-btn" id="langToggle" aria-label="Выбрать язык">
+            <span id="currentLangLabel">RU</span>
+            <span style="font-size: 10px; opacity: 0.7;">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-option" data-set-lang="ua"><span>Українська</span><span class="opt-code">UA</span></button>
+            <button class="dropdown-option" data-set-lang="ru"><span>Русский</span><span class="opt-code">RU</span></button>
+            <button class="dropdown-option" data-set-lang="en"><span>English</span><span class="opt-code">EN</span></button>
+            <button class="dropdown-option" data-set-lang="pl"><span>Polski</span><span class="opt-code">PL</span></button>
+            <button class="dropdown-option" data-set-lang="de"><span>Deutsch</span><span class="opt-code">DE</span></button>
+            <button class="dropdown-option" data-set-lang="ja"><span>日本語</span><span class="opt-code">JP</span></button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary has-snow" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" data-i18n="mobHome">Главная страница</a>
+    <a href="news.html" data-i18n="navNews">Новости</a>
+    <a href="index.html#projects" class="active" data-i18n="navProjects">Проекты</a>
+    <a href="index.html#team" data-i18n="navTeam">Команда</a>
+    <a href="index.html#roadmap" data-i18n="navRoadmap">Дорожная карта</a>
+    <a href="index.html#faq" data-i18n="navFaq">FAQ</a>
+    <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
+    <button class="btn btn-primary has-snow" style="margin-top: 8px;" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+
+    <div class="mobile-controls-grid">
+      <button data-set-atmo="winter">❄️ <span data-i18n="atmoWinter">Зима</span></button>
+      <button data-set-atmo="sakura">🌸 <span data-i18n="atmoSakura">Сакура</span></button>
+      <button data-set-atmo="classic">🌙 <span data-i18n="atmoClassic">Классика</span></button>
+    </div>
+
+    <div class="mobile-controls-grid">
+      <button data-set-lang="ua">UA</button>
+      <button data-set-lang="ru">RU</button>
+      <button data-set-lang="en">EN</button>
+      <button data-set-lang="pl">PL</button>
+      <button data-set-lang="de">DE</button>
+      <button data-set-lang="ja">JP</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="project-hero">
+      <div class="project-hero-card">
+        <a href="index.html#projects" class="back-link" data-i18n="backToProjects">← Назад к проектам</a>
+        <div>
+          <span class="card-badge badge-progress" data-i18n="chudoBadge">Android • В разработке</span>
+        </div>
+        <h1>ChudoOS</h1>
+        <p class="project-lead" data-i18n="chudoLead">
+          Лаунчер для Android от 99 SQUAD, переносящий интерфейс, плавность и отдельные функции iOS. Этой зимой планируем довести проект до идеала.
+        </p>
+
+        <div class="progress-box">
+          <div class="progress-head">
+            <span data-i18n="chudoProgressLabel">Готовность интерфейса и функций</span>
+            <span style="color: var(--ice);">90%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="project-actions">
+          <a href="#" data-link="telegram" class="btn btn-primary has-snow" data-i18n="chudoBtnTelegram">Следить в Telegram ↗</a>
+          <a href="#" data-link="googleForm" class="btn btn-ghost has-snow" data-i18n="chudoBtnFeedback">Предложить идею / баг-репорт</a>
+          <a href="news.html" class="btn btn-ghost" data-i18n="btnNews">Читать новости</a>
+        </div>
+
+        <svg class="snowman-deco snowman-header" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-blue"/></svg>
+      </div>
+    </section>
+
+    <section style="padding-top: 12px;">
+      <div class="details-grid">
+        <article class="card detail-card">
+          <span class="card-badge" data-i18n="feat1Badge">Интерфейс</span>
+          <h3 data-i18n="feat1Title">Стиль iOS на Android</h3>
+          <p data-i18n="feat1Desc">Чистый рабочий стол, знакомая сетка иконок, плавные жесты и аккуратные анимации переходов.</p>
+        </article>
+
+        <article class="card detail-card">
+          <span class="card-badge" data-i18n="feat2Badge">Функционал</span>
+          <h3 data-i18n="feat2Title">Удобные системные фичи</h3>
+          <p data-i18n="feat2Desc">Адаптация полезных возможностей iOS, быстрый доступ и оптимизация под повседневное использование.</p>
+        </article>
+
+        <article class="card detail-card">
+          <span class="card-badge badge-progress" data-i18n="feat3Badge">План на эту зиму</span>
+          <h3 data-i18n="feat3Title">Финальная полировка</h3>
+          <p data-i18n="feat3Desc">В планах на зиму 2026–2027 — устранить все мелкие недочёты, доработать детали и довести ChudoOS до идеала.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="logo-badge large">
+        <svg class="santa-hat hat-footer" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
+        <span>99</span><span>SQ</span>
+      </div>
+
+      <div class="footer-meta">
+        <span>99SQUAD STUDIO</span>
+        <span>2026 YEAR</span>
+        <span class="holiday-badge has-snow snow-alt" data-i18n="footerHoliday">❄️ С наступающим 2027!</span>
+      </div>
+
+      <div class="footer-credits">
+        <div><span class="dev-handle">Ha1ne</span> — <span data-i18n="creditHaineRole">Создатель сайта, разработчик и тех. администратор</span></div>
+        <div><span class="dev-handle">R3take</span> — <span data-i18n="creditR3takeRole">Создатель некоторых приложений и других технических работ</span></div>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html" data-i18n="navHome">Главная</a>
+        <a href="news.html" data-i18n="navNews">Новости</a>
+        <a href="index.html#projects" data-i18n="navProjects">Проекты</a>
+        <a href="index.html#team" data-i18n="navTeam">Команда</a>
+        <a href="index.html#roadmap" data-i18n="navRoadmap">Дорожная карта</a>
+        <a href="index.html#faq" data-i18n="navFaq">FAQ</a>
+        <a href="#" data-modal="launcherModal" data-i18n="footerLauncher">Лаунчер</a>
+        <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
+      </div>
+
+      <svg class="snowman-deco snowman-footer" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-red"/></svg>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="launcherModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>99SQ Launcher</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <p data-i18n="modalLauncherDesc">Единый лаунчер для быстрого доступа к играм, программам и обновлениям от 99 SQUAD.</p>
+      <a href="#" data-link="launcher" class="btn btn-primary has-snow" style="width: 100%;" data-i18n="modalLauncherBtn">Скачать для Windows (.exe)</a>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="socialsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="modalSocialsTitle">Соцсети 99 SQUAD</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <p data-i18n="modalSocialsDesc">Подписывайтесь, чтобы следить за разработкой проектов и обновлениями студии.</p>
+      <div class="social-list">
+        <a href="#" data-link="telegram" class="btn btn-ghost has-snow">Telegram</a>
+        <a href="#" data-link="discord" class="btn btn-ghost has-snow snow-alt">Discord</a>
+        <a href="#" data-link="youtube" class="btn btn-ghost has-snow">YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="formPendingModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="modalFormPendingTitle">Google Форма скоро откроется</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <p data-i18n="modalFormPendingDesc">Ссылка на Google Форму для заявок и баг-репортов сейчас подключается. Пока вы можете написать нам напрямую в Telegram или Discord.</p>
+      <div class="social-list">
+        <a href="#" data-link="telegram" class="btn btn-primary has-snow" data-i18n="modalFormTelegram">Написать в Telegram ↗</a>
+        <a href="#" data-link="discord" class="btn btn-ghost has-snow" data-i18n="modalFormDiscord">Зайти в Discord ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.PAGE_TRANSLATIONS = {
+      ru: {
+        pageTitle: "ChudoOS — 99 SQUAD",
+        backToProjects: "← Назад к проектам",
+        chudoBadge: "Android • В разработке",
+        chudoLead: "Лаунчер для Android от 99 SQUAD, переносящий интерфейс, плавность и отдельные функции iOS. Этой зимой планируем довести проект до идеала.",
+        chudoProgressLabel: "Готовность интерфейса и функций",
+        chudoBtnTelegram: "Следить в Telegram ↗",
+        chudoBtnFeedback: "Предложить идею / баг-репорт",
+        feat1Badge: "Интерфейс", feat1Title: "Стиль iOS на Android",
+        feat1Desc: "Чистый рабочий стол, знакомая сетка иконок, плавные жесты и аккуратные анимации переходов.",
+        feat2Badge: "Функционал", feat2Title: "Удобные системные фичи",
+        feat2Desc: "Адаптация полезных возможностей iOS, быстрый доступ и оптимизация под повседневное использование.",
+        feat3Badge: "План на эту зиму", feat3Title: "Финальная полировка",
+        feat3Desc: "В планах на зиму 2026–2027 — устранить все мелкие недочёты, доработать детали и довести ChudoOS до идеала."
+      },
+      ua: {
+        pageTitle: "ChudoOS — 99 SQUAD",
+        backToProjects: "← Назад до проєктів",
+        chudoBadge: "Android • У розробці",
+        chudoLead: "Лаунчер для Android від 99 SQUAD, який переносить інтерфейс, плавність і окремі функції iOS. Цієї зими плануємо довести проєкт до ідеалу.",
+        chudoProgressLabel: "Готовність інтерфейсу та функцій",
+        chudoBtnTelegram: "Стежити в Telegram ↗",
+        chudoBtnFeedback: "Запропонувати ідею / баг-репорт",
+        feat1Badge: "Інтерфейс", feat1Title: "Стиль iOS на Android",
+        feat1Desc: "Чистий робочий стіл, знайома сітка іконок, плавні жести та акуратні анімації переходів.",
+        feat2Badge: "Функціонал", feat2Title: "Зручні системні фічі",
+        feat2Desc: "Адаптація корисних можливостей iOS, швидкий доступ та оптимізація для щоденного використання.",
+        feat3Badge: "План на цю зиму", feat3Title: "Фінальне полірування",
+        feat3Desc: "У планах на зиму 2026–2027 — усунути дрібні недоліки, допрацювати деталі й довести ChudoOS до ідеалу."
+      },
+      en: {
+        pageTitle: "ChudoOS — 99 SQUAD",
+        backToProjects: "← Back to Projects",
+        chudoBadge: "Android • In Development",
+        chudoLead: "An Android launcher by 99 SQUAD bringing the iOS interface, smoothness, and selected features. Planned to be polished to perfection this winter.",
+        chudoProgressLabel: "Interface & features readiness",
+        chudoBtnTelegram: "Follow on Telegram ↗",
+        chudoBtnFeedback: "Suggest Idea / Report Bug",
+        feat1Badge: "Interface", feat1Title: "iOS Style on Android",
+        feat1Desc: "Clean home screen, familiar icon grid, fluid gestures, and crisp transition animations.",
+        feat2Badge: "Features", feat2Title: "Handy System Tools",
+        feat2Desc: "Adaptation of useful iOS features, quick actions, and optimization for daily use.",
+        feat3Badge: "Winter Goal", feat3Title: "Final Polish",
+        feat3Desc: "For winter 2026–2027 we aim to fix every rough edge, refine the details, and perfect ChudoOS."
+      },
+      pl: {
+        pageTitle: "ChudoOS — 99 SQUAD",
+        backToProjects: "← Powrót do projektów",
+        chudoBadge: "Android • W trakcie prac",
+        chudoLead: "Launcher na Androida od 99 SQUAD przenoszący styl i wybrane funkcje iOS. Tej zimy planujemy doprowadzić go do perfekcji.",
+        chudoProgressLabel: "Gotowość interfejsu i funkcji",
+        chudoBtnTelegram: "Śledź na Telegramie ↗",
+        chudoBtnFeedback: "Zgłoś pomysł / błąd",
+        feat1Badge: "Interfejs", feat1Title: "Styl iOS na Androidzie",
+        feat1Desc: "Przejrzysty ekran główny, znajoma siatka ikon, płynne gesty i dopracowane animacje.",
+        feat2Badge: "Funkcje", feat2Title: "Przydatne narzędzia",
+        feat2Desc: "Adaptacja wybranych możliwości iOS oraz optymalizacja do codziennego użytku.",
+        feat3Badge: "Plan na zimę", feat3Title: "Ostatnie szlify",
+        feat3Desc: "Zimą 2026–2027 planujemy usunąć drobne niedociągnięcia i dopracować ChudoOS do ideału."
+      },
+      de: {
+        pageTitle: "ChudoOS — 99 SQUAD",
+        backToProjects: "← Zurück zu Projekten",
+        chudoBadge: "Android • In Entwicklung",
+        chudoLead: "Ein Android-Launcher von 99 SQUAD im iOS-Look mit ausgewählten Funktionen. Diesen Winter bringen wir ihn zur Perfektion.",
+        chudoProgressLabel: "Fertigstellung von UI & Funktionen",
+        chudoBtnTelegram: "Auf Telegram folgen ↗",
+        chudoBtnFeedback: "Idee / Bug melden",
+        feat1Badge: "Oberfläche", feat1Title: "iOS-Look auf Android",
+        feat1Desc: "Aufgeräumter Startbildschirm, vertrautes Icon-Raster, flüssige Gesten und Übergänge.",
+        feat2Badge: "Funktionen", feat2Title: "Nützliche System-Features",
+        feat2Desc: "Umsetzung praktischer iOS-Funktionen und Optimierung für den Alltag.",
+        feat3Badge: "Winter-Ziel", feat3Title: "Feinschliff",
+        feat3Desc: "Für den Winter 2026–2027 wollen wir alle Details ausfeilen und ChudoOS perfektionieren."
+      },
+      ja: {
+        pageTitle: "ChudoOS — 99 SQUAD",
+        backToProjects: "← プロジェクト一覧へ戻る",
+        chudoBadge: "Android • 開発中",
+        chudoLead: "iOSのUIと機能をAndroidで再現する99 SQUAD製ランチャー。今冬中に完成度を高める予定です。",
+        chudoProgressLabel: "UI・機能の完成度",
+        chudoBtnTelegram: "Telegramでフォロー ↗",
+        chudoBtnFeedback: "アイデア・バグ報告",
+        feat1Badge: "UI", feat1Title: "AndroidでiOSスタイル",
+        feat1Desc: "すっきりしたホーム画面、馴染みのあるアイコン配置、滑らかなジェスチャーとアニメーション。",
+        feat2Badge: "機能", feat2Title: "便利なシステム機能",
+        feat2Desc: "iOSの便利な機能をAndroid向けに最適化し、日常使いしやすい設計に仕上げています。",
+        feat3Badge: "今冬の目標", feat3Title: "最終ブラッシュアップ",
+        feat3Desc: "2026〜2027年冬までに細部を仕上げ、ChudoOSを理想的な状態へ完成させます。"
+      }
+    };
+  </script>
+  <script src="shared.js"></script>
+  <script>
+    initSharedSite();
+  </script>
+</body>
+</html>

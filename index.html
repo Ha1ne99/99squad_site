@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>99 SQUAD — 99SQ Studio</title>
+  <meta name="description" content="99 SQUAD (99SQ Studio) — сообщество программистов и разработчиков игр. ChudoOS, Tokyo Incident и официальный лаунчер." />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="darkreader-lock" />
+  <meta name="theme-color" content="#060911" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2303060c' stroke='%237dd3fc' stroke-width='3'/%3E%3Ctext x='32' y='30' text-anchor='middle' fill='%23f0f9ff' font-family='sans-serif' font-weight='800' font-size='18'%3E99%3C/text%3E%3Ctext x='32' y='48' text-anchor='middle' fill='%237dd3fc' font-family='sans-serif' font-weight='800' font-size='18'%3ESQ%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="99 SQUAD" />
+  <meta property="og:title" content="99 SQUAD — 99SQ Studio" />
+  <meta property="og:description" content="Сообщество программистов и разработчиков игр: ChudoOS, Tokyo Incident, 99SQ Launcher и новости студии." />
+  <meta property="og:image" content="https://i.postimg.cc/C5BprwtB/Gemini-Generated-Image-3bs4bp3bs4bp3bs4.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="99 SQUAD — 99SQ Studio" />
+  <meta name="twitter:description" content="Сообщество программистов и разработчиков игр: ChudoOS, Tokyo Incident и 99SQ Launcher." />
+  <meta name="twitter:image" content="https://i.postimg.cc/C5BprwtB/Gemini-Generated-Image-3bs4bp3bs4bp3bs4.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* Hero-секция */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 152px 0 80px;
+      position: relative;
+    }
+
+    .hero-card {
+      position: relative;
+      width: 100%;
+      padding: 72px 56px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, var(--surface), rgba(8, 10, 18, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--pill-text);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero-title-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      background: var(--title-grad);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 38px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-buttons .btn {
+      padding: 13px 26px;
+      font-size: 14.5px;
+    }
+
+    .hero-art {
+      position: relative;
+      height: 360px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: #080d18;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-art img,
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-art-fallback {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+    }
+
+    .hero-art-fallback svg {
+      width: 120px;
+      height: 120px;
+      opacity: 0.9;
+      margin-bottom: 12px;
+    }
+
+    /* Карточки групп и проектов */
+    .groups-wrap, .projects-wrap { position: relative; }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0b1322;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-media img { transition: transform 0.5s ease; }
+    .card:hover .card-media img { transform: scale(1.03); }
+
+    .media-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .media-placeholder.dev { background: linear-gradient(135deg, #0f1b2e 0%, #09101d 100%); }
+    .media-placeholder.gamedev { background: linear-gradient(135deg, #0c2238 0%, #0a1020 100%); }
+
+    .card-body { padding: 28px; }
+
+    .card-body h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .card-body p { color: var(--muted); font-size: 0.96rem; }
+
+    /* Проекты */
+    .project-item {
+      padding: 28px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .project-item h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .project-item p { color: var(--muted); font-size: 0.92rem; }
+
+    .project-meta-hint {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ice);
+    }
+
+    .arrow-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text);
+      transition: transform var(--transition), background var(--transition), color var(--transition);
+    }
+
+    .project-item:hover .arrow-circle {
+      background: var(--accent);
+      color: #06101f;
+      transform: rotate(45deg);
+    }
+
+    .project-item.project-local:hover .arrow-circle {
+      transform: translateX(3px);
+    }
+
+    .project-item.project-closed {
+      cursor: default;
+    }
+
+    .project-item.project-closed:hover {
+      transform: none;
+      background: var(--surface);
+    }
+
+    .status-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(248, 113, 113, 0.32);
+      background: rgba(248, 113, 113, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fca5a5;
+    }
+
+    /* Команда */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 440px));
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .team-card {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .team-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .team-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.22), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--border-hover);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ice);
+      flex-shrink: 0;
+    }
+
+    .team-head h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .team-bio {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .team-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Дорожная карта (Roadmap) */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .roadmap-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .roadmap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .roadmap-season {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .roadmap-card h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+    }
+
+    .roadmap-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .roadmap-target {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ice);
+    }
+
+    /* Блок последних новостей на главной (из news-db.js) */
+    .home-news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .home-news-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .home-news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .home-news-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .home-news-date {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .home-news-card h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.04rem;
+      line-height: 1.38;
+      margin-bottom: 8px;
+    }
+
+    .home-news-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .home-news-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ice);
+    }
+
+    .home-news-more {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .home-news-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      font-size: 0.95rem;
+    }
+
+    /* Манифест / Сакура */
+    .manifesto-box {
+      position: relative;
+      border-radius: 36px;
+      border: 1.5px solid var(--border-hover);
+      background: linear-gradient(180deg, var(--surface) 0%, rgba(9, 12, 22, 0.96) 100%);
+      text-align: center;
+      padding: 96px 56px 64px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .manifesto-quote {
+      position: relative;
+      z-index: 2;
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1.3rem, 2.7vw, 2rem);
+      font-weight: 600;
+      line-height: 1.48;
+      max-width: 860px;
+      margin: 0 auto 48px;
+    }
+
+    .sakura-frame {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      min-height: 360px;
+      margin: 0 auto;
+      padding: 14px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-hover);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sakura-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 580px;
+      object-fit: contain;
+      border-radius: 16px;
+      display: block;
+    }
+
+    /* FAQ Аккордеон */
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .faq-item.open {
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 22px 26px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      line-height: 1.45;
+    }
+
+    .faq-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--ice);
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: var(--pill-bg);
+      border-color: var(--border-hover);
+    }
+
+    .faq-answer-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item.open .faq-answer-wrap {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-answer { overflow: hidden; }
+
+    .faq-answer p {
+      padding: 0 26px 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* Блок обратной связи (Google Формы) */
+    .feedback-card {
+      padding: 44px 48px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--surface), rgba(8, 12, 22, 0.96));
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-text {
+      max-width: 620px;
+    }
+
+    .feedback-text h2 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+      margin-bottom: 10px;
+    }
+
+    .feedback-text p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .feedback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-card { grid-template-columns: 1fr; padding: 48px 28px; }
+      .hero-art { height: 240px; }
+      .home-news-grid, .roadmap-grid { grid-template-columns: 1fr; }
+      .manifesto-box { padding: 76px 28px 44px; }
+      .snowman-groups, .snowman-projects { width: 54px; }
+    }
+
+    @media (max-width: 720px) {
+      .groups-grid, .projects-grid { grid-template-columns: 1fr; }
+      .manifesto-box { padding: 64px 18px 28px; border-radius: 26px; }
+      .garland-inline { left: 12px; right: 12px; }
+      .sakura-frame { min-height: 220px; padding: 8px; border-radius: 18px; }
+      .faq-question { padding: 18px; font-size: 0.9rem; }
+      .faq-answer p { padding: 0 18px 18px; }
+      .feedback-card { padding: 30px 22px; }
+      .santa-hat.hat-title { width: 48px; top: -24px; left: -12px; }
+      .santa-hat.hat-manifesto { width: 56px; top: -24px; right: 12px; }
+      .snowman-hero, .snowman-manifesto-left { width: 56px; }
+      .snowman-manifesto-left { left: 6px; bottom: -22px; }
+      .snowman-groups, .snowman-projects { display: none; }
+    }
+  </style>
+</head>
+<body data-atmosphere="winter">
+  <div class="bg-ambient"></div>
+  <div class="bg-grid"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div class="garland-top" id="topGarland" aria-hidden="true"></div>
+
+  <!-- Навигация -->
+  <header class="navbar-wrap">
+    <nav class="navbar">
+      <a href="#top" class="brand">
+        <span class="logo-badge">
+          <svg class="santa-hat hat-nav" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
+          <span>99</span><span>SQ</span>
+        </span>
+        <span>99SQ COMPANY</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#top" class="active" data-i18n="navHome">Главная</a></li>
+        <li><a href="news.html" data-i18n="navNews">Новости</a></li>
+        <li><a href="#projects" data-i18n="navProjects">Проекты</a></li>
+        <li><a href="#team" data-i18n="navTeam">Команда</a></li>
+        <li><a href="#roadmap" data-i18n="navRoadmap">Дорожная карта</a></li>
+        <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+        <li><a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Переключатель атмосферы -->
+        <div class="dropdown-switcher" id="atmoSwitcher">
+          <button class="icon-pill-btn" id="atmoToggle" aria-label="Сменить атмосферу">
+            <span id="currentAtmoIcon">❄️</span>
+            <span class="atmo-text-label" id="currentAtmoLabel" data-i18n="atmoWinter">Зима</span>
+            <span style="font-size: 10px; opacity: 0.7;">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-option" data-set-atmo="winter"><span data-i18n="atmoWinter">Зима</span><span class="opt-code">❄️</span></button>
+            <button class="dropdown-option" data-set-atmo="sakura"><span data-i18n="atmoSakura">Сакура</span><span class="opt-code">🌸</span></button>
+            <button class="dropdown-option" data-set-atmo="classic"><span data-i18n="atmoClassic">Классика</span><span class="opt-code">🌙</span></button>
+          </div>
+        </div>
+
+        <!-- Переключатель языков -->
+        <div class="dropdown-switcher" id="langSwitcher">
+          <button class="icon-pill-btn" id="langToggle" aria-label="Выбрать язык">
+            <span id="currentLangLabel">RU</span>
+            <span style="font-size: 10px; opacity: 0.7;">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-option" data-set-lang="ua"><span>Українська</span><span class="opt-code">UA</span></button>
+            <button class="dropdown-option" data-set-lang="ru"><span>Русский</span><span class="opt-code">RU</span></button>
+            <button class="dropdown-option" data-set-lang="en"><span>English</span><span class="opt-code">EN</span></button>
+            <button class="dropdown-option" data-set-lang="pl"><span>Polski</span><span class="opt-code">PL</span></button>
+            <button class="dropdown-option" data-set-lang="de"><span>Deutsch</span><span class="opt-code">DE</span></button>
+            <button class="dropdown-option" data-set-lang="ja"><span>日本語</span><span class="opt-code">JP</span></button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary has-snow" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#top" class="active" data-i18n="mobHome">Главная страница</a>
+    <a href="news.html" data-i18n="navNews">Новости</a>
+    <a href="#projects" data-i18n="navProjects">Проекты</a>
+    <a href="#team" data-i18n="navTeam">Команда</a>
+    <a href="#roadmap" data-i18n="navRoadmap">Дорожная карта</a>
+    <a href="#faq" data-i18n="navFaq">FAQ</a>
+    <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
+    <button class="btn btn-primary has-snow" style="margin-top: 8px;" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+
+    <div class="mobile-controls-grid">
+      <button data-set-atmo="winter">❄️ <span data-i18n="atmoWinter">Зима</span></button>
+      <button data-set-atmo="sakura">🌸 <span data-i18n="atmoSakura">Сакура</span></button>
+      <button data-set-atmo="classic">🌙 <span data-i18n="atmoClassic">Классика</span></button>
+    </div>
+
+    <div class="mobile-controls-grid">
+      <button data-set-lang="ua">UA</button>
+      <button data-set-lang="ru">RU</button>
+      <button data-set-lang="en">EN</button>
+      <button data-set-lang="pl">PL</button>
+      <button data-set-lang="de">DE</button>
+      <button data-set-lang="ja">JP</button>
+    </div>
+  </div>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card reveal">
+        <div class="hero-content">
+          <span class="hero-pill" data-i18n="heroPill">❄️ 99SQUAD STUDIO • ЗИМА 2026</span>
+          <div class="hero-title-wrap">
+            <svg class="santa-hat hat-title" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
+            <h1>99 SQUAD</h1>
+          </div>
+          <p class="hero-desc" data-i18n="heroDesc">
+            Группа энтузиастов, создающая контент, программы, игры и много чего другого.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary has-snow" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+            <a href="news.html" class="btn btn-ghost has-snow snow-alt" data-i18n="btnNews">Читать новости</a>
+          </div>
+        </div>
+
+        <div class="hero-art" data-img-slot="hero">
+          <div class="hero-art-fallback">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="54" stroke="rgba(186,230,253,0.25)" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <circle cx="60" cy="60" r="38" fill="#03060c" stroke="rgba(186,230,253,0.4)" stroke-width="1.5"/>
+              <text x="60" y="56" text-anchor="middle" fill="#f0f9ff" font-family="Unbounded, sans-serif" font-weight="800" font-size="22">99</text>
+              <text x="60" y="78" text-anchor="middle" fill="#bae6fd" font-family="Unbounded, sans-serif" font-weight="800" font-size="22">SQ</text>
+            </svg>
+            <div style="font-size: 12px; opacity: 0.7;">99 SQUAD ART</div>
+          </div>
+        </div>
+
+        <svg class="snowman-deco snowman-hero" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-red"/></svg>
+      </div>
+    </section>
+
+    <!-- Разделение на две группы -->
+    <section id="groups">
+      <div class="section-header reveal">
+        <svg class="snowman-deco snowman-groups" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-blue"/></svg>
+        <span class="section-tag" data-i18n="groupsTag">Структура</span>
+        <h2 data-i18n="groupsTitle">Наша, так сказать, студия / сообщество — называйте как хотите — разделяется на две группы</h2>
+      </div>
+
+      <div class="groups-wrap">
+        <div class="groups-grid">
+          <article class="card reveal">
+            <div class="card-media" data-img-slot="programmers">
+              <div class="media-placeholder dev">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                <span data-i18n="progBadge">ПО и утилиты</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-badge" data-i18n="progBadge">ПО и утилиты</span>
+              <h3 data-i18n="progTitle">Программисты</h3>
+              <p data-i18n="progDesc">Люди, пишущие программы, утилиты и другое программное обеспечение.</p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-media" data-img-slot="gamedevs">
+              <div class="media-placeholder gamedev">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+                  <line x1="6" y1="12" x2="10" y2="12"></line>
+                  <line x1="8" y1="10" x2="8" y2="14"></line>
+                  <circle cx="16" cy="11" r="1"></circle>
+                  <circle cx="18" cy="13" r="1"></circle>
+                </svg>
+                <span data-i18n="gamedevBadge">Разработка игр</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-badge" data-i18n="gamedevBadge">Разработка игр</span>
+              <h3 data-i18n="gamedevTitle">Разработчики игр</h3>
+              <p data-i18n="gamedevDesc">Люди, которые занимаются созданием и разработкой игр.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Проекты (можно указывать как внешний сайт, так и локальную страницу из репозитория) -->
+    <section id="projects" style="padding-top: 24px;">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="projectsTag">Проекты</span>
+        <h2 data-i18n="projectsTitle">Актуальные разработки</h2>
+      </div>
+
+      <div class="projects-wrap">
+        <div class="projects-grid">
+          <!-- Внешний сайт (Tokyo Incident на itch.io) -->
+          <a href="#" data-link="tokyoIncident" class="card project-item reveal">
+            <div>
+              <span class="card-badge" data-i18n="proj01Badge">Проект 01</span>
+              <h3>Tokyo Incident</h3>
+              <p data-i18n="proj01Desc">Игровой проект от участников 99 SQUAD. Материалы, новости разработки и доступ через лаунчер.</p>
+              <span class="project-meta-hint" data-i18n="projExternalHint">Открыть на itch.io ↗</span>
+            </div>
+            <span class="arrow-circle">↗</span>
+          </a>
+
+          <!-- Локальная страница в репозитории (chudoos.html) -->
+          <a href="chudoos.html" data-link="chudoOs" class="card project-item project-local reveal">
+            <div>
+              <span class="card-badge badge-progress" data-i18n="proj03Badge">Проект 02 • 90%</span>
+              <h3>ChudoOS</h3>
+              <p data-i18n="proj03Desc">Лаунчер интерфейса и функций iOS для Android. Отдельная страница проекта внутри сайта.</p>
+              <span class="project-meta-hint" data-i18n="projLocalHint">Открыть страницу проекта →</span>
+            </div>
+            <span class="arrow-circle">→</span>
+          </a>
+
+          <!-- Временно закрытый проект -->
+          <article class="card project-item project-closed reveal">
+            <div>
+              <span class="card-badge badge-closed" data-i18n="proj02Badge">Временно закрыто</span>
+              <h3>Squadovka</h3>
+              <p data-i18n="proj02Desc">Сквадовка временно закрыта из-за проблем в защите и конфиденциальности мессенджера.</p>
+            </div>
+            <span class="status-circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+          </article>
+        </div>
+        <svg class="snowman-deco snowman-projects" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-red"/></svg>
+      </div>
+    </section>
+
+    <!-- Команда -->
+    <section id="team" style="padding-top: 24px;">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="teamTag">Команда</span>
+        <h2 data-i18n="teamTitle">Состав 99 SQUAD</h2>
+      </div>
+
+      <div class="team-grid">
+        <article class="card team-card reveal">
+          <div class="team-head">
+            <div class="team-avatar">H</div>
+            <div>
+              <h3>Ha1ne</h3>
+              <span class="card-badge" style="margin-bottom: 0;" data-i18n="teamHaineRole">Разработчик и тех. администратор</span>
+            </div>
+          </div>
+          <p class="team-bio" data-i18n="teamHaineBio">
+            Основатель и основной разработчик проектов студии: развитие сайта, ChudoOS, 99SQ Launcher и Tokyo Incident, а также техническое администрирование.
+          </p>
+          <div class="team-links">
+            <a href="#" data-link="youtube" class="btn btn-ghost">YouTube ↗</a>
+            <a href="#" data-link="tokyoIncident" class="btn btn-ghost">itch.io ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Дорожная карта (Roadmap) -->
+    <section id="roadmap" style="padding-top: 24px;">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="roadmapTag">Дорожная карта</span>
+        <h2 data-i18n="roadmapTitle">Планы развития проектов</h2>
+      </div>
+
+      <div class="roadmap-grid">
+        <article class="card roadmap-card reveal">
+          <div>
+            <div class="roadmap-top">
+              <span class="card-badge badge-progress" style="margin:0;" data-i18n="roadStatusNow">В работе</span>
+              <span class="roadmap-season" data-i18n="road1Season">Эта зима • 2026–2027</span>
+            </div>
+            <h3 data-i18n="road1Title">ChudoOS до идеала</h3>
+            <p data-i18n="road1Desc">Доработка интерфейса, оптимизация анимаций и финальная полировка всех запланированных функций iOS для Android.</p>
+          </div>
+          <div class="roadmap-target" data-i18n="road1Target">Цель: идеальный релиз ChudoOS</div>
+        </article>
+
+        <article class="card roadmap-card reveal">
+          <div>
+            <div class="roadmap-top">
+              <span class="card-badge badge-planned" style="margin:0;" data-i18n="roadStatusSoon">Запланировано</span>
+              <span class="roadmap-season" data-i18n="road2Season">Лето • 2027</span>
+            </div>
+            <h3 data-i18n="road2Title">Возвращение Squadovka</h3>
+            <p data-i18n="road2Desc">Полная переработка системы безопасности, шифрования и конфиденциальности мессенджера для безопасного перезапуска.</p>
+          </div>
+          <div class="roadmap-target" data-i18n="road2Target">Цель: обновлённая и защищённая Squadovka</div>
+        </article>
+
+        <article class="card roadmap-card reveal">
+          <div>
+            <div class="roadmap-top">
+              <span class="card-badge badge-planned" style="margin:0;" data-i18n="roadStatusSoon">Запланировано</span>
+              <span class="roadmap-season" data-i18n="road3Season">Следующая зима • 2027–2028</span>
+            </div>
+            <h3 data-i18n="road3Title">Tokyo Incident полностью</h3>
+            <p data-i18n="road3Desc">Завершение всех игровых локаций, сюжета и механик, финальное тестирование и полноценный релиз игры.</p>
+          </div>
+          <div class="roadmap-target" data-i18n="road3Target">Цель: полная версия Tokyo Incident</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Последние новости из news-db.js -->
+    <section id="latest-news" style="padding-top: 24px;">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="homeNewsTag">Девлог</span>
+        <h2 data-i18n="homeNewsTitle">Последние новости</h2>
+      </div>
+
+      <div class="home-news-grid" id="homeNewsGrid"></div>
+
+      <div class="home-news-more reveal">
+        <a href="news.html" class="btn btn-ghost has-snow" data-i18n="homeNewsAll">Все новости →</a>
+      </div>
+    </section>
+
+    <!-- Манифест / Сакура -->
+    <section>
+      <div class="manifesto-box reveal">
+        <div class="garland-inline" id="manifestoGarland" aria-hidden="true"></div>
+        <svg class="santa-hat hat-manifesto" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
+
+        <p class="manifesto-quote" data-i18n="manifestoQuote">
+          «Каждый из нас формирует это общество, каждый из нас делает это целым.»
+        </p>
+
+        <div class="sakura-frame" data-img-slot="sakura">
+          <svg viewBox="0 0 800 350" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="350" fill="#ffffff"/>
+            <g opacity="0.22" fill="#94a3b8">
+              <circle cx="140" cy="100" r="85"/>
+              <circle cx="230" cy="70" r="65"/>
+              <circle cx="80" cy="160" r="70"/>
+            </g>
+            <path d="M-10 270 Q 180 245, 310 195 T 570 115" stroke="#475569" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <path d="M250 218 Q 330 235, 420 275" stroke="#64748b" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M370 170 Q 410 120, 440 75" stroke="#64748b" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <g fill="#f8fafc" stroke="#7dd3fc" stroke-width="1.5">
+              <circle cx="315" cy="185" r="18"/>
+              <circle cx="355" cy="160" r="22"/>
+              <circle cx="430" cy="140" r="24"/>
+              <circle cx="480" cy="115" r="20"/>
+              <circle cx="535" cy="128" r="17"/>
+              <circle cx="405" cy="240" r="16"/>
+            </g>
+          </svg>
+        </div>
+
+        <svg class="snowman-deco snowman-manifesto-left" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-blue"/></svg>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="faqTag">FAQ</span>
+        <h2 data-i18n="faqTitle">Частые вопросы</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faqQ1">Что такое 99SQ Launcher и зачем он нужен?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer-wrap"><div class="faq-answer">
+            <p data-i18n="faqA1">99SQ Launcher — это единый клиент для Windows, в котором собраны игры, программы и актуальные обновления от участников 99 SQUAD. Не нужно искать ссылки вручную — всё скачивается и запускается в одном месте.</p>
+          </div></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faqQ2">Безопасен ли лаунчер, если Windows SmartScreen показывает предупреждение?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer-wrap"><div class="faq-answer">
+            <p data-i18n="faqA2">Да. Windows SmartScreen часто реагирует на независимые .exe-файлы без платного сертификата цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае», если скачали файл с нашего официального сайта.</p>
+          </div></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faqQ3">Все проекты и игры 99 SQUAD бесплатные?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer-wrap"><div class="faq-answer">
+            <p data-i18n="faqA3">Большинство наших утилит, сервисов и инди-проектов, включая Tokyo Incident, доступны бесплатно. Мы создаём проекты ради идеи, опыта и комьюнити.</p>
+          </div></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faqQ4">Как присоединиться к 99 SQUAD или предложить идею?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer-wrap"><div class="faq-answer">
+            <p data-i18n="faqA4">Заходите в наш Discord или Telegram (кнопка «Соцсети» в меню). Если вы пишете код, делаете игры, рисуете или просто хотите помочь с тестированием — будем рады пообщаться.</p>
+          </div></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faqQ5">Где отслеживать девлоги и свежие обновления?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer-wrap"><div class="faq-answer">
+            <p data-i18n="faqA5">Все главные анонсы публикуются на отдельной вкладке «Новости» на этом сайте, а оперативные посты, скриншоты и ранние билды — в нашем Telegram-канале и Discord-сервере.</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Обратная связь / Заявки через Google Формы -->
+    <section id="feedback" style="padding-top: 24px;">
+      <div class="feedback-card reveal">
+        <div class="feedback-text">
+          <span class="card-badge" data-i18n="feedbackBadge">Google Forms</span>
+          <h2 data-i18n="feedbackTitle">Нашли баг или хотите в команду?</h2>
+          <p data-i18n="feedbackDesc">Отправьте заявку на вступление, предложите идею для проекта или сообщите об ошибке через нашу Google Форму.</p>
+        </div>
+        <div class="feedback-actions">
+          <a href="#" data-link="googleForm" class="btn btn-primary has-snow" data-i18n="feedbackBtn">Заполнить форму ↗</a>
+          <button class="btn btn-ghost has-snow snow-alt" data-modal="socialsModal" data-i18n="navSocials">Соцсети</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="logo-badge large">
+        <svg class="santa-hat hat-footer" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
+        <span>99</span><span>SQ</span>
+      </div>
+
+      <div class="footer-meta">
+        <span>99SQUAD STUDIO</span>
+        <span>2026 YEAR</span>
+        <span class="holiday-badge has-snow snow-alt" data-i18n="footerHoliday">❄️ С наступающим 2027!</span>
+      </div>
+
+      <div class="footer-credits">
+        <div><span class="dev-handle">Ha1ne</span> — <span data-i18n="creditHaineRole">Создатель сайта, разработчик и тех. администратор</span></div>
+        <div><span class="dev-handle">R3take</span> — <span data-i18n="creditR3takeRole">Создатель некоторых приложений и других технических работ</span></div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#top" data-i18n="navHome">Главная</a>
+        <a href="news.html" data-i18n="navNews">Новости</a>
+        <a href="#projects" data-i18n="navProjects">Проекты</a>
+        <a href="#team" data-i18n="navTeam">Команда</a>
+        <a href="#roadmap" data-i18n="navRoadmap">Дорожная карта</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+        <a href="#" data-modal="launcherModal" data-i18n="footerLauncher">Лаунчер</a>
+        <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
+      </div>
+
+      <svg class="snowman-deco snowman-footer" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-red"/></svg>
+    </div>
+  </footer>
+
+  <!-- Модалка чтения новости -->
+  <div class="modal-backdrop" id="homeArticleModal">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div>
+          <div class="home-news-badges" id="homeArticleBadges" style="margin-bottom: 10px;"></div>
+          <h3 id="homeArticleTitle"></h3>
+          <div class="home-news-date" id="homeArticleDate" style="margin-top: 6px;"></div>
+        </div>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <div class="article-body" id="homeArticleBody"></div>
+      <div class="article-buttons" id="homeArticleButtons"></div>
+    </div>
+  </div>
+
+  <!-- Модалка лаунчера -->
+  <div class="modal-backdrop" id="launcherModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>99SQ Launcher</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <p data-i18n="modalLauncherDesc">Единый лаунчер для быстрого доступа к играм, программам и обновлениям от 99 SQUAD.</p>
+      <a href="#" data-link="launcher" class="btn btn-primary has-snow" style="width: 100%;" data-i18n="modalLauncherBtn">
+        Скачать для Windows (.exe)
+      </a>
+    </div>
+  </div>
+
+  <!-- Модалка соцсетей -->
+  <div class="modal-backdrop" id="socialsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="modalSocialsTitle">Соцсети 99 SQUAD</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <p data-i18n="modalSocialsDesc">Подписывайтесь, чтобы следить за разработкой проектов и обновлениями студии.</p>
+      <div class="social-list">
+        <a href="#" data-link="telegram" class="btn btn-ghost has-snow">Telegram</a>
+        <a href="#" data-link="discord" class="btn btn-ghost has-snow snow-alt">Discord</a>
+        <a href="#" data-link="youtube" class="btn btn-ghost has-snow">YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка ожидания ссылки на Google Форму -->
+  <div class="modal-backdrop" id="formPendingModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="modalFormPendingTitle">Google Форма скоро откроется</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <p data-i18n="modalFormPendingDesc">Ссылка на Google Форму для заявок и баг-репортов сейчас подключается. Пока вы можете написать нам напрямую в Telegram или Discord.</p>
+      <div class="social-list">
+        <a href="#" data-link="telegram" class="btn btn-primary has-snow" data-i18n="modalFormTelegram">Написать в Telegram ↗</a>
+        <a href="#" data-link="discord" class="btn btn-ghost has-snow" data-i18n="modalFormDiscord">Зайти в Discord ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="news-db.js"></script>
+  <script>
+    window.PAGE_TRANSLATIONS = {
+      ru: {
+        pageTitle: "99 SQUAD — 99SQ Studio",
+        heroPill: "❄️ 99SQUAD STUDIO • ЗИМА 2026",
+        heroDesc: "Группа энтузиастов, создающая контент, программы, игры и много чего другого.",
+        groupsTag: "Структура",
+        groupsTitle: "Наша, так сказать, студия / сообщество — называйте как хотите — разделяется на две группы",
+        progBadge: "ПО и утилиты", progTitle: "Программисты",
+        progDesc: "Люди, пишущие программы, утилиты и другое программное обеспечение.",
+        gamedevBadge: "Разработка игр", gamedevTitle: "Разработчики игр",
+        gamedevDesc: "Люди, которые занимаются созданием и разработкой игр.",
+        projectsTag: "Проекты", projectsTitle: "Актуальные разработки",
+        proj01Badge: "Проект 01",
+        proj01Desc: "Игровой проект от участников 99 SQUAD. Материалы, новости разработки и доступ через лаунчер.",
+        projExternalHint: "Открыть на itch.io ↗",
+        proj03Badge: "Проект 02 • 90%",
+        proj03Desc: "Лаунчер интерфейса и функций iOS для Android. Отдельная страница проекта внутри сайта.",
+        projLocalHint: "Открыть страницу проекта →",
+        proj02Badge: "Временно закрыто",
+        proj02Desc: "Сквадовка временно закрыта из-за проблем в защите и конфиденциальности мессенджера.",
+        teamTag: "Команда", teamTitle: "Состав 99 SQUAD",
+        teamHaineRole: "Разработчик и тех. администратор",
+        teamHaineBio: "Основатель и основной разработчик проектов студии: развитие сайта, ChudoOS, 99SQ Launcher и Tokyo Incident, а также техническое администрирование.",
+        roadmapTag: "Дорожная карта", roadmapTitle: "Планы развития проектов",
+        roadStatusNow: "В работе", roadStatusSoon: "Запланировано",
+        road1Season: "Эта зима • 2026–2027", road1Title: "ChudoOS до идеала",
+        road1Desc: "Доработка интерфейса, оптимизация анимаций и финальная полировка всех запланированных функций iOS для Android.",
+        road1Target: "Цель: идеальный релиз ChudoOS",
+        road2Season: "Лето • 2027", road2Title: "Возвращение Squadovka",
+        road2Desc: "Полная переработка системы безопасности, шифрования и конфиденциальности мессенджера для безопасного перезапуска.",
+        road2Target: "Цель: обновлённая и защищённая Squadovka",
+        road3Season: "Следующая зима • 2027–2028", road3Title: "Tokyo Incident полностью",
+        road3Desc: "Завершение всех игровых локаций, сюжета и механик, финальное тестирование и полноценный релиз игры.",
+        road3Target: "Цель: полная версия Tokyo Incident",
+        homeNewsTag: "Девлог", homeNewsTitle: "Последние новости", homeNewsAll: "Все новости →",
+        manifestoQuote: "«Каждый из нас формирует это общество, каждый из нас делает это целым.»",
+        faqTag: "FAQ", faqTitle: "Частые вопросы",
+        faqQ1: "Что такое 99SQ Launcher и зачем он нужен?",
+        faqA1: "99SQ Launcher — это единый клиент для Windows, в котором собраны игры, программы и актуальные обновления от участников 99 SQUAD. Не нужно искать ссылки вручную — всё скачивается и запускается в одном месте.",
+        faqQ2: "Безопасен ли лаунчер, если Windows SmartScreen показывает предупреждение?",
+        faqA2: "Да. Windows SmartScreen часто реагирует на независимые .exe-файлы без платного сертификата цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае», если скачали файл с нашего официального сайта.",
+        faqQ3: "Все проекты и игры 99 SQUAD бесплатные?",
+        faqA3: "Большинство наших утилит, сервисов и инди-проектов, включая Tokyo Incident, доступны бесплатно. Мы создаём проекты ради идеи, опыта и комьюнити.",
+        faqQ4: "Как присоединиться к 99 SQUAD или предложить идею?",
+        faqA4: "Заходите в наш Discord или Telegram (кнопка «Соцсети» в меню). Если вы пишете код, делаете игры, рисуете или просто хотите помочь с тестированием — будем рады пообщаться.",
+        faqQ5: "Где отслеживать девлоги и свежие обновления?",
+        faqA5: "Все главные анонсы публикуются на отдельной вкладке «Новости» на этом сайте, а оперативные посты, скриншоты и ранние билды — в нашем Telegram-канале и Discord-сервере.",
+        feedbackBadge: "Google Forms",
+        feedbackTitle: "Нашли баг или хотите в команду?",
+        feedbackDesc: "Отправьте заявку на вступление, предложите идею для проекта или сообщите об ошибке через нашу Google Форму.",
+        feedbackBtn: "Заполнить форму ↗"
+      },
+      ua: {
+        pageTitle: "99 SQUAD — 99SQ Studio",
+        heroPill: "❄️ 99SQUAD STUDIO • ЗИМА 2026",
+        heroDesc: "Група ентузіастів, яка створює контент, програми, ігри та багато чого іншого.",
+        groupsTag: "Структура",
+        groupsTitle: "Наша, так би мовити, студія / спільнота — називайте як хочете — поділяється на дві групи",
+        progBadge: "ПЗ та утиліти", progTitle: "Програмісти",
+        progDesc: "Люди, які пишуть програми, утиліти та інше програмне забезпечення.",
+        gamedevBadge: "Розробка ігор", gamedevTitle: "Розробники ігор",
+        gamedevDesc: "Люди, які займаються створенням та розробкою ігор.",
+        projectsTag: "Проєкти", projectsTitle: "Актуальні розробки",
+        proj01Badge: "Проєкт 01",
+        proj01Desc: "Ігровий проєкт від учасників 99 SQUAD. Матеріали, новини розробки та доступ через лаунчер.",
+        projExternalHint: "Відкрити на itch.io ↗",
+        proj03Badge: "Проєкт 02 • 90%",
+        proj03Desc: "Лаунчер інтерфейсу та функцій iOS для Android. Окрема сторінка проєкту всередині сайту.",
+        projLocalHint: "Відкрити сторінку проєкту →",
+        proj02Badge: "Тимчасово закрито",
+        proj02Desc: "Сквадовка тимчасово закрита через проблеми із захистом і конфіденційністю месенджера.",
+        teamTag: "Команда", teamTitle: "Склад 99 SQUAD",
+        teamHaineRole: "Розробник і тех. адміністратор",
+        teamHaineBio: "Засновник і основний розробник проєктів студії: розвиток сайту, ChudoOS, 99SQ Launcher і Tokyo Incident, а також технічне адміністрування.",
+        roadmapTag: "Дорожня карта", roadmapTitle: "Плани розвитку проєктів",
+        roadStatusNow: "У роботі", roadStatusSoon: "Заплановано",
+        road1Season: "Ця зима • 2026–2027", road1Title: "ChudoOS до ідеалу",
+        road1Desc: "Доопрацювання інтерфейсу, оптимізація анімацій і фінальне полірування всіх функцій iOS для Android.",
+        road1Target: "Мета: ідеальний реліз ChudoOS",
+        road2Season: "Літо • 2027", road2Title: "Повернення Squadovka",
+        road2Desc: "Повна переробка системи безпеки, шифрування та конфіденційності месенджера для безпечного перезапуску.",
+        road2Target: "Мета: оновлена та захищена Squadovka",
+        road3Season: "Наступна зима • 2027–2028", road3Title: "Tokyo Incident повністю",
+        road3Desc: "Завершення всіх ігрових локацій, сюжету та механік, фінальне тестування й повноцінний реліз гри.",
+        road3Target: "Мета: повна версія Tokyo Incident",
+        homeNewsTag: "Девлог", homeNewsTitle: "Останні новини", homeNewsAll: "Усі новини →",
+        manifestoQuote: "«Кожен із нас формує цю спільноту, кожен із нас робить її цілісною.»",
+        faqTag: "FAQ", faqTitle: "Часті запитання",
+        faqQ1: "Що таке 99SQ Launcher і навіщо він потрібен?",
+        faqA1: "99SQ Launcher — це єдиний клієнт для Windows, у якому зібрані ігри, програми та актуальні оновлення від учасників 99 SQUAD. Усе завантажується й запускається в одному місці.",
+        faqQ2: "Чи безпечний лаунчер, якщо Windows SmartScreen показує попередження?",
+        faqA2: "Так. Windows SmartScreen часто реагує на незалежні .exe-файли без платного цифрового підпису. Натисніть «Докладніше» → «Виконати в будь-якому разі», якщо завантажили файл із нашого офіційного сайту.",
+        faqQ3: "Усі проєкти та ігри 99 SQUAD безкоштовні?",
+        faqA3: "Більшість наших утиліт, сервісів та інді-проєктів, включно з Tokyo Incident, доступні безкоштовно.",
+        faqQ4: "Як приєднатися до 99 SQUAD або запропонувати ідею?",
+        faqA4: "Заходьте в наш Discord або Telegram (кнопка «Соцмережі» в меню). Якщо ви пишете код, робите ігри або хочете допомагати з тестуванням — будемо раді поспілкуватися.",
+        faqQ5: "Де стежити за девлогами та свіжими оновленнями?",
+        faqA5: "Головні анонси публікуються на окремій вкладці «Новини», а оперативні пости та ранні білди — у нашому Telegram-каналі та Discord-сервері.",
+        feedbackBadge: "Google Forms",
+        feedbackTitle: "Знайшли баг або хочете в команду?",
+        feedbackDesc: "Надішліть заявку на вступ, запропонуйте ідею для проєкту або повідомте про помилку через нашу Google Форму.",
+        feedbackBtn: "Заповнити форму ↗"
+      },
+      en: {
+        pageTitle: "99 SQUAD — 99SQ Studio",
+        heroPill: "❄️ 99SQUAD STUDIO • WINTER 2026",
+        heroDesc: "A group of enthusiasts creating content, software, games, and much more.",
+        groupsTag: "Structure",
+        groupsTitle: "Our studio / community — call it whatever you like — is divided into two groups",
+        progBadge: "Software & Tools", progTitle: "Programmers",
+        progDesc: "People who write applications, utilities, and other software.",
+        gamedevBadge: "Game Development", gamedevTitle: "Game Developers",
+        gamedevDesc: "People dedicated to designing and developing games.",
+        projectsTag: "Projects", projectsTitle: "Active Projects",
+        proj01Badge: "Project 01",
+        proj01Desc: "A game project by 99 SQUAD members. Devlogs, materials, and access via launcher.",
+        projExternalHint: "Open on itch.io ↗",
+        proj03Badge: "Project 02 • 90%",
+        proj03Desc: "An Android launcher bringing the iOS interface and features. Dedicated project page inside the site.",
+        projLocalHint: "Open project page →",
+        proj02Badge: "Temporarily Closed",
+        proj02Desc: "Squadovka is temporarily closed due to security and privacy issues in the messenger.",
+        teamTag: "Team", teamTitle: "99 SQUAD Roster",
+        teamHaineRole: "Developer & Tech Administrator",
+        teamHaineBio: "Founder and lead developer of studio projects: website engineering, ChudoOS, 99SQ Launcher, Tokyo Incident, and technical administration.",
+        roadmapTag: "Roadmap", roadmapTitle: "Development Plans",
+        roadStatusNow: "In Progress", roadStatusSoon: "Planned",
+        road1Season: "This Winter • 2026–2027", road1Title: "Perfecting ChudoOS",
+        road1Desc: "Refining the UI, optimizing animations, and polishing all planned iOS features for Android.",
+        road1Target: "Goal: polished ChudoOS release",
+        road2Season: "Summer • 2027", road2Title: "Squadovka Relaunch",
+        road2Desc: "Complete overhaul of security, encryption, and privacy architecture before bringing the messenger back.",
+        road2Target: "Goal: secure & private Squadovka",
+        road3Season: "Next Winter • 2027–2028", road3Title: "Complete Tokyo Incident",
+        road3Desc: "Finishing all game levels, story, and mechanics, final QA testing, and full game release.",
+        road3Target: "Goal: full release of Tokyo Incident",
+        homeNewsTag: "Devblog", homeNewsTitle: "Latest News", homeNewsAll: "All News →",
+        manifestoQuote: "“Each of us shapes this community, each of us makes it whole.”",
+        faqTag: "FAQ", faqTitle: "Frequently Asked Questions",
+        faqQ1: "What is 99SQ Launcher and why do I need it?",
+        faqA1: "99SQ Launcher is an all-in-one Windows client gathering games, utilities, and the latest updates from 99 SQUAD in one convenient place.",
+        faqQ2: "Is the launcher safe if Windows SmartScreen shows a warning?",
+        faqA2: "Yes. Windows SmartScreen commonly flags indie .exe files without a paid code-signing certificate. Click 'More info' → 'Run anyway' when downloading from our official site.",
+        faqQ3: "Are all 99 SQUAD projects and games free?",
+        faqA3: "Most of our tools, services, and indie projects—including Tokyo Incident—are completely free to use and play.",
+        faqQ4: "How can I join 99 SQUAD or suggest an idea?",
+        faqA4: "Join our Discord or Telegram via the Socials menu. Whether you code, make games, design, or want to help test builds, we'd love to hear from you.",
+        faqQ5: "Where can I follow devlogs and new releases?",
+        faqA5: "Major announcements live on our dedicated News page, while quick updates, screenshots, and early builds are posted in Telegram and Discord.",
+        feedbackBadge: "Google Forms",
+        feedbackTitle: "Found a bug or want to join?",
+        feedbackDesc: "Submit a team application, share a project idea, or report a bug via our Google Form.",
+        feedbackBtn: "Open Form ↗"
+      },
+      pl: {
+        pageTitle: "99 SQUAD — 99SQ Studio",
+        heroPill: "❄️ 99SQUAD STUDIO • ZIMA 2026",
+        heroDesc: "Grupa entuzjastów tworząca treści, programy, gry i wiele więcej.",
+        groupsTag: "Struktura",
+        groupsTitle: "Nasze studio / społeczność — nazywajcie jak chcecie — dzieli się na dwie grupy",
+        progBadge: "Programy i narzędzia", progTitle: "Programiści",
+        progDesc: "Ludzie piszący programy, narzędzia i inne oprogramowanie.",
+        gamedevBadge: "Tworzenie gier", gamedevTitle: "Twórcy gier",
+        gamedevDesc: "Ludzie zajmujący się tworzeniem i rozwojem gier.",
+        projectsTag: "Projekty", projectsTitle: "Aktualne projekty",
+        proj01Badge: "Projekt 01",
+        proj01Desc: "Projekt gry od członków 99 SQUAD. Materiały, nowości i dostęp przez launcher.",
+        projExternalHint: "Otwórz na itch.io ↗",
+        proj03Badge: "Projekt 02 • 90%",
+        proj03Desc: "Launcher stylu i funkcji iOS na Androida. Osobna podstrona projektu wewnątrz serwisu.",
+        projLocalHint: "Otwórz stronę projektu →",
+        proj02Badge: "Tymczasowo zamknięte",
+        proj02Desc: "Squadovka jest tymczasowo zamknięta z powodu problemów z bezpieczeństwem i prywatnością komunikatora.",
+        teamTag: "Zespół", teamTitle: "Skład 99 SQUAD",
+        teamHaineRole: "Programista i administrator techniczny",
+        teamHaineBio: "Założyciel i główny twórca projektów studia: strony www, ChudoOS, 99SQ Launcher i Tokyo Incident oraz administracja techniczna.",
+        roadmapTag: "Roadmapa", roadmapTitle: "Plany rozwoju projektów",
+        roadStatusNow: "W trakcie", roadStatusSoon: "Planowane",
+        road1Season: "Ta zima • 2026–2027", road1Title: "ChudoOS do ideału",
+        road1Desc: "Dopracowanie interfejsu, optymalizacja animacji i wykończenie wszystkich funkcji iOS dla Androida.",
+        road1Target: "Cel: dopracowane wydanie ChudoOS",
+        road2Season: "Lato • 2027", road2Title: "Powrót Squadovka",
+        road2Desc: "Pełna przebudowa zabezpieczeń, szyfrowania i prywatności komunikatora przed bezpiecznym restartem.",
+        road2Target: "Cel: bezpieczna Squadovka",
+        road3Season: "Następna zima • 2027–2028", road3Title: "Pełne Tokyo Incident",
+        road3Desc: "Ukończenie wszystkich poziomów, fabuły i mechanik oraz pełna premiera gry.",
+        road3Target: "Cel: pełna wersja Tokyo Incident",
+        homeNewsTag: "Devlog", homeNewsTitle: "Ostatnie nowości", homeNewsAll: "Wszystkie nowości →",
+        manifestoQuote: "„Każdy z nas tworzy tę społeczność, każdy z nas czyni ją całością.”",
+        faqTag: "FAQ", faqTitle: "Częste pytania",
+        faqQ1: "Czym jest 99SQ Launcher i do czego służy?",
+        faqA1: "99SQ Launcher to jeden klient dla Windows łączący gry, programy i najnowsze aktualizacje od 99 SQUAD w jednym miejscu.",
+        faqQ2: "Czy launcher jest bezpieczny, jeśli Windows SmartScreen wyświetla ostrzeżenie?",
+        faqA2: "Tak. SmartScreen często ostrzega przed niezależnymi plikami .exe bez płatnego certyfikatu. Kliknij «Więcej informacji» → «Uruchom mimo to».",
+        faqQ3: "Czy wszystkie projekty 99 SQUAD są darmowe?",
+        faqA3: "Większość naszych narzędzi i gier, w tym Tokyo Incident, jest całkowicie darmowa.",
+        faqQ4: "Jak dołączyć do 99 SQUAD lub zaproponować pomysł?",
+        faqA4: "Dołącz do naszego Discorda lub Telegrama przez zakładkę Social Media — chętnie porozmawiamy z programistami, twórcami i testerami.",
+        faqQ5: "Gdzie śledzić devlogi i aktualizacje?",
+        faqA5: "Główne ogłoszenia publikujemy w osobnej zakładce Nowości, a szybkie wpisy na Telegramie i Discordzie.",
+        feedbackBadge: "Google Forms",
+        feedbackTitle: "Znalazłeś błąd lub chcesz dołączyć?",
+        feedbackDesc: "Wyślij zgłoszenie do zespołu, pomysł lub raport błędu przez nasz Formularz Google.",
+        feedbackBtn: "Wypełnij formularz ↗"
+      },
+      de: {
+        pageTitle: "99 SQUAD — 99SQ Studio",
+        heroPill: "❄️ 99SQUAD STUDIO • WINTER 2026",
+        heroDesc: "Eine Gruppe von Enthusiasten, die Inhalte, Programme, Spiele und vieles mehr entwickelt.",
+        groupsTag: "Struktur",
+        groupsTitle: "Unser Studio bzw. unsere Community — nennt es wie ihr wollt — teilt sich in zwei Gruppen",
+        progBadge: "Software & Werkzeuge", progTitle: "Programmierer",
+        progDesc: "Leute, die Programme, Tools und andere Software schreiben.",
+        gamedevBadge: "Spieleentwicklung", gamedevTitle: "Spieleentwickler",
+        gamedevDesc: "Leute, die sich mit der Erstellung und Entwicklung von Spielen beschäftigen.",
+        projectsTag: "Projekte", projectsTitle: "Aktuelle Projekte",
+        proj01Badge: "Projekt 01",
+        proj01Desc: "Ein Spieleprojekt von 99 SQUAD Mitgliedern. Neuigkeiten und Zugang über den Launcher.",
+        projExternalHint: "Auf itch.io öffnen ↗",
+        proj03Badge: "Projekt 02 • 90%",
+        proj03Desc: "Android-Launcher mit iOS-Oberfläche und Funktionen. Eigene Projektseite innerhalb der Website.",
+        projLocalHint: "Projektseite öffnen →",
+        proj02Badge: "Vorübergehend geschlossen",
+        proj02Desc: "Squadovka ist aufgrund von Sicherheits- und Datenschutzproblemen des Messengers vorübergehend geschlossen.",
+        teamTag: "Team", teamTitle: "99 SQUAD Team",
+        teamHaineRole: "Entwickler & Tech-Administrator",
+        teamHaineBio: "Gründer und Hauptentwickler der Studio-Projekte: Website, ChudoOS, 99SQ Launcher, Tokyo Incident und technische Administration.",
+        roadmapTag: "Roadmap", roadmapTitle: "Entwicklungspläne",
+        roadStatusNow: "In Arbeit", roadStatusSoon: "Geplant",
+        road1Season: "Dieser Winter • 2026–2027", road1Title: "ChudoOS perfektionieren",
+        road1Desc: "Feinschliff der Oberfläche, Optimierung der Animationen und Finalisierung aller iOS-Funktionen für Android.",
+        road1Target: "Ziel: perfekter ChudoOS-Release",
+        road2Season: "Sommer • 2027", road2Title: "Squadovka Relaunch",
+        road2Desc: "Komplette Überarbeitung von Sicherheit, Verschlüsselung und Datenschutz vor dem Neustart.",
+        road2Target: "Ziel: sichere Squadovka-Version",
+        road3Season: "Nächster Winter • 2027–2028", road3Title: "Tokyo Incident komplett",
+        road3Desc: "Fertigstellung aller Level, Story-Inhalte und Mechaniken bis zum vollständigen Spiel-Release.",
+        road3Target: "Ziel: Vollversion von Tokyo Incident",
+        homeNewsTag: "Devlog", homeNewsTitle: "Aktuelle Neuigkeiten", homeNewsAll: "Alle Neuigkeiten →",
+        manifestoQuote: "„Jeder von uns prägt diese Gemeinschaft, jeder von uns macht sie vollständig.“",
+        faqTag: "FAQ", faqTitle: "Häufige Fragen",
+        faqQ1: "Was ist der 99SQ Launcher?",
+        faqA1: "Der 99SQ Launcher ist ein zentraler Windows-Client für alle Spiele, Tools und Updates von 99 SQUAD.",
+        faqQ2: "Ist der Launcher sicher, wenn Windows SmartScreen warnt?",
+        faqA2: "Ja. SmartScreen warnt oft bei unabhängigen .exe-Dateien ohne kostenpflichtiges Zertifikat. Klicke auf «Weitere Informationen» → «Trotzdem ausführen».",
+        faqQ3: "Sind alle Projekte von 99 SQUAD kostenlos?",
+        faqA3: "Die meisten unserer Tools und Indie-Spiele, darunter Tokyo Incident, sind kostenlos.",
+        faqQ4: "Wie kann ich 99 SQUAD beitreten oder eine Idee vorschlagen?",
+        faqA4: "Komm auf unseren Discord oder Telegram-Kanal über das Menü «Netzwerke». Wir freuen uns über neue Entwickler und Tester.",
+        faqQ5: "Wo finde ich Devlogs und Updates?",
+        faqA5: "Alle wichtigen Ankündigungen stehen auf der Seite «Neuigkeiten», schnellere Updates posten wir auf Telegram und Discord.",
+        feedbackBadge: "Google Forms",
+        feedbackTitle: "Bug gefunden oder mitmachen?",
+        feedbackDesc: "Sende eine Team-Bewerbung, Projektidee oder Fehlerbericht über unser Google-Formular.",
+        feedbackBtn: "Formular öffnen ↗"
+      },
+      ja: {
+        pageTitle: "99 SQUAD — 99SQ Studio",
+        heroPill: "❄️ 99SQUAD STUDIO • WINTER 2026",
+        heroDesc: "コンテンツ、ソフトウェア、ゲームなど様々なものを制作する有志のグループ。",
+        groupsTag: "構成",
+        groupsTitle: "私たちのスタジオ（あるいはコミュニティ）は、2つのグループに分かれています",
+        progBadge: "ソフト＆ツール", progTitle: "プログラマー",
+        progDesc: "プログラムやユーティリティ、各種ソフトウェアを開発するメンバー。",
+        gamedevBadge: "ゲーム開発", gamedevTitle: "ゲーム開発者",
+        gamedevDesc: "ゲームの企画・開発を手がけるメンバー。",
+        projectsTag: "プロジェクト", projectsTitle: "進行中のプロジェクト",
+        proj01Badge: "プロジェクト 01",
+        proj01Desc: "99 SQUADメンバーによるゲームプロジェクト。開発情報やランチャーからのアクセスはこちら。",
+        projExternalHint: "itch.ioで開く ↗",
+        proj03Badge: "プロジェクト 02 • 90%",
+        proj03Desc: "Android向けのiOS風インターフェース＆機能ランチャー。サイト内の専用ページへ。",
+        projLocalHint: "詳細ページを開く →",
+        proj02Badge: "一時閉鎖中",
+        proj02Desc: "Squadovka はメッセンジャーのセキュリティおよびプライバシー上の問題により、一時的に閉鎖されています。",
+        teamTag: "チーム", teamTitle: "99 SQUAD メンバー",
+        teamHaineRole: "開発者・技術管理者",
+        teamHaineBio: "スタジオの創設者兼メイン開発者。Webサイト、ChudoOS、99SQ Launcher、Tokyo Incidentの開発および技術管理を担当。",
+        roadmapTag: "ロードマップ", roadmapTitle: "開発スケジュール",
+        roadStatusNow: "進行中", roadStatusSoon: "予定",
+        road1Season: "今冬 • 2026–2027", road1Title: "ChudoOSを理想の状態へ",
+        road1Desc: "UIの調整、アニメーションの最適化、Android向けiOS機能の最終仕上げを実施します。",
+        road1Target: "目標：ChudoOS 完成版リリース",
+        road2Season: "夏 • 2027", road2Title: "Squadovka 再始動",
+        road2Desc: "メッセンジャーのセキュリティ・暗号化・プライバシー保護を全面的に再設計して再開します。",
+        road2Target: "目標：安全なSquadovkaの復活",
+        road3Season: "来冬 • 2027–2028", road3Title: "Tokyo Incident 完全完成",
+        road3Desc: "全ステージ・ストーリー・システムを完成させ、最終テストを経て完全版をリリースします。",
+        road3Target: "目標：Tokyo Incident 完全版リリース",
+        homeNewsTag: "開発ブログ", homeNewsTitle: "最新ニュース", homeNewsAll: "すべてのニュース →",
+        manifestoQuote: "「私たち一人ひとりがこのコミュニティを形作り、ひとつの全体を作り上げている。」",
+        faqTag: "FAQ", faqTitle: "よくある質問",
+        faqQ1: "99SQ Launcherとは何ですか？",
+        faqA1: "99 SQUADのゲームやアプリ、最新アップデートを一括で管理・起動できるWindows向け統合ランチャーです。",
+        faqQ2: "Windows SmartScreenの警告が出ても安全ですか？",
+        faqA2: "はい。個人・インディー開発の.exeファイルは警告が出ることがあります。公式サイトから取得した場合は「詳細情報」→「実行」で起動できます。",
+        faqQ3: "99 SQUADのプロジェクトは無料ですか？",
+        faqA3: "Tokyo Incidentを含め、ほとんどのツール・ゲームは無料で利用できます。",
+        faqQ4: "参加やアイデアの提案はどうすればいいですか？",
+        faqA4: "SNSメニューからDiscordまたはTelegramにご参加ください。開発者・クリエイター・テスターを歓迎しています。",
+        faqQ5: "最新の開発情報はどこで確認できますか？",
+        faqA5: "重要な発表は本サイトの「ニュース」タブに、日々の進捗はTelegramとDiscordに投稿しています。",
+        feedbackBadge: "Google Forms",
+        feedbackTitle: "バグ報告やチーム参加のご相談",
+        feedbackDesc: "チームへの参加応募、アイデアの提案、不具合の報告はGoogleフォームから送信できます。",
+        feedbackBtn: "フォームを開く ↗"
+      }
+    };
+  </script>
+  <script src="shared.js"></script>
+  <script>
+    function renderHomeNews() {
+      const grid = document.getElementById("homeNewsGrid");
+      if (!grid) return;
+      const lang = getSiteLang();
+      const dict = getMergedDict(lang);
+      const items = getNewsDatabase().filter((n) => n.showOnHome !== false).slice(0, 3);
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="home-news-empty">${escHtml(dict.newsEmpty)}</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((item) => {
+        const catLabel = dict[CAT_KEY_MAP[item.category]] || item.category || "";
+        const isPlan = item.status === "planned";
+        return `
+          <article class="card home-news-card" data-home-news-id="${escHtml(item.id)}">
+            <div>
+              <div class="home-news-meta">
+                <div class="home-news-badges">
+                  <span class="card-badge" style="margin:0;">${escHtml(catLabel)}</span>
+                  ${isPlan ? `<span class="card-badge badge-planned" style="margin:0;">${escHtml(dict.newsPlanned)}</span>` : ""}
+                </div>
+                <span class="home-news-date">${escHtml(item.date)}</span>
+              </div>
+              <h3>${escHtml(tNewsField(item.title))}</h3>
+              <p>${escHtml(tNewsField(item.summary || item.text))}</p>
+            </div>
+            <div class="home-news-foot">
+              <span>${escHtml(dict.newsReadMore)}</span>
+              <span>↗</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-home-news-id]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const item = items.find((n) => String(n.id) === card.dataset.homeNewsId);
+          if (item) openHomeArticleModal(item);
+        });
+      });
+    }
+
+    function openHomeArticleModal(item) {
+      const lang = getSiteLang();
+      const dict = getMergedDict(lang);
+      const catLabel = dict[CAT_KEY_MAP[item.category]] || item.category || "";
+      const isPlan = item.status === "planned";
+
+      document.getElementById("homeArticleBadges").innerHTML = `
+        <span class="card-badge" style="margin:0;">${escHtml(catLabel)}</span>
+        ${isPlan ? `<span class="card-badge badge-planned" style="margin:0;">${escHtml(dict.newsPlanned)}</span>` : ""}
+      `;
+      document.getElementById("homeArticleTitle").textContent = tNewsField(item.title);
+      document.getElementById("homeArticleDate").textContent = item.date || "";
+      document.getElementById("homeArticleBody").textContent = tNewsField(item.content) || tNewsField(item.summary);
+
+      const btnsWrap = document.getElementById("homeArticleButtons");
+      const buttons = Array.isArray(item.buttons) ? item.buttons : [];
+      btnsWrap.innerHTML = buttons.map((b) => {
+        const text = escHtml(tNewsField(b.label) || "↗");
+        const cls = b.style === "primary" ? "btn btn-primary" : "btn btn-ghost";
+        if (b.disabled || !b.url) {
+          return `<button class="${cls}" disabled>${text}</button>`;
+        }
+        const isExternal = /^https?:\/\//i.test(b.url);
+        const targetAttrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : 'data-close-modal="homeArticleModal"';
+        return `<a href="${escHtml(b.url)}" ${targetAttrs} class="${cls}">${text}</a>`;
+      }).join("");
+
+      btnsWrap.querySelectorAll("[data-close-modal]").forEach((a) => {
+        a.addEventListener("click", () => {
+          document.getElementById("homeArticleModal").classList.remove("open");
+        });
+      });
+
+      document.getElementById("homeArticleModal").classList.add("open");
+    }
+
+    document.querySelectorAll(".faq-question").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const isOpen = item.classList.contains("open");
+
+        document.querySelectorAll(".faq-item.open").forEach((opened) => {
+          opened.classList.remove("open");
+          opened.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+        });
+
+        if (!isOpen) {
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    window.onSiteLanguageChange = () => renderHomeNews();
+    initSharedSite();
+  </script>
+</body>
+</html>
