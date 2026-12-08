@@ -781,9 +781,44 @@
       .topbar { border-radius: 24px; }
     }
 
-    @media (max-width: 640px) {
-      .theme-seg-btn span.t-label { display: none; }
-      .theme-seg-btn { padding: 8px 12px; }
+    @media (max-width: 720px) {
+      .container { padding: 0 16px; }
+      .topbar-wrap { top: 10px; padding: 10px 12px 0; }
+      .topbar { min-height: 54px; padding: 8px 10px 8px 12px; border-radius: 999px; }
+      .back-pill { padding: 7px 12px; font-size: 12px; }
+      .brand-title { font-size: 13px; }
+      .lang-pill-btn { height: 36px; padding: 0 12px; font-size: 12px; }
+
+      .hero { padding: 22px 0 24px; }
+      .hero-panel { padding: 24px 18px; border-radius: 24px; gap: 22px; }
+      .hero h1 { font-size: clamp(2.1rem, 10vw, 2.7rem); }
+      .hero-desc { font-size: 0.94rem; margin-bottom: 20px; }
+      .hero-actions { flex-direction: column; gap: 10px; }
+      .hero-actions .btn { width: 100%; }
+
+      .theme-showcase-box { padding: 18px; border-radius: 20px; }
+      .theme-choice-btn { padding: 12px 14px; font-size: 13px; }
+
+      .screenshots-section { padding: 18px 0 40px; }
+      .gallery-header { margin-bottom: 20px; }
+      .screenshots-grid {
+        grid-auto-flow: column;
+        grid-auto-columns: 78%;
+        grid-template-columns: none;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px;
+        padding-bottom: 8px;
+        scrollbar-width: none;
+      }
+      .screenshots-grid::-webkit-scrollbar { display: none; }
+      .screen-card { scroll-snap-align: start; padding: 14px; border-radius: 24px; }
+      .phone-frame { border-radius: 20px; margin-bottom: 12px; }
+
+      .features-grid { gap: 14px; padding-bottom: 48px; }
+      .feature-card { padding: 22px 18px; border-radius: 20px; }
+      .lightbox-box { padding: 18px; border-radius: 24px; }
     }
   </style>
 </head>

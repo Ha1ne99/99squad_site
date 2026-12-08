@@ -765,17 +765,42 @@
     }
 
     @media (max-width: 720px) {
-      .groups-grid, .projects-grid { grid-template-columns: 1fr; }
-      .manifesto-box { padding: 64px 18px 28px; border-radius: 26px; }
+      .hero { min-height: auto; padding: 108px 0 32px; }
+      .hero-card { padding: 28px 20px; border-radius: 24px; gap: 22px; }
+      .hero-pill { margin-bottom: 16px; font-size: 11px; padding: 5px 12px; }
+      .hero h1 { font-size: clamp(2.15rem, 10vw, 2.8rem); }
+      .hero-desc { font-size: 0.95rem; margin-bottom: 22px; }
+      .hero-buttons { flex-direction: column; gap: 10px; }
+      .hero-buttons .btn { width: 100%; padding: 13px 20px; font-size: 14px; }
+      .hero-art { height: 195px; border-radius: 18px; }
+
+      .groups-grid, .projects-grid { grid-template-columns: 1fr; gap: 16px; }
+      .card-body, .project-item, .team-card, .roadmap-card, .home-news-card { padding: 20px; }
+      .card-body h3, .project-item h3, .roadmap-card h3 { font-size: 1.06rem; }
+      .team-head { gap: 14px; }
+      .team-avatar { width: 52px; height: 52px; border-radius: 15px; font-size: 1.1rem; }
+      .team-links .btn { flex: 1 1 auto; }
+
+      .roadmap-timeline { padding-left: 38px; gap: 16px; }
+      .roadmap-axis { left: 11px; width: 6px; }
+      .roadmap-connector { left: -37px; }
+      .roadmap-node { width: 30px; height: 30px; font-size: 10px; }
+      .roadmap-stem { width: 12px; }
+
+      .manifesto-box { padding: 56px 18px 24px; border-radius: 24px; }
+      .manifesto-quote { margin-bottom: 28px; font-size: 1.18rem; }
       .garland-inline { left: 12px; right: 12px; }
-      .sakura-frame { min-height: 220px; padding: 8px; border-radius: 18px; }
-      .faq-question { padding: 18px; font-size: 0.9rem; }
-      .faq-answer p { padding: 0 18px 18px; }
-      .feedback-card { padding: 30px 22px; }
-      .santa-hat.hat-title { width: 48px; top: -24px; left: -12px; }
-      .santa-hat.hat-manifesto { width: 56px; top: -24px; right: 12px; }
-      .snowman-hero, .snowman-manifesto-left { width: 56px; }
-      .snowman-manifesto-left { left: 6px; bottom: -22px; }
+      .sakura-frame { min-height: 200px; padding: 8px; border-radius: 18px; }
+      .faq-question { padding: 16px 18px; font-size: 0.9rem; gap: 12px; }
+      .faq-answer p { padding: 0 18px 18px; font-size: 0.9rem; }
+      .feedback-card { padding: 24px 20px; border-radius: 22px; gap: 18px; }
+      .feedback-actions { width: 100%; flex-direction: column; }
+      .feedback-actions .btn { width: 100%; }
+
+      .santa-hat.hat-title { width: 46px; top: -22px; left: -10px; }
+      .santa-hat.hat-manifesto { width: 52px; top: -22px; right: 12px; }
+      .snowman-hero, .snowman-manifesto-left { width: 50px; }
+      .snowman-manifesto-left { left: 6px; bottom: -20px; }
       .snowman-groups, .snowman-projects { display: none; }
     }
   </style>
