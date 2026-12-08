@@ -316,20 +316,127 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Дорожная карта (Roadmap) */
-    .roadmap-grid {
+    /* Дорожная карта (Roadmap) — современная горизонтальная шкала */
+    .roadmap-timeline {
+      position: relative;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto 24px auto;
+      column-gap: 24px;
+      align-items: center;
+    }
+
+    .roadmap-axis {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      position: relative;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    .roadmap-axis-fill {
+      width: 24%;
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--btn-grad);
+      box-shadow: 0 0 18px var(--btn-shadow);
+    }
+
+    .roadmap-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .roadmap-slot.pos-1 { grid-column: 1; grid-row: 1; align-self: end; }
+    .roadmap-slot.pos-2 { grid-column: 2; grid-row: 3; align-self: start; }
+    .roadmap-slot.pos-3 { grid-column: 3; grid-row: 1; align-self: end; }
+
+    .roadmap-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    .roadmap-slot.top .roadmap-connector {
+      margin-bottom: -12px;
+    }
+
+    .roadmap-slot.bottom .roadmap-connector {
+      margin-top: -12px;
+    }
+
+    .roadmap-node {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--border-hover);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ice);
+      box-shadow: 0 0 0 5px var(--bg), 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .roadmap-slot.is-active .roadmap-node {
+      border-color: #34d399;
+      color: #6ee7b7;
+      box-shadow: 0 0 0 5px var(--bg), 0 0 22px rgba(52, 211, 153, 0.45);
+    }
+
+    .roadmap-slot:hover .roadmap-node {
+      transform: scale(1.1);
+    }
+
+    .roadmap-stem {
+      width: 2px;
+      height: 36px;
+      background: linear-gradient(180deg, var(--border-hover), var(--ice));
+      opacity: 0.7;
+    }
+
+    .roadmap-slot.is-active .roadmap-stem {
+      background: linear-gradient(180deg, #34d399, var(--ice));
+      opacity: 1;
+    }
+
+    .roadmap-anchor {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--ice);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 12px var(--btn-shadow);
+    }
+
+    .roadmap-slot.is-active .roadmap-anchor {
+      background: #34d399;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.7);
     }
 
     .roadmap-card {
-      padding: 28px;
+      width: 100%;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
+
+    .roadmap-slot.top .roadmap-card { margin-bottom: 12px; }
+    .roadmap-slot.bottom .roadmap-card { margin-top: 12px; }
 
     .roadmap-top {
       display: flex;
@@ -349,20 +456,20 @@
 
     .roadmap-card h3 {
       font-family: 'Unbounded', sans-serif;
-      font-size: 1.12rem;
-      margin-bottom: 10px;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
     }
 
     .roadmap-card p {
       color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.65;
+      font-size: 0.9rem;
+      line-height: 1.62;
     }
 
     .roadmap-target {
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--ice);
     }
@@ -605,7 +712,54 @@
     @media (max-width: 1024px) {
       .hero-card { grid-template-columns: 1fr; padding: 48px 28px; }
       .hero-art { height: 240px; }
-      .home-news-grid, .roadmap-grid { grid-template-columns: 1fr; }
+      .home-news-grid { grid-template-columns: 1fr; }
+      .roadmap-timeline {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 20px;
+        padding-left: 44px;
+      }
+      .roadmap-axis {
+        position: absolute;
+        left: 14px;
+        top: 20px;
+        bottom: 20px;
+        width: 8px;
+        height: auto;
+        grid-column: auto;
+        grid-row: auto;
+      }
+      .roadmap-axis-fill {
+        width: 100%;
+        height: 28%;
+      }
+      .roadmap-slot.pos-1,
+      .roadmap-slot.pos-2,
+      .roadmap-slot.pos-3 {
+        grid-column: 1;
+        grid-row: auto;
+        align-self: stretch;
+        flex-direction: row;
+        align-items: center;
+      }
+      .roadmap-slot.top .roadmap-card,
+      .roadmap-slot.bottom .roadmap-card {
+        margin: 0;
+      }
+      .roadmap-connector {
+        position: absolute;
+        left: -42px;
+        flex-direction: row-reverse;
+        margin: 0 !important;
+      }
+      .roadmap-slot.bottom .roadmap-connector {
+        flex-direction: row;
+      }
+      .roadmap-stem {
+        width: 18px;
+        height: 2px;
+      }
+      .roadmap-anchor { display: none; }
       .manifesto-box { padding: 76px 28px 44px; }
       .snowman-groups, .snowman-projects { width: 54px; }
     }
@@ -892,42 +1046,70 @@
         <h2 data-i18n="roadmapTitle">Планы развития проектов</h2>
       </div>
 
-      <div class="roadmap-grid">
-        <article class="card roadmap-card reveal">
-          <div>
-            <div class="roadmap-top">
-              <span class="card-badge badge-progress" style="margin:0;" data-i18n="roadStatusNow">В работе</span>
-              <span class="roadmap-season" data-i18n="road1Season">Эта зима • 2026–2027</span>
-            </div>
-            <h3 data-i18n="road1Title">ChudoOS до идеала</h3>
-            <p data-i18n="road1Desc">Доработка интерфейса, оптимизация анимаций и финальная полировка всех запланированных функций iOS для Android.</p>
-          </div>
-          <div class="roadmap-target" data-i18n="road1Target">Цель: идеальный релиз ChudoOS</div>
-        </article>
+      <div class="roadmap-timeline">
+        <div class="roadmap-axis" aria-hidden="true">
+          <div class="roadmap-axis-fill"></div>
+        </div>
 
-        <article class="card roadmap-card reveal">
-          <div>
-            <div class="roadmap-top">
-              <span class="card-badge badge-planned" style="margin:0;" data-i18n="roadStatusSoon">Запланировано</span>
-              <span class="roadmap-season" data-i18n="road2Season">Лето • 2027</span>
+        <!-- 1. Вверх от линии (Эта зима) -->
+        <div class="roadmap-slot top pos-1 is-active reveal">
+          <article class="card roadmap-card">
+            <div>
+              <div class="roadmap-top">
+                <span class="card-badge badge-progress" style="margin:0;" data-i18n="roadStatusNow">В работе</span>
+                <span class="roadmap-season" data-i18n="road1Season">Эта зима • 2026–2027</span>
+              </div>
+              <h3 data-i18n="road1Title">ChudoOS до идеала</h3>
+              <p data-i18n="road1Desc">Доработка интерфейса, оптимизация анимаций и финальная полировка всех запланированных функций iOS для Android.</p>
             </div>
-            <h3 data-i18n="road2Title">Возвращение Squadovka</h3>
-            <p data-i18n="road2Desc">Полная переработка системы безопасности, шифрования и конфиденциальности мессенджера для безопасного перезапуска.</p>
+            <div class="roadmap-target" data-i18n="road1Target">Цель: идеальный релиз ChudoOS</div>
+          </article>
+          <div class="roadmap-connector" aria-hidden="true">
+            <span class="roadmap-node">01</span>
+            <span class="roadmap-stem"></span>
+            <span class="roadmap-anchor"></span>
           </div>
-          <div class="roadmap-target" data-i18n="road2Target">Цель: обновлённая и защищённая Squadovka</div>
-        </article>
+        </div>
 
-        <article class="card roadmap-card reveal">
-          <div>
-            <div class="roadmap-top">
-              <span class="card-badge badge-planned" style="margin:0;" data-i18n="roadStatusSoon">Запланировано</span>
-              <span class="roadmap-season" data-i18n="road3Season">Следующая зима • 2027–2028</span>
-            </div>
-            <h3 data-i18n="road3Title">Tokyo Incident полностью</h3>
-            <p data-i18n="road3Desc">Завершение всех игровых локаций, сюжета и механик, финальное тестирование и полноценный релиз игры.</p>
+        <!-- 2. Вниз от линии (Лето) -->
+        <div class="roadmap-slot bottom pos-2 reveal">
+          <div class="roadmap-connector" aria-hidden="true">
+            <span class="roadmap-anchor"></span>
+            <span class="roadmap-stem"></span>
+            <span class="roadmap-node">02</span>
           </div>
-          <div class="roadmap-target" data-i18n="road3Target">Цель: полная версия Tokyo Incident</div>
-        </article>
+          <article class="card roadmap-card">
+            <div>
+              <div class="roadmap-top">
+                <span class="card-badge badge-planned" style="margin:0;" data-i18n="roadStatusSoon">Запланировано</span>
+                <span class="roadmap-season" data-i18n="road2Season">Лето • 2027</span>
+              </div>
+              <h3 data-i18n="road2Title">Возвращение Squadovka</h3>
+              <p data-i18n="road2Desc">Полная переработка системы безопасности, шифрования и конфиденциальности мессенджера для безопасного перезапуска.</p>
+            </div>
+            <div class="roadmap-target" data-i18n="road2Target">Цель: обновлённая и защищённая Squadovka</div>
+          </article>
+        </div>
+
+        <!-- 3. Вверх от линии (Следующая зима) -->
+        <div class="roadmap-slot top pos-3 reveal">
+          <article class="card roadmap-card">
+            <div>
+              <div class="roadmap-top">
+                <span class="card-badge badge-planned" style="margin:0;" data-i18n="roadStatusSoon">Запланировано</span>
+                <span class="roadmap-season" data-i18n="road3Season">Следующая зима • 2027–2028</span>
+              </div>
+              <h3 data-i18n="road3Title">Tokyo Incident полностью</h3>
+              <p data-i18n="road3Desc">Завершение всех игровых локаций, сюжета и механик, финальное тестирование и полноценный релиз игры.</p>
+            </div>
+            <div class="roadmap-target" data-i18n="road3Target">Цель: полная версия Tokyo Incident</div>
+          </article>
+          <div class="roadmap-connector" aria-hidden="true">
+            <span class="roadmap-node">03</span>
+            <span class="roadmap-stem"></span>
+            <span class="roadmap-anchor"></span>
+          </div>
+        </div>
       </div>
     </section>
 
