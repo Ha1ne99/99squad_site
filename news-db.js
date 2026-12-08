@@ -1,8 +1,101 @@
 // Единая база новостей 99 SQUAD (используется на index.html и news.html)
 window.NEWS_DB = [
   {
-    id: 7,
+    id: 8,
     featured: true,
+    showOnHome: true,
+    status: "published", // "published" | "planned"
+    category: "studio", // "studio" | "launcher" | "games"
+    date: "08.12.2026",
+    author: "Ha1ne",
+    title: {
+      ru: "Свежее обновление: новая витрина ChudoOS с 3 темами, горизонтальный Roadmap и автодеплой",
+      ua: "Свіже оновлення: нова вітрина ChudoOS із 3 темами, горизонтальний Roadmap та автодеплой",
+      en: "Latest Update: New ChudoOS Showcase with 3 Themes, Horizontal Roadmap & CI Deploy",
+      pl: "Najnowsza aktualizacja: nowa strona ChudoOS z 3 motywami, pozioma Roadmapa i CI",
+      de: "Neuestes Update: Neue ChudoOS-Showcase-Seite mit 3 Themes, horizontaler Roadmap & CI",
+      ja: "最新アップデート：3テーマ対応ChudoOSショーケース、横型ロードマップ＆自動デプロイ"
+    },
+    summary: {
+      ru: "Обновили страницу ChudoOS (Белая, Чёрная и серая Стеклянная темы со сменой скриншотов), перерисовали Roadmap в горизонтальную шкалу и настроили деплой на GitHub Pages.",
+      ua: "Оновили сторінку ChudoOS (Біла, Чорна та сіра Скляна теми зі зміною скріншотів), перемалювали Roadmap у горизонтальну шкалу й налаштували деплой на GitHub Pages.",
+      en: "Redesigned the ChudoOS page (Light, Dark & gray Glass themes with dynamic screenshots), rebuilt the Roadmap into a horizontal timeline, and configured GitHub Pages Actions deploy.",
+      pl: "Odświeżyliśmy stronę ChudoOS (motywy Jasny, Ciemny i szare Szkło ze zrzutami), przebudowaliśmy Roadmapę w oś czasu oraz włączyliśmy deploy przez GitHub Actions.",
+      de: "Wir haben die ChudoOS-Seite neu gestaltet (Hell, Dunkel & graues Glas mit passenden Screenshots), die Roadmap als horizontale Timeline gebaut und GitHub Actions Deploy eingerichtet.",
+      ja: "ChudoOSページ（ライト・ダーク・グレーガラスの3テーマ＆スクリーンショット切替）、横型タイムラインのロードマップ、GitHub Actions自動デプロイを導入しました。"
+    },
+    content: {
+      ru: "Выкатили очередную порцию свежих улучшений для сайта 99 SQUAD!\n\nЧто нового:\n• Новая страница ChudoOS — полностью переработанный современный стиль, переключение 6 языков и 3 темы оформления (Белая, Чёрная и серая Стеклянная). При смене темы меняется не только дизайн страницы, но и скриншоты в галерее из папки chudoos/.\n• Современный Roadmap — дорожная карта на главной теперь выполнена в виде горизонтальной шкалы времени с узлами вверх и вниз для каждого сезона (Зима 2026–2027, Лето 2027, Зима 2027–2028) и адаптацией под смартфоны.\n• Стабильная публикация — настроили раздельный пайплайн сборки и деплоя через GitHub Actions для быстрого обновления сайта.",
+      ua: "Випустили чергову порцію свіжих покращень для сайту 99 SQUAD!\n\nЩо нового:\n• Нова сторінка ChudoOS — повністю оновлений сучасний стиль, перемикання 6 мов і 3 теми оформлення (Біла, Чорна та сіра Скляна). При зміні теми змінюється не лише дизайн сторінки, а й скріншоти в галереї з папки chudoos/.\n• Сучасний Roadmap — дорожня карта на головній тепер виконана у вигляді горизонтальної шкали часу з вузлами вгору та вниз для кожного сезону (Зима 2026–2027, Літо 2027, Зима 2027–2028) і адаптацією під смартфони.\n• Стабільна публікація — налаштували роздільний пайплайн збірки та деплою через GitHub Actions для швидкого оновлення сайту.",
+      en: "We just shipped another batch of fresh improvements for the 99 SQUAD website!\n\nWhat's new:\n• Redesigned ChudoOS Page — brand-new modern layout, 6-language switcher, and 3 appearance modes (Light, Dark, and neutral gray Glass). Switching the theme updates both the page UI and the screenshot gallery from the chudoos/ folder.\n• Modern Horizontal Roadmap — rebuilt the Roadmap section as an alternating horizontal timeline with connected nodes above and below the bar for each milestone (Winter 2026–2027, Summer 2027, Winter 2027–2028), plus responsive mobile view.\n• Reliable Deployment — configured a split build-and-deploy GitHub Actions workflow for fast GitHub Pages updates.",
+      pl: "Wydaliśmy kolejną porcję nowości na stronie 99 SQUAD!\n\nCo nowego:\n• Nowa strona ChudoOS — nowoczesny styl, 6 języków oraz 3 motywy (Jasny, Ciemny i szare Szkło) ze dynamicznymi zrzutami ekranu z folderu chudoos/.\n• Nowoczesna Roadmapa — pozioma oś czasu z naprzemiennymi punktami dla sezonów 2026–2028.\n• Stabilny deploy przez GitHub Actions.",
+      de: "Wir haben weitere Updates für die 99 SQUAD Website veröffentlicht!\n\nNeuheiten:\n• Neue ChudoOS-Seite — modernes Design, 6 Sprachen und 3 Themes (Hell, Dunkel und graues Glas) inklusive passender Screenshots aus chudoos/.\n• Moderne Roadmap — horizontale Timeline mit wechselnden Knotenpunkten für 2026–2028.\n• Zuverlässiges Deployment über GitHub Actions.",
+      ja: "99 SQUAD 公式サイトの最新アップデートを公開しました！\n\n主な変更点：\n• ChudoOSページ刷新 — 6言語対応と3つのテーマ（ライト・ダーク・グレーガラス）を搭載し、テーマに応じて chudoos/ 内のスクリーンショットも切り替わります。\n• 横型ロードマップ — 2026〜2028年の各マイルストーンを上下交互のタイムライン形式でデザインしました。\n• GitHub Actions による安定した自動デプロイを構築。"
+    },
+    highlights: {
+      ru: [
+        "Витрина ChudoOS: Белая, Чёрная и серая Стеклянная темы со сменой скриншотов",
+        "Современный горизонтальный Roadmap с узлами вверх/вниз",
+        "Настроенный автодеплой сайта через GitHub Actions"
+      ],
+      ua: [
+        "Вітрина ChudoOS: Біла, Чорна та сіра Скляна теми зі зміною скріншотів",
+        "Сучасний горизонтальний Roadmap із вузлами вгору/вниз",
+        "Налаштований автодеплой сайту через GitHub Actions"
+      ],
+      en: [
+        "ChudoOS showcase: Light, Dark & gray Glass themes with dynamic screenshots",
+        "Modern alternating horizontal Roadmap timeline",
+        "Configured GitHub Actions build & deploy pipeline"
+      ],
+      pl: [
+        "Wizytówka ChudoOS: motywy Jasny, Ciemny i szare Szkło ze zrzutami ekranu",
+        "Nowoczesna pozioma Roadmapa z naprzemiennymi punktami",
+        "Skonfigurowany pipeline wdrożeń GitHub Actions"
+      ],
+      de: [
+        "ChudoOS-Showcase: Hell, Dunkel & graues Glas mit dynamischen Screenshots",
+        "Moderne horizontale Roadmap-Timeline",
+        "Eingerichtete GitHub-Actions-Pipeline für Pages"
+      ],
+      ja: [
+        "ChudoOSショーケース：ライト・ダーク・グレーガラスの3テーマ＆スクリーンショット切替",
+        "上下交互ノードのモダンな横型ロードマップ",
+        "GitHub Actions によるビルド＆デプロイ構成"
+      ]
+    },
+    buttons: [
+      {
+        label: {
+          ru: "Открыть ChudoOS →",
+          ua: "Відкрити ChudoOS →",
+          en: "Open ChudoOS →",
+          pl: "Otwórz ChudoOS →",
+          de: "ChudoOS öffnen →",
+          ja: "ChudoOSを見る →"
+        },
+        url: "chudoos.html",
+        style: "primary",
+        disabled: false
+      },
+      {
+        label: {
+          ru: "Смотреть Roadmap",
+          ua: "Дивитись Roadmap",
+          en: "View Roadmap",
+          pl: "Zobacz Roadmapę",
+          de: "Roadmap ansehen",
+          ja: "ロードマップを見る"
+        },
+        url: "index.html#roadmap",
+        style: "ghost",
+        disabled: false
+      }
+    ]
+  },
+  {
+    id: 7,
+    featured: false,
     showOnHome: true,
     status: "published", // "published" | "planned"
     category: "studio", // "studio" | "launcher" | "games"
