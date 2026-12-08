@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tokyo Incident — 99 SQUAD</title>
+  <meta name="description" content="Tokyo Incident — инди-игра от участников 99 SQUAD. Сюжет, особенности, системные требования и страница на itch.io." />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="darkreader-lock" />
+  <meta name="theme-color" content="#08060d" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2303060c' stroke='%23f43f5e' stroke-width='3'/%3E%3Ctext x='32' y='30' text-anchor='middle' fill='%23fff1f2' font-family='sans-serif' font-weight='800' font-size='18'%3E99%3C/text%3E%3Ctext x='32' y='48' text-anchor='middle' fill='%23fb7185' font-family='sans-serif' font-weight='800' font-size='18'%3ESQ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08060d;
+      --surface: rgba(19, 14, 28, 0.92);
+      --border: rgba(251, 113, 133, 0.22);
+      --border-strong: rgba(251, 113, 133, 0.48);
+      --text: #fff1f2;
+      --muted: #cbb5c0;
+      --accent: #fb7185;
+      --accent-2: #38bdf8;
+      --btn-grad: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden;
+    }
+    .tokyo-ambient {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(60% 50% at 15% 10%, rgba(225, 29, 72, 0.2), transparent 68%),
+        radial-gradient(50% 45% at 85% 25%, rgba(56, 189, 248, 0.14), transparent 68%),
+        linear-gradient(180deg, #08060d 0%, #050409 100%);
+    }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    .topbar-wrap { position: sticky; top: 16px; z-index: 100; padding: 16px 20px 0; }
+    .topbar {
+      max-width: 1180px; margin: 0 auto; min-height: 62px; padding: 8px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-radius: 999px; background: rgba(15, 11, 23, 0.88);
+      border: 1px solid var(--border); backdrop-filter: blur(18px);
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .back-pill {
+      padding: 8px 14px; border-radius: 999px; background: rgba(251, 113, 133, 0.14);
+      border: 1px solid var(--border); color: var(--text); text-decoration: none;
+      font-size: 13px; font-weight: 600;
+    }
+    .brand-title { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 700; }
+
+    .lang-switcher { position: relative; }
+    .lang-btn {
+      height: 38px; padding: 0 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+      color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .lang-menu {
+      position: absolute; top: calc(100% + 10px); right: 0; min-width: 160px; padding: 6px;
+      border-radius: 18px; background: #120d1c; border: 1px solid var(--border-strong);
+      display: grid; gap: 2px; opacity: 0; pointer-events: none; transform: translateY(-6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .lang-switcher.open .lang-menu { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .lang-opt {
+      display: flex; justify-content: space-between; padding: 8px 12px; border: none;
+      border-radius: 12px; background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 13px; cursor: pointer;
+    }
+    .lang-opt:hover, .lang-opt.active { background: rgba(251, 113, 133, 0.16); color: var(--text); }
+
+    .hero { padding: 48px 0 32px; }
+    .hero-card {
+      padding: 48px; border-radius: 32px; background: var(--surface);
+      border: 1px solid var(--border); display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px; align-items: center;
+    }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(251, 113, 133, 0.14); border: 1px solid var(--border);
+      color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Unbounded', sans-serif; font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800; line-height: 1.06; margin-bottom: 16px;
+    }
+    .hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 26px; max-width: 560px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-family: inherit; font-size: 13.5px;
+      font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid transparent;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .btn-primary { background: var(--btn-grad); color: #ffffff; }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+
+    .poster-box {
+      border-radius: 24px; padding: 28px; min-height: 290px;
+      background: radial-gradient(circle at 30% 20%, rgba(251, 113, 133, 0.25), rgba(10, 8, 18, 0.96));
+      border: 1px solid var(--border); display: flex; flex-direction: column;
+      justify-content: space-between;
+    }
+    .poster-kanji {
+      font-family: 'Unbounded', sans-serif; font-size: 2.4rem; font-weight: 800;
+      color: rgba(255, 241, 242, 0.9); line-height: 1.1;
+    }
+    .poster-meta { color: var(--muted); font-size: 0.92rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding-bottom: 64px; }
+    .info-card {
+      padding: 28px; border-radius: 24px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .info-card h2 { font-family: 'Unbounded', sans-serif; font-size: 1.08rem; margin-bottom: 10px; }
+    .info-card p, .info-card li { color: var(--muted); font-size: 0.93rem; }
+    .info-card ul { list-style: none; display: grid; gap: 8px; }
+    .info-card li::before { content: '• '; color: var(--accent); font-weight: 700; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 34px 0 46px; text-align: center;
+      color: var(--muted); font-size: 13.5px;
+    }
+    .footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-bottom: 12px; }
+    .footer-nav a { color: var(--text); text-decoration: none; font-weight: 500; }
+    .footer-nav a:hover { color: var(--accent); }
+
+    @media (max-width: 960px) {
+      .hero-card, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .container { padding: 0 16px; }
+      .topbar-wrap { top: 10px; padding: 10px 12px 0; }
+      .topbar { min-height: 54px; padding: 8px 10px; }
+      .hero { padding: 20px 0 24px; }
+      .hero-card { padding: 26px 18px; border-radius: 24px; gap: 22px; }
+      .actions { flex-direction: column; }
+      .actions .btn { width: 100%; }
+      .info-card { padding: 22px 18px; border-radius: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="tokyo-ambient"></div>
+
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <div class="brand-group">
+        <a href="index.html#projects" class="back-pill" data-i18n="backHome">← 99 SQUAD</a>
+        <span class="brand-title">Tokyo Incident</span>
+      </div>
+      <div class="lang-switcher" id="langSwitcher">
+        <button class="lang-btn" id="langToggle"><span id="currentLangLabel">RU</span> ▾</button>
+        <div class="lang-menu">
+          <button class="lang-opt" data-set-lang="ua"><span>Українська</span><span>UA</span></button>
+          <button class="lang-opt" data-set-lang="ru"><span>Русский</span><span>RU</span></button>
+          <button class="lang-opt" data-set-lang="en"><span>English</span><span>EN</span></button>
+          <button class="lang-opt" data-set-lang="pl"><span>Polski</span><span>PL</span></button>
+          <button class="lang-opt" data-set-lang="de"><span>Deutsch</span><span>DE</span></button>
+          <button class="lang-opt" data-set-lang="ja"><span>日本語</span><span>JP</span></button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <span class="pill" data-i18n="tiBadge">Game Project • Зима 2027–2028</span>
+          <h1>Tokyo Incident</h1>
+          <p data-i18n="tiDesc">
+            Ключевой игровой проект от участников 99 SQUAD. Полное завершение всех локаций, механик и сюжетной линии запланировано на следующую зиму (2027–2028).
+          </p>
+          <div class="actions">
+            <a href="https://ha1ne99sq.itch.io/tokyo-incident" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="tiBtnItch">Открыть на itch.io ↗</a>
+            <a href="launcher.html" class="btn btn-ghost" data-i18n="tiBtnLauncher">Скачать через 99SQ Launcher →</a>
+            <a href="https://www.youtube.com/@Ha1ne99" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">YouTube @Ha1ne99 ↗</a>
+          </div>
+        </div>
+
+        <div class="poster-box">
+          <div class="poster-kanji">東京事件<br />TOKYO INCIDENT</div>
+          <div class="poster-meta" data-i18n="tiPosterMeta">
+            Инди-проект 99 SQUAD • Автор и разработчик: Ha1ne
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <article class="info-card">
+        <span class="pill" data-i18n="tiC1Tag">О проекте</span>
+        <h2 data-i18n="tiC1Title">Атмосфера и геймплей</h2>
+        <p data-i18n="tiC1Text">Напряжённое действие, проработка локаций и сюжетные события в ночном Токио. Проект создаётся бесплатно ради идеи и комьюнити.</p>
+      </article>
+
+      <article class="info-card">
+        <span class="pill" data-i18n="tiC2Tag">Roadmap</span>
+        <h2 data-i18n="tiC2Title">План до полного релиза</h2>
+        <ul>
+          <li data-i18n="tiPlan1">Регулярные девлоги и тестовые билды на itch.io</li>
+          <li data-i18n="tiPlan2">Интеграция обновлений внутри 99SQ Launcher</li>
+          <li data-i18n="tiPlan3">Зима 2027–2028: завершение игры полностью</li>
+        </ul>
+      </article>
+
+      <article class="info-card">
+        <span class="pill" data-i18n="tiC3Tag">Доступ</span>
+        <h2 data-i18n="tiC3Title">Где играть и следить</h2>
+        <ul>
+          <li data-i18n="tiAcc1">Официальная страница и файлы на itch.io</li>
+          <li data-i18n="tiAcc2">Быстрая установка через 99SQ Launcher (Windows)</li>
+          <li data-i18n="tiAcc3">Новости и ранние кадры — в Telegram и YouTube</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-nav">
+        <a href="index.html" data-i18n="navHome">Главная</a>
+        <a href="index.html#projects" data-i18n="navProjects">Проекты</a>
+        <a href="chudoos.html">ChudoOS</a>
+        <a href="launcher.html">99SQ Launcher</a>
+        <a href="news.html" data-i18n="navNews">Новости</a>
+      </div>
+      <div>99 SQUAD • Tokyo Incident — Ha1ne</div>
+    </div>
+  </footer>
+
+  <script>
+    const TRANSLATIONS = {
+      ru: {
+        code: "RU", pageTitle: "Tokyo Incident — 99 SQUAD", backHome: "← 99 SQUAD",
+        navHome: "Главная", navProjects: "Проекты", navNews: "Новости",
+        tiBadge: "Game Project • Зима 2027–2028",
+        tiDesc: "Ключевой игровой проект от участников 99 SQUAD. Полное завершение всех локаций, механик и сюжетной линии запланировано на следующую зиму (2027–2028).",
+        tiBtnItch: "Открыть на itch.io ↗", tiBtnLauncher: "Скачать через 99SQ Launcher →",
+        tiPosterMeta: "Инди-проект 99 SQUAD • Автор и разработчик: Ha1ne",
+        tiC1Tag: "О проекте", tiC1Title: "Атмосфера и геймплей",
+        tiC1Text: "Напряжённое действие, проработка локаций и сюжетные события в ночном Токио. Проект создаётся бесплатно ради идеи и комьюнити.",
+        tiC2Tag: "Roadmap", tiC2Title: "План до полного релиза",
+        tiPlan1: "Регулярные девлоги и тестовые билды на itch.io",
+        tiPlan2: "Интеграция обновлений внутри 99SQ Launcher",
+        tiPlan3: "Зима 2027–2028: завершение игры полностью",
+        tiC3Tag: "Доступ", tiC3Title: "Где играть и следить",
+        tiAcc1: "Официальная страница и файлы на itch.io",
+        tiAcc2: "Быстрая установка через 99SQ Launcher (Windows)",
+        tiAcc3: "Новости и ранние кадры — в Telegram и YouTube"
+      },
+      ua: {
+        code: "UA", pageTitle: "Tokyo Incident — 99 SQUAD", backHome: "← 99 SQUAD",
+        navHome: "Головна", navProjects: "Проєкти", navNews: "Новини",
+        tiBadge: "Game Project • Зима 2027–2028",
+        tiDesc: "Ключовий ігровий проєкт від учасників 99 SQUAD. Повне завершення всіх локацій, механік і сюжету заплановано на наступну зиму (2027–2028).",
+        tiBtnItch: "Відкрити на itch.io ↗", tiBtnLauncher: "Завантажити через 99SQ Launcher →",
+        tiPosterMeta: "Інді-проєкт 99 SQUAD • Автор і розробник: Ha1ne",
+        tiC1Tag: "Про проєкт", tiC1Title: "Атмосфера і геймплей",
+        tiC1Text: "Напружена дія, опрацювання локацій і сюжетні події в нічному Токіо. Проєкт створюється безкоштовно заради ідеї та спільноти.",
+        tiC2Tag: "Roadmap", tiC2Title: "План до повного релізу",
+        tiPlan1: "Регулярні девлоги й тестові білди на itch.io",
+        tiPlan2: "Інтеграція оновлень у 99SQ Launcher",
+        tiPlan3: "Зима 2027–2028: завершення гри повністю",
+        tiC3Tag: "Доступ", tiC3Title: "Де грати і стежити",
+        tiAcc1: "Офіційна сторінка й файли на itch.io",
+        tiAcc2: "Швидке встановлення через 99SQ Launcher (Windows)",
+        tiAcc3: "Новини та ранні кадри — у Telegram і YouTube"
+      },
+      en: {
+        code: "EN", pageTitle: "Tokyo Incident — 99 SQUAD", backHome: "← 99 SQUAD",
+        navHome: "Home", navProjects: "Projects", navNews: "News",
+        tiBadge: "Game Project • Winter 2027–2028",
+        tiDesc: "Flagship indie game project by 99 SQUAD. Full completion of all levels, mechanics, and story is planned for next winter (2027–2028).",
+        tiBtnItch: "Open on itch.io ↗", tiBtnLauncher: "Get via 99SQ Launcher →",
+        tiPosterMeta: "99 SQUAD Indie Project • Creator & Developer: Ha1ne",
+        tiC1Tag: "About", tiC1Title: "Atmosphere & Gameplay",
+        tiC1Text: "Atmospheric action, crafted environments, and story events set in night Tokyo—built free for the community.",
+        tiC2Tag: "Roadmap", tiC2Title: "Path to Full Release",
+        tiPlan1: "Regular devlogs and test builds on itch.io",
+        tiPlan2: "Seamless updates inside 99SQ Launcher",
+        tiPlan3: "Winter 2027–2028: complete full game release",
+        tiC3Tag: "Access", tiC3Title: "Where to Play",
+        tiAcc1: "Official page and builds on itch.io",
+        tiAcc2: "Quick install via 99SQ Launcher (Windows)",
+        tiAcc3: "Dev updates and previews on Telegram & YouTube"
+      },
+      pl: {
+        code: "PL", pageTitle: "Tokyo Incident — 99 SQUAD", backHome: "← 99 SQUAD",
+        navHome: "Główna", navProjects: "Projekty", navNews: "Nowości",
+        tiBadge: "Game Project • Zima 2027–2028",
+        tiDesc: "Główny projekt gry od 99 SQUAD. Pełne ukończenie poziomów, mechanik i fabuły zaplanowano na następną zimę (2027–2028).",
+        tiBtnItch: "Otwórz na itch.io ↗", tiBtnLauncher: "Pobierz przez 99SQ Launcher →",
+        tiPosterMeta: "Projekt indie 99 SQUAD • Twórca: Ha1ne",
+        tiC1Tag: "O grze", tiC1Title: "Klimat i rozgrywka",
+        tiC1Text: "Nastrojowa akcja i fabuła w nocnym Tokio — tworzona za darmo dla społeczności.",
+        tiC2Tag: "Roadmapa", tiC2Title: "Plan do premiery",
+        tiPlan1: "Regularne devlogi i wersje testowe na itch.io",
+        tiPlan2: "Aktualizacje w 99SQ Launcher",
+        tiPlan3: "Zima 2027–2028: pełna wersja gry",
+        tiC3Tag: "Dostęp", tiC3Title: "Gdzie zagrać",
+        tiAcc1: "Oficjalna strona na itch.io",
+        tiAcc2: "Instalacja przez 99SQ Launcher (Windows)",
+        tiAcc3: "Nowości na Telegramie i YouTube"
+      },
+      de: {
+        code: "DE", pageTitle: "Tokyo Incident — 99 SQUAD", backHome: "← 99 SQUAD",
+        navHome: "Startseite", navProjects: "Projekte", navNews: "Neuigkeiten",
+        tiBadge: "Game Project • Winter 2027–2028",
+        tiDesc: "Das Haupt-Spieleprojekt von 99 SQUAD. Die vollständige Fertigstellung ist für den nächsten Winter (2027–2028) geplant.",
+        tiBtnItch: "Auf itch.io öffnen ↗", tiBtnLauncher: "Über 99SQ Launcher laden →",
+        tiPosterMeta: "99 SQUAD Indie-Projekt • Entwickler: Ha1ne",
+        tiC1Tag: "Über das Spiel", tiC1Title: "Atmosphäre & Gameplay",
+        tiC1Text: "Spannende Action und Story-Events im nächtlichen Tokio — kostenlos für die Community.",
+        tiC2Tag: "Roadmap", tiC2Title: "Weg zum Release",
+        tiPlan1: "Regelmäßige Devlogs & Test-Builds auf itch.io",
+        tiPlan2: "Updates direkt über den 99SQ Launcher",
+        tiPlan3: "Winter 2027–2028: Vollständiger Release",
+        tiC3Tag: "Zugang", tiC3Title: "Wo spielen",
+        tiAcc1: "Offizielle Seite auf itch.io",
+        tiAcc2: "Schnelle Installation im 99SQ Launcher",
+        tiAcc3: "Updates auf Telegram & YouTube"
+      },
+      ja: {
+        code: "JP", pageTitle: "Tokyo Incident — 99 SQUAD", backHome: "← 99 SQUAD",
+        navHome: "ホーム", navProjects: "プロジェクト", navNews: "ニュース",
+        tiBadge: "Game Project • 2027–2028 冬",
+        tiDesc: "99 SQUADのメインゲームプロジェクト。全ステージ・システム・ストーリーの完全版完成は来冬（2027〜2028年）を予定しています。",
+        tiBtnItch: "itch.ioで開く ↗", tiBtnLauncher: "99SQ Launcherから取得 →",
+        tiPosterMeta: "99 SQUAD インディー作品 • 開発: Ha1ne",
+        tiC1Tag: "概要", tiC1Title: "雰囲気とゲームプレイ",
+        tiC1Text: "夜の東京を舞台にした緊張感あるアクションとストーリー。コミュニティ向けに無料制作中です。",
+        tiC2Tag: "ロードマップ", tiC2Title: "完成までの計画",
+        tiPlan1: "itch.io での開発ブログ・テストビルド公開",
+        tiPlan2: "99SQ Launcher でのアップデート配信",
+        tiPlan3: "2027〜2028年冬：完全版リリース",
+        tiC3Tag: "アクセス", tiC3Title: "プレイ＆最新情報",
+        tiAcc1: "公式 itch.io ページ",
+        tiAcc2: "99SQ Launcher（Windows）で簡単導入",
+        tiAcc3: "Telegram・YouTube で最新情報を発信"
+      }
+    };
+
+    let currentLang = localStorage.getItem("99sq_lang") || "ru";
+    if (!TRANSLATIONS[currentLang]) currentLang = "ru";
+    const langSwitcher = document.getElementById("langSwitcher");
+    const currentLangLabel = document.getElementById("currentLangLabel");
+
+    function applyLang(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : "ru";
+      const dict = TRANSLATIONS[currentLang];
+      document.documentElement.lang = currentLang === "ua" ? "uk" : currentLang;
+      document.title = dict.pageTitle;
+      currentLangLabel.textContent = dict.code;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
+      });
+      document.querySelectorAll("[data-set-lang]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.setLang === currentLang);
+      });
+      localStorage.setItem("99sq_lang", currentLang);
+    }
+
+    document.getElementById("langToggle").addEventListener("click", (e) => {
+      e.stopPropagation();
+      langSwitcher.classList.toggle("open");
+    });
+    document.addEventListener("click", (e) => {
+      if (!langSwitcher.contains(e.target)) langSwitcher.classList.remove("open");
+    });
+    document.querySelectorAll("[data-set-lang]").forEach((b) => {
+      b.addEventListener("click", () => {
+        applyLang(b.dataset.setLang);
+        langSwitcher.classList.remove("open");
+      });
+    });
+
+    applyLang(currentLang);
+  </script>
+</body>
+</html>

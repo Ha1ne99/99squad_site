@@ -1,8 +1,101 @@
 // Единая база новостей 99 SQUAD (используется на index.html и news.html)
 window.NEWS_DB = [
   {
-    id: 8,
+    id: 9,
     featured: true,
+    showOnHome: true,
+    status: "published", // "published" | "planned"
+    category: "studio", // "studio" | "launcher" | "games"
+    date: "08.12.2026",
+    author: "Ha1ne",
+    title: {
+      ru: "Масштабный апдейт 99 SQUAD: страницы Tokyo Incident и Launcher, поиск по новостям, статус-бар и секретный терминал",
+      ua: "Масштабний апдейт 99 SQUAD: сторінки Tokyo Incident і Launcher, пошук по новинах, статус-бар і секретний термінал",
+      en: "Massive 99 SQUAD Update: Tokyo Incident & Launcher Pages, News Search, Status Bar & Secret Terminal",
+      pl: "Wielka aktualizacja 99 SQUAD: strony Tokyo Incident i Launcher, wyszukiwarka, pasek statusu i terminal",
+      de: "Großes 99 SQUAD Update: Tokyo Incident & Launcher-Seiten, News-Suche, Statusleiste & Terminal",
+      ja: "99 SQUAD 大規模アップデート：Tokyo Incident＆ランチャーページ、検索、ステータスバー、隠しターミナル実装"
+    },
+    summary: {
+      ru: "Огромное обновление функционала: отдельные страницы для Tokyo Incident и 99SQ Launcher, редактор новостей, поиск и прямые ссылки, живой статус проектов, YouTube/Discord блок, кнопка «Наверх» и секретная консоль 99SQ Terminal.",
+      ua: "Величезне оновлення функціоналу: окремі сторінки для Tokyo Incident і 99SQ Launcher, редактор новин, пошук і прямі посилання, живий статус проєктів, блок YouTube/Discord, кнопка «Вгору» та секретна консоль 99SQ Terminal.",
+      en: "Huge feature drop: dedicated pages for Tokyo Incident & 99SQ Launcher, visual news editor, live news search & deep links, project status bar, YouTube/Discord community section, back-to-top button, and the hidden 99SQ Terminal.",
+      pl: "Ogromna aktualizacja: osobne strony dla Tokyo Incident i 99SQ Launcher, edytor nowości, wyszukiwarka i bezpośrednie linki, pasek statusu, sekcja YouTube/Discord oraz ukryty terminal 99SQ.",
+      de: "Großes Feature-Update: eigene Seiten für Tokyo Incident & 99SQ Launcher, News-Editor, Live-Suche & Direktlinks, Statusleiste, YouTube/Discord-Bereich und das geheime 99SQ Terminal.",
+      ja: "大幅機能追加：Tokyo Incident＆99SQ Launcher専用ページ、ニュースエディタ、検索＆直リンク、ステータスバー、YouTube/Discord欄、トップへ戻るボタン、隠し99SQターミナルを実装しました。"
+    },
+    content: {
+      ru: "Мы выпустили большое функциональное обновление сайта 99 SQUAD — вот подробный список всех нововведений:\n\n1. Новые страницы проектов\n• Tokyo Incident (tokyo-incident.html) — отдельная страница игры в тёмно-неоновом стиле с описанием сюжета, планом разработки до полного релиза (зима 2027–2028) и ссылками на itch.io, лаунчер и YouTube.\n• 99SQ Launcher (launcher.html) — страница клиента для Windows со списком включённых проектов, системными требованиями, историей обновлений (Changelog) и блоком проверки SHA-256 с кнопкой копирования.\n\n2. Удобный поиск и управление новостями\n• Поиск и прямые ссылки (news.html) — добавлена строка поиска по заголовкам, тексту, автору и дате, а также прямые ссылки вида news.html#post-9 и кнопка «Скопировать ссылку» прямо внутри модального окна статьи.\n• Визуальный редактор (editor.html) — отдельная страница для удобного создания новостей на всех 6 языках с живым предпросмотром на сайте и генерацией готового кода для news-db.js.\n\n3. Главная страница и комьюнити\n• Живой статус проектов — сразу под главным экраном появилась полоска с актуальными статусами (99SQ Launcher: Доступен, ChudoOS: 90%, Tokyo Incident: В разработке, Squadovka: Закрыто до лета 2027).\n• Обновлённая «Команда» — добавлены теги стека (Web, Android, GameDev, UI/UX, SysAdmin) на карточке Ha1ne и новая карточка-приглашение «Ищем участников» с переходом к заявке через Google Форму.\n• Блок «Сообщество» — отдельные карточки для YouTube-канала @Ha1ne99 и Discord/Telegram сообщества.\n\n4. Мобильный комфорт и пасхалка\n• Мобильная адаптация — улучшена вёрстка для телефонов (включая свайпаемую карусель скриншотов на странице ChudoOS) без изменения ПК-версии.\n• Кнопка «Наверх» (↑) — появляется при прокрутке на длинных страницах.\n• Секретный 99SQ Terminal — нажмите 5 раз на логотип «99SQ» в шапке или клавишу ~ / `, чтобы открыть встроенную консоль с командами (help, projects, team, roadmap, theme, open).",
+      ua: "Ми випустили велике функціональне оновлення сайту 99 SQUAD — ось детальний список усіх нововведень:\n\n1. Нові сторінки проєктів\n• Tokyo Incident (tokyo-incident.html) — окрема сторінка гри в темно-неоновому стилі з описом сюжету, планом до повного релізу (зима 2027–2028) та посиланнями на itch.io, лаунчер і YouTube.\n• 99SQ Launcher (launcher.html) — сторінка клієнта для Windows зі списком проєктів, системними вимогами, історією оновлень (Changelog) і блоком перевірки SHA-256 з кнопкою копіювання.\n\n2. Пошук і робота з новинами\n• Пошук і прямі посилання (news.html) — додано рядок пошуку за заголовками, текстом, автором і датою, а також прямі посилання формату news.html#post-9 і кнопку «Скопіювати посилання» всередині статті.\n• Візуальний редактор (editor.html) — сторінка для зручного створення новин на 6 мовах із живим попереднім переглядом і генерацією коду для news-db.js.\n\n3. Головна сторінка та спільнота\n• Живий статус проєктів — смужка під Hero з актуальним станом усіх напрямків (99SQ Launcher, ChudoOS, Tokyo Incident, Squadovka).\n• Оновлена «Команда» — теги навичок у Ha1ne та картка «Шукаємо учасників» із кнопкою подачі заявки через Google Форму.\n• Блок «Спільнота» — картки YouTube-каналу @Ha1ne99 та Discord/Telegram спільноти.\n\n4. Зручність і великодка\n• Поліпшена мобільна версія (зокрема свайп-карусель скріншотів ChudoOS), кнопка «Вгору» (↑) та секретний 99SQ Terminal по 5 кліках на логотип «99SQ» або клавіші ~ / `.",
+      en: "We just rolled out a major feature update across the 99 SQUAD website—here is the full breakdown of everything new:\n\n1. New Dedicated Project Pages\n• Tokyo Incident (tokyo-incident.html) — atmospheric dark-neon game page with story overview, full-release plan (Winter 2027–2028), and links to itch.io, 99SQ Launcher, and YouTube.\n• 99SQ Launcher (launcher.html) — Windows client hub featuring included projects, system requirements, release Changelog, and a SHA-256 verification card with one-click copy.\n\n2. News Search, Deep Links & Editor\n• Live Search & Deep Links (news.html) — instant search by title, body, author, or date, plus direct URLs like news.html#post-9 and a 'Copy link' button inside every article modal.\n• Visual News Editor (editor.html) — built-in multi-language post builder with live card preview and one-click JSON/JS export for news-db.js.\n\n3. Home Page & Community Upgrades\n• Project Status Strip — quick status pills right below Hero (99SQ Launcher: Online, ChudoOS: 90%, Tokyo Incident: In Development, Squadovka: Closed until Summer 2027).\n• Expanded Team Section — added Ha1ne's tech stack tags (Web, Android, GameDev, UI/UX, SysAdmin) alongside a new 'Open Positions' recruitment card linked to Google Forms.\n• Community Hub — dedicated cards for the @Ha1ne99 YouTube channel and our Discord/Telegram community.\n\n4. Mobile Polish, Back-to-Top & Easter Egg\n• Enhanced mobile layouts (including a swipeable screenshot carousel on ChudoOS) while keeping the desktop layout untouched.\n• Floating Back-to-Top button (↑) on scroll.\n• Secret 99SQ Terminal — click the '99SQ' logo 5 times or press ~ / ` to open the interactive terminal (help, projects, team, roadmap, theme, open).",
+      pl: "Wydaliśmy dużą aktualizację strony 99 SQUAD:\n\n• Nowe podstrony projektów: tokyo-incident.html (z opisem i planem na zimę 2027–2028) oraz launcher.html (wymagania, changelog, SHA-256).\n• Wyszukiwarka na news.html, bezpośrednie linki (#post-9), przycisk kopiowania linku oraz wizualny edytor editor.html.\n• Pasek statusu projektów na stronie głównej, tagi technologii u Ha1ne, karta rekrutacji i sekcja YouTube / Discord.\n• Ulepszona wersja mobilna, przycisk powrotu na górę (↑) oraz ukryty 99SQ Terminal (5 kliknięć w logo 99SQ lub klawisz ~).",
+      de: "Großes Funktions-Update für die 99 SQUAD Website:\n\n• Neue Projektseiten: tokyo-incident.html (Story, Release-Plan Winter 2027–2028) und launcher.html (Systemanforderungen, Changelog, SHA-256).\n• News-Suche, Direktlinks (#post-9), Kopier-Button sowie der visuelle Editor editor.html.\n• Projekt-Statusleiste auf der Startseite, Tech-Tags bei Ha1ne, Recruiting-Karte und YouTube/Discord-Sektion.\n• Verbessertes Mobile-Layout, Nach-oben-Button (↑) und das versteckte 99SQ Terminal (5x auf das 99SQ-Logo klicken oder ~ drücken).",
+      ja: "99 SQUAD公式サイトの大型機能アップデートを公開しました：\n\n• 専用ページ追加：tokyo-incident.html（ゲーム紹介・開発計画）と launcher.html（動作要件・更新履歴・SHA-256確認）。\n• ニュース機能強化：リアルタイム検索、直リンク（#post-9）、リンクコピーボタン、および6言語対応ニュースエディタ（editor.html）を追加。\n• トップページ拡充：プロジェクトステータスバー、Ha1neの技術タグ、メンバー募集カード、YouTube/Discordセクションを導入。\n• モバイル最適化、トップへ戻るボタン（↑）、隠し機能「99SQ Terminal」（ロゴ5回クリックまたは ` / ~ キー）を実装。"
+    },
+    highlights: {
+      ru: [
+        "Новые страницы tokyo-incident.html, launcher.html (с SHA-256 и чейнджлогом) и editor.html",
+        "Поиск по новостям, прямые ссылки (#post-9) и кнопка «Скопировать ссылку»",
+        "Живой статус проектов, набор в команду, блок YouTube/Discord, кнопка «Наверх» и 99SQ Terminal"
+      ],
+      ua: [
+        "Нові сторінки tokyo-incident.html, launcher.html (із SHA-256 та чейнджлогом) і editor.html",
+        "Пошук по новинах, прямі посилання (#post-9) і кнопка «Скопіювати посилання»",
+        "Живий статус проєктів, набір у команду, блок YouTube/Discord, кнопка «Вгору» та 99SQ Terminal"
+      ],
+      en: [
+        "New pages: tokyo-incident.html, launcher.html (with SHA-256 & changelog) & editor.html",
+        "Live news search, deep links (#post-9) & article link copy button",
+        "Project status strip, Team recruitment card, YouTube/Discord hub, back-to-top & 99SQ Terminal"
+      ],
+      pl: [
+        "Nowe strony: tokyo-incident.html, launcher.html (SHA-256, changelog) i editor.html",
+        "Wyszukiwarka nowości, linki (#post-9) i przycisk kopiowania",
+        "Pasek statusu, rekrutacja do zespołu, sekcja YouTube/Discord, przycisk w górę i 99SQ Terminal"
+      ],
+      de: [
+        "Neue Seiten: tokyo-incident.html, launcher.html (SHA-256 & Changelog) und editor.html",
+        "Live-News-Suche, Direktlinks (#post-9) und Link-Kopieren-Button",
+        "Statusleiste, Recruiting-Karte, YouTube/Discord-Bereich, Nach-oben-Button & 99SQ Terminal"
+      ],
+      ja: [
+        "tokyo-incident.html・launcher.html（SHA-256＆更新履歴）・editor.html を追加",
+        "ニュース検索、直リンク（#post-9）、リンクコピー機能を搭載",
+        "ステータスバー、メンバー募集、YouTube/Discord枠、トップへ戻るボタン＆99SQ Terminal"
+      ]
+    },
+    buttons: [
+      {
+        label: {
+          ru: "99SQ Launcher →",
+          ua: "99SQ Launcher →",
+          en: "99SQ Launcher →",
+          pl: "99SQ Launcher →",
+          de: "99SQ Launcher →",
+          ja: "99SQ Launcher →"
+        },
+        url: "launcher.html",
+        style: "primary",
+        disabled: false
+      },
+      {
+        label: {
+          ru: "Tokyo Incident →",
+          ua: "Tokyo Incident →",
+          en: "Tokyo Incident →",
+          pl: "Tokyo Incident →",
+          de: "Tokyo Incident →",
+          ja: "Tokyo Incident →"
+        },
+        url: "tokyo-incident.html",
+        style: "ghost",
+        disabled: false
+      }
+    ]
+  },
+  {
+    id: 8,
+    featured: false,
     showOnHome: true,
     status: "published", // "published" | "planned"
     category: "studio", // "studio" | "launcher" | "games"

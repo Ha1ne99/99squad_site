@@ -74,7 +74,51 @@
       margin-bottom: 28px;
     }
 
-    /* Фильтры категорий */
+    /* Фильтры и поиск */
+    .news-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .news-search-wrap {
+      position: relative;
+      min-width: 240px;
+      flex: 1 1 260px;
+      max-width: 340px;
+    }
+
+    .news-search {
+      width: 100%;
+      height: 40px;
+      padding: 0 16px 0 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .news-search:focus {
+      border-color: var(--border-hover);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .news-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
     .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .filter-btn {
@@ -319,11 +363,18 @@
           Свежие релизы, обновления 99SQ Launcher, новости по ChudoOS, Tokyo Incident и жизни студии.
         </p>
 
-        <div class="filter-bar" id="filterBar">
-          <button class="filter-btn active" data-filter="all" data-i18n="catAll">Все</button>
-          <button class="filter-btn" data-filter="studio" data-i18n="catStudio">Студия</button>
-          <button class="filter-btn" data-filter="launcher" data-i18n="catLauncher">Лаунчер</button>
-          <button class="filter-btn" data-filter="games" data-i18n="catGames">Игры</button>
+        <div class="news-controls-row">
+          <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" data-filter="all" data-i18n="catAll">Все</button>
+            <button class="filter-btn" data-filter="studio" data-i18n="catStudio">Студия</button>
+            <button class="filter-btn" data-filter="launcher" data-i18n="catLauncher">Лаунчер</button>
+            <button class="filter-btn" data-filter="games" data-i18n="catGames">Игры</button>
+          </div>
+
+          <div class="news-search-wrap">
+            <span class="news-search-icon" aria-hidden="true">🔍</span>
+            <input type="search" class="news-search" id="newsSearchInput" placeholder="Поиск по новостям..." aria-label="Поиск по новостям" />
+          </div>
         </div>
 
         <svg class="snowman-deco snowman-header" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-blue"/></svg>
@@ -422,7 +473,8 @@
         newsHeading: "Новости 99 SQUAD",
         newsSubtitle: "Свежие релизы, обновления 99SQ Launcher, новости по ChudoOS, Tokyo Incident и жизни студии.",
         catAll: "Все",
-        emptyNews: "В этой категории пока нет новостей."
+        emptyNews: "В этой категории пока нет новостей.",
+        searchPlaceholder: "Поиск по новостям..."
       },
       ua: {
         pageTitle: "Новини — 99 SQUAD",
@@ -430,7 +482,8 @@
         newsHeading: "Новини 99 SQUAD",
         newsSubtitle: "Свіжі релізи, оновлення 99SQ Launcher, новини про ChudoOS, Tokyo Incident та життя студії.",
         catAll: "Усі",
-        emptyNews: "У цій категорії поки немає новин."
+        emptyNews: "У цій категорії поки немає новин.",
+        searchPlaceholder: "Пошук за новинами..."
       },
       en: {
         pageTitle: "News — 99 SQUAD",
@@ -438,7 +491,8 @@
         newsHeading: "99 SQUAD News",
         newsSubtitle: "Latest releases, 99SQ Launcher updates, ChudoOS & Tokyo Incident devlogs, and studio announcements.",
         catAll: "All",
-        emptyNews: "No posts in this category yet."
+        emptyNews: "No posts in this category yet.",
+        searchPlaceholder: "Search news..."
       },
       pl: {
         pageTitle: "Aktualności — 99 SQUAD",
@@ -446,7 +500,8 @@
         newsHeading: "Aktualności 99 SQUAD",
         newsSubtitle: "Najnowsze wydania, aktualizacje 99SQ Launcher oraz wieści o ChudoOS i Tokyo Incident.",
         catAll: "Wszystkie",
-        emptyNews: "Brak wpisów w tej kategorii."
+        emptyNews: "Brak wpisów w tej kategorii.",
+        searchPlaceholder: "Szukaj aktualności..."
       },
       de: {
         pageTitle: "Neuigkeiten — 99 SQUAD",
@@ -454,7 +509,8 @@
         newsHeading: "99 SQUAD Neuigkeiten",
         newsSubtitle: "Aktuelle Releases, Updates für den 99SQ Launcher sowie News zu ChudoOS und Tokyo Incident.",
         catAll: "Alle",
-        emptyNews: "Noch keine Beiträge in dieser Kategorie."
+        emptyNews: "Noch keine Beiträge in dieser Kategorie.",
+        searchPlaceholder: "News durchsuchen..."
       },
       ja: {
         pageTitle: "ニュース — 99 SQUAD",
@@ -462,27 +518,42 @@
         newsHeading: "99 SQUAD ニュース",
         newsSubtitle: "最新リリース、99SQ Launcherの更新情報、ChudoOS・Tokyo Incidentの開発ニュース。",
         catAll: "すべて",
-        emptyNews: "このカテゴリーにはまだ投稿がありません。"
+        emptyNews: "このカテゴリーにはまだ投稿がありません。",
+        searchPlaceholder: "ニュースを検索..."
       }
     };
   </script>
   <script src="shared.js"></script>
   <script>
     let currentFilter = "all";
+    let searchQuery = "";
+    const searchInput = document.getElementById("newsSearchInput");
 
     function renderNewsFeed() {
       const grid = document.getElementById("newsGrid");
       if (!grid) return;
       const lang = getSiteLang();
       const dict = getMergedDict(lang);
-      const allPosts = getNewsDatabase();
+      if (searchInput && dict.searchPlaceholder) {
+        searchInput.placeholder = dict.searchPlaceholder;
+      }
 
-      const items = currentFilter === "all"
-        ? allPosts
-        : allPosts.filter((post) => {
-            const cat = post.category === "site" ? "studio" : post.category;
-            return cat === currentFilter;
-          });
+      const allPosts = getNewsDatabase();
+      const q = searchQuery.trim().toLowerCase();
+
+      const items = allPosts.filter((post) => {
+        const cat = post.category === "site" ? "studio" : post.category;
+        if (currentFilter !== "all" && cat !== currentFilter) return false;
+        if (!q) return true;
+        const hay = [
+          tNewsField(post.title),
+          tNewsField(post.summary || post.text),
+          tNewsField(post.content),
+          post.author || "",
+          post.date || ""
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
 
       if (!items.length) {
         grid.innerHTML = `<div class="news-card featured"><p>${escHtml(dict.emptyNews)}</p></div>`;
@@ -495,7 +566,7 @@
         const highlights = post.highlights ? tNewsField(post.highlights) : null;
         const catLabel = dict[CAT_KEY_MAP[post.category]] || post.category || "";
         const isPlan = post.status === "planned";
-        const cardClass = post.featured && currentFilter === "all" ? "news-card featured" : "news-card";
+        const cardClass = post.featured && currentFilter === "all" && !q ? "news-card featured" : "news-card";
 
         const highlightsHTML = Array.isArray(highlights) && highlights.length
           ? `<ul class="news-highlights">${highlights.map((h) => `<li>${escHtml(h)}</li>`).join("")}</ul>`
@@ -562,7 +633,19 @@
         const isExternal = /^https?:\/\//i.test(b.url);
         const targetAttrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : 'data-close-modal="newsArticleModal"';
         return `<a href="${escHtml(b.url)}" ${targetAttrs} class="${cls}">${text}</a>`;
-      }).join("");
+      }).join("") + `<button type="button" class="btn btn-ghost" id="copyNewsLinkBtn">${escHtml(dict.copyLink)}</button>`;
+
+      const copyBtn = document.getElementById("copyNewsLinkBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          const shareUrl = `${window.location.origin}${window.location.pathname}#post-${item.id}`;
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            copyBtn.textContent = dict.copiedLink;
+            setTimeout(() => { copyBtn.textContent = dict.copyLink; }, 1600);
+          } catch (_) {}
+        });
+      }
 
       btnsWrap.querySelectorAll("[data-close-modal]").forEach((a) => {
         a.addEventListener("click", () => {
@@ -570,7 +653,24 @@
         });
       });
 
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", `#post-${item.id}`);
+      }
       document.getElementById("newsArticleModal").classList.add("open");
+    }
+
+    function openPostFromHash() {
+      const m = /^#post-(\d+)$/i.exec(window.location.hash || "");
+      if (!m) return;
+      const post = getNewsDatabase().find((n) => String(n.id) === m[1]);
+      if (post) openNewsArticleModal(post);
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value;
+        renderNewsFeed();
+      });
     }
 
     document.querySelectorAll("[data-filter]").forEach((btn) => {
@@ -583,6 +683,8 @@
 
     window.onSiteLanguageChange = () => renderNewsFeed();
     initSharedSite();
+    openPostFromHash();
+    window.addEventListener("hashchange", openPostFromHash);
   </script>
 </body>
 </html>

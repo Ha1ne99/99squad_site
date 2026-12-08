@@ -8,7 +8,10 @@
     },
     links: {
       tokyoIncident: "https://ha1ne99sq.itch.io/tokyo-incident",
+      tokyoPage: "tokyo-incident.html",
       chudoOs: "chudoos.html",
+      launcherPage: "launcher.html",
+      editorPage: "editor.html",
       launcher: "https://sites.google.com/view/99sq-www/скачать-лаунчер",
       telegram: "https://t.me/deveddevedsquad",
       discord: "https://discord.gg/wpga5X8v9",
@@ -54,7 +57,9 @@
       modalFormPendingTitle: "Google Форма скоро откроется",
       modalFormPendingDesc: "Ссылка на Google Форму для заявок и баг-репортов сейчас подключается. Пока вы можете написать нам напрямую в Telegram или Discord.",
       modalFormTelegram: "Написать в Telegram ↗",
-      modalFormDiscord: "Зайти в Discord ↗"
+      modalFormDiscord: "Зайти в Discord ↗",
+      copyLink: "Скопировать ссылку",
+      copiedLink: "✓ Скопировано"
     },
     ua: {
       code: "UA",
@@ -91,7 +96,9 @@
       modalFormPendingTitle: "Google Форма скоро відкриється",
       modalFormPendingDesc: "Посилання на Google Форму для заявок і баг-репортів зараз підключається. Поки ви можете написати нам у Telegram або Discord.",
       modalFormTelegram: "Написати в Telegram ↗",
-      modalFormDiscord: "Зайти в Discord ↗"
+      modalFormDiscord: "Зайти в Discord ↗",
+      copyLink: "Скопіювати посилання",
+      copiedLink: "✓ Скопійовано"
     },
     en: {
       code: "EN",
@@ -128,7 +135,9 @@
       modalFormPendingTitle: "Google Form Coming Soon",
       modalFormPendingDesc: "The Google Form link for applications and bug reports is being connected. Meanwhile, feel free to reach us via Telegram or Discord.",
       modalFormTelegram: "Message on Telegram ↗",
-      modalFormDiscord: "Join Discord ↗"
+      modalFormDiscord: "Join Discord ↗",
+      copyLink: "Copy link",
+      copiedLink: "✓ Copied"
     },
     pl: {
       code: "PL",
@@ -165,7 +174,9 @@
       modalFormPendingTitle: "Formularz Google wkrótce",
       modalFormPendingDesc: "Link do Formularza Google dla zgłoszeń i błędów jest w trakcie podpinania. Na razie napisz do nas na Telegramie lub Discordzie.",
       modalFormTelegram: "Napisz na Telegramie ↗",
-      modalFormDiscord: "Dołącz do Discorda ↗"
+      modalFormDiscord: "Dołącz do Discorda ↗",
+      copyLink: "Kopiuj link",
+      copiedLink: "✓ Skopiowano"
     },
     de: {
       code: "DE",
@@ -202,7 +213,9 @@
       modalFormPendingTitle: "Google-Formular folgt in Kürze",
       modalFormPendingDesc: "Der Link zum Google-Formular für Bewerbungen und Bug-Reports wird gerade verknüpft. Schreibe uns bis dahin gerne auf Telegram oder Discord.",
       modalFormTelegram: "Auf Telegram schreiben ↗",
-      modalFormDiscord: "Discord beitreten ↗"
+      modalFormDiscord: "Discord beitreten ↗",
+      copyLink: "Link kopieren",
+      copiedLink: "✓ Kopiert"
     },
     ja: {
       code: "JP",
@@ -239,7 +252,9 @@
       modalFormPendingTitle: "Googleフォーム準備中",
       modalFormPendingDesc: "応募・バグ報告用のGoogleフォームのリンクは現在準備中です。お急ぎの場合はTelegramまたはDiscordからご連絡ください。",
       modalFormTelegram: "Telegramで連絡 ↗",
-      modalFormDiscord: "Discordに参加 ↗"
+      modalFormDiscord: "Discordに参加 ↗",
+      copyLink: "リンクをコピー",
+      copiedLink: "✓ コピー済み"
     }
   };
 
@@ -706,6 +721,151 @@
         if (currentAtmo === "winter") renderAllGarlands();
         if (!prefersReducedMotion && currentAtmo !== "classic") initParticles();
       }, 150);
+    });
+
+    /* Кнопка «Наверх» */
+    const backTopBtn = document.createElement("button");
+    backTopBtn.type = "button";
+    backTopBtn.className = "back-to-top";
+    backTopBtn.setAttribute("aria-label", "Наверх");
+    backTopBtn.textContent = "↑";
+    document.body.appendChild(backTopBtn);
+
+    const toggleBackTop = () => {
+      backTopBtn.classList.toggle("visible", window.scrollY > 360);
+    };
+    window.addEventListener("scroll", toggleBackTop, { passive: true });
+    toggleBackTop();
+    backTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* Секретная мини-консоль 99SQ Terminal (5 кликов по логотипу 99SQ или клавиша ~) */
+    const termWrap = document.createElement("div");
+    termWrap.className = "sq-term-backdrop";
+    termWrap.id = "sqTerminal";
+    termWrap.innerHTML = `
+      <div class="sq-term" role="dialog" aria-label="99SQ Terminal">
+        <div class="sq-term-head">
+          <span>99SQ TERMINAL v2.0 • type "help"</span>
+          <button type="button" class="sq-term-close" id="sqTermClose">&times;</button>
+        </div>
+        <div class="sq-term-log" id="sqTermLog"></div>
+        <form class="sq-term-input-row" id="sqTermForm">
+          <span class="sq-term-prompt">99sq&gt;</span>
+          <input type="text" class="sq-term-input" id="sqTermInput" autocomplete="off" placeholder="help | projects | team | roadmap | theme sakura | open news" />
+        </form>
+      </div>
+    `;
+    document.body.appendChild(termWrap);
+
+    const termLog = document.getElementById("sqTermLog");
+    const termInput = document.getElementById("sqTermInput");
+    const termForm = document.getElementById("sqTermForm");
+    const termClose = document.getElementById("sqTermClose");
+
+    function appendTerm(html) {
+      const line = document.createElement("div");
+      line.innerHTML = html;
+      termLog.appendChild(line);
+      termLog.scrollTop = termLog.scrollHeight;
+    }
+
+    function openTerminal() {
+      if (!termLog.childElementCount) {
+        appendTerm('<span class="t-ok">Welcome to 99SQ Studio Terminal.</span>');
+        appendTerm('Available commands: <span class="t-cmd">help, projects, team, roadmap, theme &lt;winter|sakura|classic&gt;, open &lt;home|news|chudoos|launcher|tokyo|editor&gt;, clear, exit</span>');
+      }
+      termWrap.classList.add("open");
+      setTimeout(() => termInput.focus(), 40);
+    }
+
+    function closeTerminal() {
+      termWrap.classList.remove("open");
+    }
+
+    function runTermCommand(rawCmd) {
+      const cmd = rawCmd.trim();
+      if (!cmd) return;
+      appendTerm(`<span class="t-cmd">99sq&gt; ${escHtml(cmd)}</span>`);
+      const parts = cmd.toLowerCase().split(/\s+/);
+      const root = parts[0];
+      const arg = parts[1] || "";
+
+      if (root === "help") {
+        appendTerm("Commands:\n  help        - show this list\n  projects    - studio projects & status\n  team        - team roster\n  roadmap     - 2026-2028 milestones\n  theme       - switch theme (winter | sakura | classic)\n  open        - open page (home | news | chudoos | launcher | tokyo | editor)\n  clear       - clear terminal\n  exit        - close terminal");
+      } else if (root === "projects") {
+        appendTerm('• <span class="t-ok">99SQ Launcher</span> — Online (launcher.html)\n• <span class="t-ok">ChudoOS</span> — 90% Ready (chudoos.html)\n• <span class="t-warn">Tokyo Incident</span> — In Development (tokyo-incident.html)\n• Squadovka — Temporarily Closed (security/privacy)');
+      } else if (root === "team") {
+        appendTerm('• <span class="t-ok">Ha1ne</span> — Developer & Tech Administrator\n• Recruitment open via Google Form!');
+      } else if (root === "roadmap") {
+        appendTerm('01 [Winter 2026-2027] ChudoOS to perfection\n02 [Summer 2027]      Squadovka relaunch\n03 [Winter 2027-2028] Tokyo Incident full release');
+      } else if (root === "theme") {
+        if (["winter", "sakura", "classic"].includes(arg)) {
+          applyAtmosphere(arg);
+          appendTerm(`<span class="t-ok">Atmosphere switched to: ${arg}</span>`);
+        } else {
+          appendTerm('<span class="t-warn">Usage: theme winter | sakura | classic</span>');
+        }
+      } else if (root === "open") {
+        const routes = {
+          home: "index.html",
+          news: "news.html",
+          chudoos: "chudoos.html",
+          launcher: "launcher.html",
+          tokyo: "tokyo-incident.html",
+          editor: "editor.html"
+        };
+        if (routes[arg]) {
+          window.location.href = routes[arg];
+        } else {
+          appendTerm('<span class="t-warn">Unknown target. Try: home, news, chudoos, launcher, tokyo, editor</span>');
+        }
+      } else if (root === "clear") {
+        termLog.innerHTML = "";
+      } else if (root === "exit" || root === "quit") {
+        closeTerminal();
+      } else {
+        appendTerm(`<span class="t-warn">Unknown command "${escHtml(cmd)}". Type "help".</span>`);
+      }
+    }
+
+    termForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runTermCommand(termInput.value);
+      termInput.value = "";
+    });
+    termClose.addEventListener("click", closeTerminal);
+    termWrap.addEventListener("click", (e) => {
+      if (e.target === termWrap) closeTerminal();
+    });
+
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    document.querySelectorAll(".logo-badge").forEach((badge) => {
+      badge.addEventListener("click", (e) => {
+        logoTapCount += 1;
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
+        if (logoTapCount >= 5) {
+          e.preventDefault();
+          logoTapCount = 0;
+          openTerminal();
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      if (e.key === "Escape" && termWrap.classList.contains("open")) {
+        closeTerminal();
+        return;
+      }
+      if ((e.key === "`" || e.key === "~" || e.key === "ё" || e.key === "Ё") && !["input", "textarea", "select"].includes(tag)) {
+        e.preventDefault();
+        if (termWrap.classList.contains("open")) closeTerminal();
+        else openTerminal();
+      }
     });
   }
 

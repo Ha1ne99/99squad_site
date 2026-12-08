@@ -146,7 +146,7 @@
 
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
       gap: 24px;
     }
 
@@ -259,10 +259,54 @@
       color: #fca5a5;
     }
 
+    /* Живой статус проектов */
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: -24px auto 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .status-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-dot.online { background: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.7); }
+    .status-dot.dev { background: var(--ice); box-shadow: 0 0 10px var(--btn-shadow); }
+    .status-dot.paused { background: #f87171; box-shadow: 0 0 10px rgba(248, 113, 113, 0.55); }
+
+    .status-pill strong { font-weight: 600; }
+    .status-pill span.st-text { color: var(--muted); }
+
     /* Команда */
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 440px));
+      grid-template-columns: repeat(2, minmax(0, 480px));
       justify-content: center;
       gap: 24px;
     }
@@ -271,7 +315,62 @@
       padding: 30px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 18px;
+    }
+
+    .team-card.team-join {
+      border-style: dashed;
+      border-color: var(--border-hover);
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.06), var(--surface));
+    }
+
+    .team-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .team-tag-chip {
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Блок комьюнити (YouTube + Discord) */
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .community-card {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .community-card h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .community-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .community-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .team-head {
@@ -712,7 +811,7 @@
     @media (max-width: 1024px) {
       .hero-card { grid-template-columns: 1fr; padding: 48px 28px; }
       .hero-art { height: 240px; }
-      .home-news-grid { grid-template-columns: 1fr; }
+      .home-news-grid, .team-grid, .community-grid { grid-template-columns: 1fr; }
       .roadmap-timeline {
         grid-template-columns: 1fr;
         grid-template-rows: auto;
@@ -774,8 +873,12 @@
       .hero-buttons .btn { width: 100%; padding: 13px 20px; font-size: 14px; }
       .hero-art { height: 195px; border-radius: 18px; }
 
-      .groups-grid, .projects-grid { grid-template-columns: 1fr; gap: 16px; }
-      .card-body, .project-item, .team-card, .roadmap-card, .home-news-card { padding: 20px; }
+      .groups-grid, .projects-grid, .team-grid, .community-grid { grid-template-columns: 1fr; gap: 16px; }
+      .status-strip { margin: 0 auto 8px; justify-content: flex-start; }
+      .status-pill { width: 100%; justify-content: flex-start; padding: 10px 14px; }
+      .card-body, .project-item, .team-card, .roadmap-card, .home-news-card, .community-card { padding: 20px; }
+      .community-actions { flex-direction: column; }
+      .community-actions .btn { width: 100%; }
       .card-body h3, .project-item h3, .roadmap-card h3 { font-size: 1.06rem; }
       .team-head { gap: 14px; }
       .team-avatar { width: 52px; height: 52px; border-radius: 15px; font-size: 1.1rem; }
@@ -937,6 +1040,30 @@
       </div>
     </section>
 
+    <!-- Живой статус проектов -->
+    <div class="status-strip reveal" aria-label="Статус проектов">
+      <a href="launcher.html" class="status-pill">
+        <span class="status-dot online"></span>
+        <strong>99SQ Launcher</strong>
+        <span class="st-text" data-i18n="stLauncher">Доступен</span>
+      </a>
+      <a href="chudoos.html" class="status-pill">
+        <span class="status-dot dev"></span>
+        <strong>ChudoOS</strong>
+        <span class="st-text" data-i18n="stChudo">90% • Зимний билд</span>
+      </a>
+      <a href="tokyo-incident.html" class="status-pill">
+        <span class="status-dot dev"></span>
+        <strong>Tokyo Incident</strong>
+        <span class="st-text" data-i18n="stTokyo">В разработке</span>
+      </a>
+      <a href="#projects" class="status-pill">
+        <span class="status-dot paused"></span>
+        <strong>Squadovka</strong>
+        <span class="st-text" data-i18n="stSquadovka">Закрыто до лета 2027</span>
+      </a>
+    </div>
+
     <!-- Разделение на две группы -->
     <section id="groups">
       <div class="section-header reveal">
@@ -1018,6 +1145,17 @@
             <span class="arrow-circle">→</span>
           </a>
 
+          <!-- Локальная страница в репозитории (launcher.html) -->
+          <a href="launcher.html" data-link="launcherPage" class="card project-item project-local reveal">
+            <div>
+              <span class="card-badge" data-i18n="proj04Badge">Проект 03 • Windows</span>
+              <h3>99SQ Launcher</h3>
+              <p data-i18n="proj04Desc">Официальный клиент для скачивания и запуска игр и программ 99 SQUAD с чейнджлогом и SHA-256.</p>
+              <span class="project-meta-hint" data-i18n="projLocalHint">Открыть страницу проекта →</span>
+            </div>
+            <span class="arrow-circle">→</span>
+          </a>
+
           <!-- Временно закрытый проект -->
           <article class="card project-item project-closed reveal">
             <div>
@@ -1046,19 +1184,51 @@
 
       <div class="team-grid">
         <article class="card team-card reveal">
-          <div class="team-head">
-            <div class="team-avatar">H</div>
-            <div>
-              <h3>Ha1ne</h3>
-              <span class="card-badge" style="margin-bottom: 0;" data-i18n="teamHaineRole">Разработчик и тех. администратор</span>
+          <div>
+            <div class="team-head" style="margin-bottom: 16px;">
+              <div class="team-avatar">H</div>
+              <div>
+                <h3>Ha1ne</h3>
+                <span class="card-badge" style="margin-bottom: 0;" data-i18n="teamHaineRole">Разработчик и тех. администратор</span>
+              </div>
+            </div>
+            <p class="team-bio" style="margin-bottom: 16px;" data-i18n="teamHaineBio">
+              Основатель и основной разработчик проектов студии: развитие сайта, ChudoOS, 99SQ Launcher и Tokyo Incident, а также техническое администрирование.
+            </p>
+            <div class="team-tags">
+              <span class="team-tag-chip">Web</span>
+              <span class="team-tag-chip">Android</span>
+              <span class="team-tag-chip">GameDev</span>
+              <span class="team-tag-chip">UI/UX</span>
+              <span class="team-tag-chip">SysAdmin</span>
             </div>
           </div>
-          <p class="team-bio" data-i18n="teamHaineBio">
-            Основатель и основной разработчик проектов студии: развитие сайта, ChudoOS, 99SQ Launcher и Tokyo Incident, а также техническое администрирование.
-          </p>
           <div class="team-links">
             <a href="#" data-link="youtube" class="btn btn-ghost">YouTube ↗</a>
-            <a href="#" data-link="tokyoIncident" class="btn btn-ghost">itch.io ↗</a>
+            <a href="tokyo-incident.html" class="btn btn-ghost" data-i18n="teamTokyoBtn">Tokyo Incident →</a>
+          </div>
+        </article>
+
+        <article class="card team-card team-join reveal">
+          <div>
+            <div class="team-head" style="margin-bottom: 16px;">
+              <div class="team-avatar">+</div>
+              <div>
+                <h3 data-i18n="teamJoinTitle">Ищем участников</h3>
+                <span class="card-badge badge-progress" style="margin-bottom: 0;" data-i18n="teamJoinBadge">Набор открыт</span>
+              </div>
+            </div>
+            <p class="team-bio" style="margin-bottom: 16px;" data-i18n="teamJoinBio">
+              Если вы пишете код, делаете игры, рисуете интерфейсы или хотите помогать с тестированием билдов — подавайте заявку в 99 SQUAD.
+            </p>
+            <div class="team-tags">
+              <span class="team-tag-chip" data-i18n="roleProg">Программисты</span>
+              <span class="team-tag-chip" data-i18n="roleGame">Геймдевы</span>
+              <span class="team-tag-chip" data-i18n="roleTest">Тестировщики</span>
+            </div>
+          </div>
+          <div class="team-links">
+            <a href="#" data-link="googleForm" class="btn btn-primary has-snow" data-i18n="teamJoinBtn">Подать заявку ↗</a>
           </div>
         </article>
       </div>
@@ -1248,6 +1418,40 @@
       </div>
     </section>
 
+    <!-- Комьюнити: YouTube и Discord -->
+    <section id="community" style="padding-top: 24px;">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="commTag">Сообщество</span>
+        <h2 data-i18n="commTitle">Видео и живое общение</h2>
+      </div>
+
+      <div class="community-grid">
+        <article class="card community-card reveal">
+          <div>
+            <span class="card-badge" data-i18n="commYtBadge">YouTube • @Ha1ne99</span>
+            <h3 data-i18n="commYtTitle">Канал разработчика</h3>
+            <p data-i18n="commYtDesc">Девлоги, демонстрации проектов, геймплейные тизеры Tokyo Incident и разборы новых сборок на YouTube-канале Ha1ne.</p>
+          </div>
+          <div class="community-actions">
+            <a href="#" data-link="youtube" class="btn btn-primary has-snow" data-i18n="commYtBtn">Смотреть на YouTube ↗</a>
+            <a href="tokyo-incident.html" class="btn btn-ghost" data-i18n="commTiBtn">Страница Tokyo Incident →</a>
+          </div>
+        </article>
+
+        <article class="card community-card reveal">
+          <div>
+            <span class="card-badge badge-progress" data-i18n="commDcBadge">Discord & Telegram</span>
+            <h3 data-i18n="commDcTitle">Сервер и чат 99 SQUAD</h3>
+            <p data-i18n="commDcDesc">Общение с участниками, ранние тестовые билды, обсуждение идей и быстрая связь с командой разработки.</p>
+          </div>
+          <div class="community-actions">
+            <a href="#" data-link="discord" class="btn btn-primary has-snow" data-i18n="commDcBtn">Зайти в Discord ↗</a>
+            <a href="#" data-link="telegram" class="btn btn-ghost has-snow snow-alt">Telegram ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- Обратная связь / Заявки через Google Формы -->
     <section id="feedback" style="padding-top: 24px;">
       <div class="feedback-card reveal">
@@ -1411,7 +1615,22 @@
         feedbackBadge: "Google Forms",
         feedbackTitle: "Нашли баг или хотите в команду?",
         feedbackDesc: "Отправьте заявку на вступление, предложите идею для проекта или сообщите об ошибке через нашу Google Форму.",
-        feedbackBtn: "Заполнить форму ↗"
+        feedbackBtn: "Заполнить форму ↗",
+        stLauncher: "Доступен", stChudo: "90% • Зимний билд", stTokyo: "В разработке", stSquadovka: "Закрыто до лета 2027",
+        proj04Badge: "Проект 03 • Windows",
+        proj04Desc: "Официальный клиент для скачивания и запуска игр и программ 99 SQUAD с чейнджлогом и SHA-256.",
+        teamTokyoBtn: "Tokyo Incident →",
+        teamJoinTitle: "Ищем участников", teamJoinBadge: "Набор открыт",
+        teamJoinBio: "Если вы пишете код, делаете игры, рисуете интерфейсы или хотите помогать с тестированием билдов — подавайте заявку в 99 SQUAD.",
+        roleProg: "Программисты", roleGame: "Геймдевы", roleTest: "Тестировщики",
+        teamJoinBtn: "Подать заявку ↗",
+        commTag: "Сообщество", commTitle: "Видео и живое общение",
+        commYtBadge: "YouTube • @Ha1ne99", commYtTitle: "Канал разработчика",
+        commYtDesc: "Девлоги, демонстрации проектов, геймплейные тизеры Tokyo Incident и разборы новых сборок на YouTube-канале Ha1ne.",
+        commYtBtn: "Смотреть на YouTube ↗", commTiBtn: "Страница Tokyo Incident →",
+        commDcBadge: "Discord & Telegram", commDcTitle: "Сервер и чат 99 SQUAD",
+        commDcDesc: "Общение с участниками, ранние тестовые билды, обсуждение идей и быстрая связь с командой разработки.",
+        commDcBtn: "Зайти в Discord ↗"
       },
       ua: {
         pageTitle: "99 SQUAD — 99SQ Studio",
@@ -1462,7 +1681,22 @@
         feedbackBadge: "Google Forms",
         feedbackTitle: "Знайшли баг або хочете в команду?",
         feedbackDesc: "Надішліть заявку на вступ, запропонуйте ідею для проєкту або повідомте про помилку через нашу Google Форму.",
-        feedbackBtn: "Заповнити форму ↗"
+        feedbackBtn: "Заповнити форму ↗",
+        stLauncher: "Доступний", stChudo: "90% • Зимовий білд", stTokyo: "У розробці", stSquadovka: "Закрито до літа 2027",
+        proj04Badge: "Проєкт 03 • Windows",
+        proj04Desc: "Офіційний клієнт для завантаження та запуску ігор і програм 99 SQUAD із чейнджлогом та SHA-256.",
+        teamTokyoBtn: "Tokyo Incident →",
+        teamJoinTitle: "Шукаємо учасників", teamJoinBadge: "Набір відкрито",
+        teamJoinBio: "Якщо ви пишете код, робите ігри, малюєте інтерфейси або хочете допомагати з тестуванням білдів — подавайте заявку в 99 SQUAD.",
+        roleProg: "Програмісти", roleGame: "Геймдеви", roleTest: "Тестувальники",
+        teamJoinBtn: "Подати заявку ↗",
+        commTag: "Спільнота", commTitle: "Відео та живе спілкування",
+        commYtBadge: "YouTube • @Ha1ne99", commYtTitle: "Канал розробника",
+        commYtDesc: "Девлоги, демонстрації проєктів, геймплейні тизери Tokyo Incident та розбори нових збірок на YouTube-каналі Ha1ne.",
+        commYtBtn: "Дивитись на YouTube ↗", commTiBtn: "Сторінка Tokyo Incident →",
+        commDcBadge: "Discord & Telegram", commDcTitle: "Сервер і чат 99 SQUAD",
+        commDcDesc: "Спілкування з учасниками, ранні тестові білди, обговорення ідей та швидкий зв'язок із командою розробки.",
+        commDcBtn: "Зайти в Discord ↗"
       },
       en: {
         pageTitle: "99 SQUAD — 99SQ Studio",
@@ -1513,7 +1747,22 @@
         feedbackBadge: "Google Forms",
         feedbackTitle: "Found a bug or want to join?",
         feedbackDesc: "Submit a team application, share a project idea, or report a bug via our Google Form.",
-        feedbackBtn: "Open Form ↗"
+        feedbackBtn: "Open Form ↗",
+        stLauncher: "Online", stChudo: "90% • Winter Build", stTokyo: "In Development", stSquadovka: "Closed until Summer 2027",
+        proj04Badge: "Project 03 • Windows",
+        proj04Desc: "Official Windows client for downloading 99 SQUAD games & tools with changelog and SHA-256 info.",
+        teamTokyoBtn: "Tokyo Incident →",
+        teamJoinTitle: "Open Positions", teamJoinBadge: "Recruiting",
+        teamJoinBio: "If you code, make games, design UI, or want to help test builds—apply to join 99 SQUAD.",
+        roleProg: "Programmers", roleGame: "Game Devs", roleTest: "Testers",
+        teamJoinBtn: "Apply Now ↗",
+        commTag: "Community", commTitle: "Videos & Live Chat",
+        commYtBadge: "YouTube • @Ha1ne99", commYtTitle: "Developer Channel",
+        commYtDesc: "Devlogs, project showcases, Tokyo Incident teasers, and build breakdowns on Ha1ne's YouTube channel.",
+        commYtBtn: "Watch on YouTube ↗", commTiBtn: "Tokyo Incident Page →",
+        commDcBadge: "Discord & Telegram", commDcTitle: "99 SQUAD Server & Chat",
+        commDcDesc: "Hang out with members, test early builds, pitch ideas, and reach the dev team directly.",
+        commDcBtn: "Join Discord ↗"
       },
       pl: {
         pageTitle: "99 SQUAD — 99SQ Studio",
@@ -1564,7 +1813,22 @@
         feedbackBadge: "Google Forms",
         feedbackTitle: "Znalazłeś błąd lub chcesz dołączyć?",
         feedbackDesc: "Wyślij zgłoszenie do zespołu, pomysł lub raport błędu przez nasz Formularz Google.",
-        feedbackBtn: "Wypełnij formularz ↗"
+        feedbackBtn: "Wypełnij formularz ↗",
+        stLauncher: "Dostępny", stChudo: "90% • Wersja zimowa", stTokyo: "W trakcie prac", stSquadovka: "Zamknięta do lata 2027",
+        proj04Badge: "Projekt 03 • Windows",
+        proj04Desc: "Oficjalny klient dla Windows do gier i narzędzi 99 SQUAD z historią zmian i SHA-256.",
+        teamTokyoBtn: "Tokyo Incident →",
+        teamJoinTitle: "Szukamy twórców", teamJoinBadge: "Rekrutacja otwarta",
+        teamJoinBio: "Piszesz kod, tworzysz gry, projektujesz UI lub chcesz testować nowe wersje? Zgłoś się do 99 SQUAD.",
+        roleProg: "Programiści", roleGame: "Twórcy gier", roleTest: "Testerzy",
+        teamJoinBtn: "Wyślij zgłoszenie ↗",
+        commTag: "Społeczność", commTitle: "Wideo i czat na żywo",
+        commYtBadge: "YouTube • @Ha1ne99", commYtTitle: "Kanał twórcy",
+        commYtDesc: "Devlogi, pokazy projektów i zapowiedzi Tokyo Incident na kanale YouTube Ha1ne.",
+        commYtBtn: "Oglądaj na YouTube ↗", commTiBtn: "Strona Tokyo Incident →",
+        commDcBadge: "Discord & Telegram", commDcTitle: "Serwer i czat 99 SQUAD",
+        commDcDesc: "Rozmowy ze społecznością, wczesne testy i szybki kontakt z zespołem.",
+        commDcBtn: "Dołącz do Discorda ↗"
       },
       de: {
         pageTitle: "99 SQUAD — 99SQ Studio",
@@ -1615,7 +1879,22 @@
         feedbackBadge: "Google Forms",
         feedbackTitle: "Bug gefunden oder mitmachen?",
         feedbackDesc: "Sende eine Team-Bewerbung, Projektidee oder Fehlerbericht über unser Google-Formular.",
-        feedbackBtn: "Formular öffnen ↗"
+        feedbackBtn: "Formular öffnen ↗",
+        stLauncher: "Online", stChudo: "90% • Winter-Build", stTokyo: "In Entwicklung", stSquadovka: "Bis Sommer 2027 pausiert",
+        proj04Badge: "Projekt 03 • Windows",
+        proj04Desc: "Offizieller Windows-Client für 99 SQUAD Spiele & Tools mit Changelog und SHA-256 Prüfung.",
+        teamTokyoBtn: "Tokyo Incident →",
+        teamJoinTitle: "Mitglieder gesucht", teamJoinBadge: "Bewerbung offen",
+        teamJoinBio: "Du programmierst, entwickelst Spiele, designst UI oder testest gern Builds? Bewirb dich bei 99 SQUAD.",
+        roleProg: "Programmierer", roleGame: "Game-Devs", roleTest: "Tester",
+        teamJoinBtn: "Jetzt bewerben ↗",
+        commTag: "Community", commTitle: "Videos & Live-Austausch",
+        commYtBadge: "YouTube • @Ha1ne99", commYtTitle: "Entwickler-Kanal",
+        commYtDesc: "Devlogs, Projekt-Demos und Tokyo Incident Teaser auf Ha1nes YouTube-Kanal.",
+        commYtBtn: "Auf YouTube ansehen ↗", commTiBtn: "Tokyo Incident Seite →",
+        commDcBadge: "Discord & Telegram", commDcTitle: "99 SQUAD Server & Chat",
+        commDcDesc: "Austausch mit der Community, frühe Test-Builds und direkter Draht zum Team.",
+        commDcBtn: "Discord beitreten ↗"
       },
       ja: {
         pageTitle: "99 SQUAD — 99SQ Studio",
@@ -1666,7 +1945,22 @@
         feedbackBadge: "Google Forms",
         feedbackTitle: "バグ報告やチーム参加のご相談",
         feedbackDesc: "チームへの参加応募、アイデアの提案、不具合の報告はGoogleフォームから送信できます。",
-        feedbackBtn: "フォームを開く ↗"
+        feedbackBtn: "フォームを開く ↗",
+        stLauncher: "稼働中", stChudo: "90% • 冬ビルド", stTokyo: "開発中", stSquadovka: "2027年夏まで休止",
+        proj04Badge: "プロジェクト 03 • Windows",
+        proj04Desc: "更新履歴やSHA-256確認を備えた99 SQUAD公式Windowsクライアント。",
+        teamTokyoBtn: "Tokyo Incident →",
+        teamJoinTitle: "メンバー募集中", teamJoinBadge: "参加受付中",
+        teamJoinBio: "プログラミング、ゲーム制作、UIデザイン、テストプレイに興味がある方はぜひご応募ください。",
+        roleProg: "開発者", roleGame: "ゲーム制作", roleTest: "テスター",
+        teamJoinBtn: "応募フォームへ ↗",
+        commTag: "コミュニティ", commTitle: "動画とライブ交流",
+        commYtBadge: "YouTube • @Ha1ne99", commYtTitle: "開発者チャンネル",
+        commYtDesc: "Ha1neのYouTubeチャンネルで開発ログやTokyo Incidentの紹介映像を公開中。",
+        commYtBtn: "YouTubeで見る ↗", commTiBtn: "Tokyo Incident ページ →",
+        commDcBadge: "Discord & Telegram", commDcTitle: "99 SQUAD サーバー＆チャット",
+        commDcDesc: "コミュニティでの交流、テストビルドの先行公開、開発チームへの直接連絡はこちら。",
+        commDcBtn: "Discordに参加 ↗"
       }
     };
   </script>
@@ -1741,7 +2035,20 @@
         const isExternal = /^https?:\/\//i.test(b.url);
         const targetAttrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : 'data-close-modal="homeArticleModal"';
         return `<a href="${escHtml(b.url)}" ${targetAttrs} class="${cls}">${text}</a>`;
-      }).join("");
+      }).join("") + `<button type="button" class="btn btn-ghost" id="copyHomeNewsLinkBtn">${escHtml(dict.copyLink)}</button>`;
+
+      const copyBtn = document.getElementById("copyHomeNewsLinkBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          const base = window.location.href.split("#")[0].replace(/[^/]*$/, "");
+          const shareUrl = `${base}news.html#post-${item.id}`;
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            copyBtn.textContent = dict.copiedLink;
+            setTimeout(() => { copyBtn.textContent = dict.copyLink; }, 1600);
+          } catch (_) {}
+        });
+      }
 
       btnsWrap.querySelectorAll("[data-close-modal]").forEach((a) => {
         a.addEventListener("click", () => {

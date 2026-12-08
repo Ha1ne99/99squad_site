@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>99SQ Launcher — 99 SQUAD</title>
+  <meta name="description" content="Официальный 99SQ Launcher для Windows: список проектов, системные требования, чейнджлог и проверка SHA-256." />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="darkreader-lock" />
+  <meta name="theme-color" content="#060911" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2303060c' stroke='%237dd3fc' stroke-width='3'/%3E%3Ctext x='32' y='30' text-anchor='middle' fill='%23f0f9ff' font-family='sans-serif' font-weight='800' font-size='18'%3E99%3C/text%3E%3Ctext x='32' y='48' text-anchor='middle' fill='%237dd3fc' font-family='sans-serif' font-weight='800' font-size='18'%3ESQ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .launcher-hero { padding: 152px 0 36px; }
+    .launcher-hero-card {
+      position: relative;
+      padding: 52px 48px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, var(--surface), rgba(8, 10, 18, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 500;
+      margin-bottom: 20px; transition: color var(--transition);
+    }
+    .back-link:hover { color: var(--ice); }
+    .launcher-hero-card h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      font-weight: 800; line-height: 1.08; margin-bottom: 14px;
+      background: var(--title-grad); background-clip: text;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .launcher-lead { color: var(--muted); font-size: 1.04rem; max-width: 660px; margin-bottom: 26px; }
+    .launcher-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      padding-bottom: 32px;
+    }
+    .info-card { padding: 30px; }
+    .info-card h2 {
+      font-family: 'Unbounded', sans-serif; font-size: 1.15rem; margin-bottom: 14px;
+    }
+    .clean-list { list-style: none; display: grid; gap: 10px; color: var(--muted); font-size: 0.94rem; }
+    .clean-list li::before { content: '• '; color: var(--ice); font-weight: 700; }
+
+    .hash-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 14px 16px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      margin: 14px 0 12px;
+    }
+    .hash-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px; color: var(--ice); word-break: break-all;
+    }
+
+    .changelog-list { display: grid; gap: 14px; }
+    .changelog-item {
+      padding: 18px 20px; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+    }
+    .changelog-head {
+      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 6px; font-size: 13px;
+    }
+    .changelog-ver { font-family: 'Unbounded', sans-serif; color: var(--ice); font-weight: 700; }
+    .changelog-date { color: var(--muted); }
+    .changelog-item p { color: var(--muted); font-size: 0.92rem; }
+
+    @media (max-width: 900px) {
+      .launcher-grid { grid-template-columns: 1fr; }
+      .launcher-hero-card { padding: 34px 24px; }
+    }
+    @media (max-width: 720px) {
+      .launcher-hero { padding: 108px 0 24px; }
+      .launcher-hero-card { padding: 26px 20px; border-radius: 24px; }
+      .launcher-actions { flex-direction: column; }
+      .launcher-actions .btn { width: 100%; }
+      .info-card { padding: 22px 20px; }
+    }
+  </style>
+</head>
+<body data-atmosphere="winter">
+  <div class="bg-ambient"></div>
+  <div class="bg-grid"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div class="garland-top" id="topGarland" aria-hidden="true"></div>
+
+  <header class="navbar-wrap">
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <span class="logo-badge">
+          <svg class="santa-hat hat-nav" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
+          <span>99</span><span>SQ</span>
+        </span>
+        <span>99SQ COMPANY</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="navHome">Главная</a></li>
+        <li><a href="news.html" data-i18n="navNews">Новости</a></li>
+        <li><a href="index.html#projects" class="active" data-i18n="navProjects">Проекты</a></li>
+        <li><a href="index.html#team" data-i18n="navTeam">Команда</a></li>
+        <li><a href="index.html#roadmap" data-i18n="navRoadmap">Дорожная карта</a></li>
+        <li><a href="index.html#faq" data-i18n="navFaq">FAQ</a></li>
+        <li><a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="dropdown-switcher" id="atmoSwitcher">
+          <button class="icon-pill-btn" id="atmoToggle" aria-label="Сменить атмосферу">
+            <span id="currentAtmoIcon">❄️</span>
+            <span class="atmo-text-label" id="currentAtmoLabel" data-i18n="atmoWinter">Зима</span>
+            <span style="font-size: 10px; opacity: 0.7;">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-option" data-set-atmo="winter"><span data-i18n="atmoWinter">Зима</span><span class="opt-code">❄️</span></button>
+            <button class="dropdown-option" data-set-atmo="sakura"><span data-i18n="atmoSakura">Сакура</span><span class="opt-code">🌸</span></button>
+            <button class="dropdown-option" data-set-atmo="classic"><span data-i18n="atmoClassic">Классика</span><span class="opt-code">🌙</span></button>
+          </div>
+        </div>
+
+        <div class="dropdown-switcher" id="langSwitcher">
+          <button class="icon-pill-btn" id="langToggle" aria-label="Выбрать язык">
+            <span id="currentLangLabel">RU</span>
+            <span style="font-size: 10px; opacity: 0.7;">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-option" data-set-lang="ua"><span>Українська</span><span class="opt-code">UA</span></button>
+            <button class="dropdown-option" data-set-lang="ru"><span>Русский</span><span class="opt-code">RU</span></button>
+            <button class="dropdown-option" data-set-lang="en"><span>English</span><span class="opt-code">EN</span></button>
+            <button class="dropdown-option" data-set-lang="pl"><span>Polski</span><span class="opt-code">PL</span></button>
+            <button class="dropdown-option" data-set-lang="de"><span>Deutsch</span><span class="opt-code">DE</span></button>
+            <button class="dropdown-option" data-set-lang="ja"><span>日本語</span><span class="opt-code">JP</span></button>
+          </div>
+        </div>
+
+        <a href="#" data-link="launcher" class="btn btn-primary has-snow" data-i18n="btnLauncher">Скачать лаунчер</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" data-i18n="mobHome">Главная страница</a>
+    <a href="news.html" data-i18n="navNews">Новости</a>
+    <a href="index.html#projects" class="active" data-i18n="navProjects">Проекты</a>
+    <a href="index.html#team" data-i18n="navTeam">Команда</a>
+    <a href="index.html#roadmap" data-i18n="navRoadmap">Дорожная карта</a>
+    <a href="index.html#faq" data-i18n="navFaq">FAQ</a>
+    <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
+    <a href="#" data-link="launcher" class="btn btn-primary has-snow" style="margin-top: 8px;" data-i18n="btnLauncher">Скачать лаунчер</a>
+    <div class="mobile-controls-grid">
+      <button data-set-atmo="winter">❄️ <span data-i18n="atmoWinter">Зима</span></button>
+      <button data-set-atmo="sakura">🌸 <span data-i18n="atmoSakura">Сакура</span></button>
+      <button data-set-atmo="classic">🌙 <span data-i18n="atmoClassic">Классика</span></button>
+    </div>
+    <div class="mobile-controls-grid">
+      <button data-set-lang="ua">UA</button>
+      <button data-set-lang="ru">RU</button>
+      <button data-set-lang="en">EN</button>
+      <button data-set-lang="pl">PL</button>
+      <button data-set-lang="de">DE</button>
+      <button data-set-lang="ja">JP</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="launcher-hero">
+      <div class="launcher-hero-card">
+        <a href="index.html#projects" class="back-link" data-i18n="backProjects">← Назад к проектам</a>
+        <div><span class="card-badge badge-progress" data-i18n="lBadge">Windows Client • Активен</span></div>
+        <h1>99SQ Launcher</h1>
+        <p class="launcher-lead" data-i18n="lLead">
+          Единый клиент для Windows, объединяющий игры, утилиты и актуальные обновления от 99 SQUAD в одном окне без ручного поиска ссылок.
+        </p>
+        <div class="launcher-actions">
+          <a href="#" data-link="launcher" class="btn btn-primary has-snow" data-i18n="modalLauncherBtn">Скачать для Windows (.exe)</a>
+          <a href="tokyo-incident.html" class="btn btn-ghost" data-i18n="lBtnTokyo">Страница Tokyo Incident →</a>
+          <a href="#" data-link="googleForm" class="btn btn-ghost" data-i18n="lBtnBug">Сообщить о баге</a>
+        </div>
+        <svg class="snowman-deco snowman-header" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-blue"/></svg>
+      </div>
+    </section>
+
+    <section style="padding-top: 8px;">
+      <div class="launcher-grid">
+        <article class="card info-card">
+          <span class="card-badge" data-i18n="lInsideBadge">Внутри клиента</span>
+          <h2 data-i18n="lInsideTitle">Что доступно в лаунчере</h2>
+          <ul class="clean-list">
+            <li data-i18n="lInside1">Tokyo Incident — быстрый доступ к актуальным билдам и обновлениям</li>
+            <li data-i18n="lInside2">Фирменные утилиты и программы от разработчиков 99 SQUAD</li>
+            <li data-i18n="lInside3">Прямая загрузка релизов с обновлённым интерфейсом и плавными анимациями</li>
+            <li data-i18n="lInside4">Быстрый переход к новостям и сообществам студии</li>
+          </ul>
+        </article>
+
+        <article class="card info-card">
+          <span class="card-badge" data-i18n="lReqBadge">Система</span>
+          <h2 data-i18n="lReqTitle">Системные требования</h2>
+          <ul class="clean-list">
+            <li data-i18n="lReq1">ОС: Windows 10 / Windows 11 (64-bit)</li>
+            <li data-i18n="lReq2">ОЗУ: от 2 ГБ свободной памяти</li>
+            <li data-i18n="lReq3">Сеть: подключение к интернету для загрузки обновлений</li>
+            <li data-i18n="lReq4">SmartScreen: при первом запуске нажмите «Подробнее» → «Выполнить в любом случае»</li>
+          </ul>
+        </article>
+
+        <article class="card info-card">
+          <span class="card-badge" data-i18n="lHashBadge">Безопасность</span>
+          <h2 data-i18n="lHashTitle">Проверка SHA-256</h2>
+          <p style="color: var(--muted); font-size: 0.92rem;" data-i18n="lHashDesc">
+            Сюда можно сверить контрольную сумму актуального .exe-установщика перед запуском (в PowerShell: Get-FileHash 99SQLauncher.exe -Algorithm SHA256).
+          </p>
+          <div class="hash-box">
+            <span class="hash-code" id="launcherHashValue">Ожидает публикации SHA-256 текущего релиза</span>
+            <button type="button" class="btn btn-ghost" id="copyHashBtn" data-i18n="lCopyHash">Копировать</button>
+          </div>
+          <p style="color: var(--muted); font-size: 0.84rem;" data-i18n="lHashHint">
+            Создатели лаунчера и технических решений: Ha1ne & R3take.
+          </p>
+        </article>
+
+        <article class="card info-card">
+          <span class="card-badge" data-i18n="lLogBadge">Changelog</span>
+          <h2 data-i18n="lLogTitle">История обновлений</h2>
+          <div class="changelog-list">
+            <div class="changelog-item">
+              <div class="changelog-head">
+                <span class="changelog-ver" data-i18n="lLog1Ver">Обновление UI</span>
+                <span class="changelog-date">30.11.2026</span>
+              </div>
+              <p data-i18n="lLog1Text">Полная пересборка интерфейса с плавными анимациями и прямым скачиванием .exe без лишних шагов.</p>
+            </div>
+            <div class="changelog-item">
+              <div class="changelog-head">
+                <span class="changelog-ver" data-i18n="lLog2Ver">Базовый релиз</span>
+                <span class="changelog-date">2026</span>
+              </div>
+              <p data-i18n="lLog2Text">Запуск единого клиента для игр и программ сообщества 99 SQUAD.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="logo-badge large">
+        <svg class="santa-hat hat-footer" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
+        <span>99</span><span>SQ</span>
+      </div>
+      <div class="footer-meta">
+        <span>99SQUAD STUDIO</span>
+        <span>2026 YEAR</span>
+        <span class="holiday-badge has-snow snow-alt" data-i18n="footerHoliday">❄️ С наступающим 2027!</span>
+      </div>
+      <div class="footer-credits">
+        <div><span class="dev-handle">Ha1ne</span> — <span data-i18n="creditHaineRole">Создатель сайта, разработчик и тех. администратор</span></div>
+        <div><span class="dev-handle">R3take</span> — <span data-i18n="creditR3takeRole">Создатель некоторых приложений и других технических работ</span></div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="navHome">Главная</a>
+        <a href="news.html" data-i18n="navNews">Новости</a>
+        <a href="index.html#projects" data-i18n="navProjects">Проекты</a>
+        <a href="chudoos.html">ChudoOS</a>
+        <a href="tokyo-incident.html">Tokyo Incident</a>
+        <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
+      </div>
+      <svg class="snowman-deco snowman-footer" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-red"/></svg>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="socialsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="modalSocialsTitle">Соцсети 99 SQUAD</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <p data-i18n="modalSocialsDesc">Подписывайтесь, чтобы следить за разработкой проектов и обновлениями студии.</p>
+      <div class="social-list">
+        <a href="#" data-link="telegram" class="btn btn-ghost has-snow">Telegram</a>
+        <a href="#" data-link="discord" class="btn btn-ghost has-snow snow-alt">Discord</a>
+        <a href="#" data-link="youtube" class="btn btn-ghost has-snow">YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="formPendingModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="modalFormPendingTitle">Google Форма скоро откроется</h3>
+        <button class="modal-close" data-close>&times;</button>
+      </div>
+      <p data-i18n="modalFormPendingDesc">Ссылка на Google Форму для заявок и баг-репортов сейчас подключается. Пока вы можете написать нам напрямую в Telegram или Discord.</p>
+      <div class="social-list">
+        <a href="#" data-link="telegram" class="btn btn-primary has-snow" data-i18n="modalFormTelegram">Написать в Telegram ↗</a>
+        <a href="#" data-link="discord" class="btn btn-ghost has-snow" data-i18n="modalFormDiscord">Зайти в Discord ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Когда появится актуальный SHA-256 .exe-файла, вставьте его сюда:
+    const LAUNCHER_SHA256 = "";
+
+    window.PAGE_TRANSLATIONS = {
+      ru: {
+        pageTitle: "99SQ Launcher — 99 SQUAD", backProjects: "← Назад к проектам",
+        lBadge: "Windows Client • Активен",
+        lLead: "Единый клиент для Windows, объединяющий игры, утилиты и актуальные обновления от 99 SQUAD в одном окне без ручного поиска ссылок.",
+        lBtnTokyo: "Страница Tokyo Incident →", lBtnBug: "Сообщить о баге",
+        lInsideBadge: "Внутри клиента", lInsideTitle: "Что доступно в лаунчере",
+        lInside1: "Tokyo Incident — быстрый доступ к актуальным билдам и обновлениям",
+        lInside2: "Фирменные утилиты и программы от разработчиков 99 SQUAD",
+        lInside3: "Прямая загрузка релизов с обновлённым интерфейсом и плавными анимациями",
+        lInside4: "Быстрый переход к новостям и сообществам студии",
+        lReqBadge: "Система", lReqTitle: "Системные требования",
+        lReq1: "ОС: Windows 10 / Windows 11 (64-bit)", lReq2: "ОЗУ: от 2 ГБ свободной памяти",
+        lReq3: "Сеть: подключение к интернету для загрузки обновлений",
+        lReq4: "SmartScreen: при первом запуске нажмите «Подробнее» → «Выполнить в любом случае»",
+        lHashBadge: "Безопасность", lHashTitle: "Проверка SHA-256",
+        lHashDesc: "Сюда можно сверить контрольную сумму актуального .exe-установщика перед запуском (в PowerShell: Get-FileHash 99SQLauncher.exe -Algorithm SHA256).",
+        lCopyHash: "Копировать", lCopied: "✓ Скопировано",
+        lHashPending: "Хеш SHA-256 будет добавлен с ближайшим билдом",
+        lHashHint: "Создатели лаунчера и технических решений: Ha1ne & R3take.",
+        lLogBadge: "Changelog", lLogTitle: "История обновлений",
+        lLog1Ver: "Обновление UI", lLog1Text: "Полная пересборка интерфейса с плавными анимациями и прямым скачиванием .exe без лишних шагов.",
+        lLog2Ver: "Базовый релиз", lLog2Text: "Запуск единого клиента для игр и программ сообщества 99 SQUAD."
+      },
+      ua: {
+        pageTitle: "99SQ Launcher — 99 SQUAD", backProjects: "← Назад до проєктів",
+        lBadge: "Windows Client • Активний",
+        lLead: "Єдиний клієнт для Windows, що об'єднує ігри, утиліти та актуальні оновлення від 99 SQUAD в одному вікні.",
+        lBtnTokyo: "Сторінка Tokyo Incident →", lBtnBug: "Повідомити про баг",
+        lInsideBadge: "Усередині клієнта", lInsideTitle: "Що доступно в лаунчері",
+        lInside1: "Tokyo Incident — швидкий доступ до актуальних білдів і оновлень",
+        lInside2: "Фірмові утиліти та програми від розробників 99 SQUAD",
+        lInside3: "Пряме завантаження релізів з оновленим інтерфейсом",
+        lInside4: "Швидкий перехід до новин і спільнот студії",
+        lReqBadge: "Система", lReqTitle: "Системні вимоги",
+        lReq1: "ОС: Windows 10 / Windows 11 (64-bit)", lReq2: "ОЗП: від 2 ГБ вільної пам'яті",
+        lReq3: "Мережа: інтернет для завантаження оновлень",
+        lReq4: "SmartScreen: при першому запуску натисніть «Докладніше» → «Виконати в будь-якому разі»",
+        lHashBadge: "Безпека", lHashTitle: "Перевірка SHA-256",
+        lHashDesc: "Тут можна звірити контрольну суму .exe перед запуском (PowerShell: Get-FileHash 99SQLauncher.exe -Algorithm SHA256).",
+        lCopyHash: "Копіювати", lCopied: "✓ Скопійовано",
+        lHashPending: "Хеш SHA-256 буде додано з найближчим білдом",
+        lHashHint: "Творці лаунчера та технічних рішень: Ha1ne & R3take.",
+        lLogBadge: "Changelog", lLogTitle: "Історія оновлень",
+        lLog1Ver: "Оновлення UI", lLog1Text: "Повна перезбірка інтерфейсу з плавними анімаціями та прямим завантаженням .exe.",
+        lLog2Ver: "Базовий реліз", lLog2Text: "Запуск єдиного клієнта для ігор і програм спільноти 99 SQUAD."
+      },
+      en: {
+        pageTitle: "99SQ Launcher — 99 SQUAD", backProjects: "← Back to Projects",
+        lBadge: "Windows Client • Online",
+        lLead: "All-in-one Windows client combining 99 SQUAD games, utilities, and updates in a single window.",
+        lBtnTokyo: "Tokyo Incident Page →", lBtnBug: "Report a Bug",
+        lInsideBadge: "Inside Client", lInsideTitle: "What's Included",
+        lInside1: "Tokyo Incident — instant access to the latest builds and patches",
+        lInside2: "Custom utilities and software from 99 SQUAD developers",
+        lInside3: "Direct .exe downloads with a smooth rebuilt interface",
+        lInside4: "Quick links to studio news and community channels",
+        lReqBadge: "System", lReqTitle: "System Requirements",
+        lReq1: "OS: Windows 10 / Windows 11 (64-bit)", lReq2: "RAM: 2 GB+ available memory",
+        lReq3: "Network: internet connection for updates",
+        lReq4: "SmartScreen: click 'More info' → 'Run anyway' on first launch",
+        lHashBadge: "Security", lHashTitle: "SHA-256 Verification",
+        lHashDesc: "Verify the installer checksum before running (PowerShell: Get-FileHash 99SQLauncher.exe -Algorithm SHA256).",
+        lCopyHash: "Copy", lCopied: "✓ Copied",
+        lHashPending: "SHA-256 checksum will be published with the next build",
+        lHashHint: "Launcher & technical architecture by Ha1ne & R3take.",
+        lLogBadge: "Changelog", lLogTitle: "Release History",
+        lLog1Ver: "UI Rebuild", lLog1Text: "Rebuilt interface with smooth animations and direct .exe download without extra confirmation screens.",
+        lLog2Ver: "Initial Release", lLog2Text: "Unified desktop launcher for 99 SQUAD games and tools."
+      },
+      pl: {
+        pageTitle: "99SQ Launcher — 99 SQUAD", backProjects: "← Powrót do projektów",
+        lBadge: "Windows Client • Aktywny",
+        lLead: "Jeden klient dla Windows łączący gry, narzędzia i aktualizacje od 99 SQUAD.",
+        lBtnTokyo: "Strona Tokyo Incident →", lBtnBug: "Zgłoś błąd",
+        lInsideBadge: "Zawartość", lInsideTitle: "Co znajdziesz w launcherze",
+        lInside1: "Tokyo Incident — szybki dostęp do aktualnych wersji",
+        lInside2: "Autorskie programy i narzędzia zespołu 99 SQUAD",
+        lInside3: "Bezpośrednie pobieranie .exe z nowym interfejsem",
+        lInside4: "Szybki dostęp do nowości i społeczności",
+        lReqBadge: "Wymagania", lReqTitle: "Wymagania systemowe",
+        lReq1: "System: Windows 10 / 11 (64-bit)", lReq2: "RAM: min. 2 GB",
+        lReq3: "Sieć: połączenie internetowe",
+        lReq4: "SmartScreen: kliknij «Więcej informacji» → «Uruchom mimo to»",
+        lHashBadge: "Bezpieczeństwo", lHashTitle: "Suma kontrolna SHA-256",
+        lHashDesc: "Sprawdź sumę kontrolną pliku przed uruchomieniem (Get-FileHash 99SQLauncher.exe -Algorithm SHA256).",
+        lCopyHash: "Kopiuj", lCopied: "✓ Skopiowano",
+        lHashPending: "Suma SHA-256 pojawi się przy kolejnym wydaniu",
+        lHashHint: "Twórcy launchera: Ha1ne & R3take.",
+        lLogBadge: "Changelog", lLogTitle: "Historia zmian",
+        lLog1Ver: "Nowe UI", lLog1Text: "Przebudowany interfejs z płynnymi animacjami i bezpośrednim pobieraniem .exe.",
+        lLog2Ver: "Pierwsze wydanie", lLog2Text: "Start jednego klienta dla projektów 99 SQUAD."
+      },
+      de: {
+        pageTitle: "99SQ Launcher — 99 SQUAD", backProjects: "← Zurück zu Projekten",
+        lBadge: "Windows Client • Online",
+        lLead: "Zentraler Windows-Client für alle Spiele, Tools und Updates von 99 SQUAD.",
+        lBtnTokyo: "Tokyo Incident Seite →", lBtnBug: "Bug melden",
+        lInsideBadge: "Inhalt", lInsideTitle: "Im Launcher enthalten",
+        lInside1: "Tokyo Incident — schneller Zugriff auf aktuelle Builds",
+        lInside2: "Eigene Programme und Utilities von 99 SQUAD",
+        lInside3: "Direkter .exe-Download mit moderner Oberfläche",
+        lInside4: "Direktlinks zu News und Community",
+        lReqBadge: "System", lReqTitle: "Systemanforderungen",
+        lReq1: "OS: Windows 10 / 11 (64-bit)", lReq2: "RAM: ab 2 GB",
+        lReq3: "Netzwerk: Internetverbindung für Updates",
+        lReq4: "SmartScreen: «Weitere Informationen» → «Trotzdem ausführen»",
+        lHashBadge: "Sicherheit", lHashTitle: "SHA-256 Prüfung",
+        lHashDesc: "Prüfsumme vor dem Start kontrollieren (Get-FileHash 99SQLauncher.exe -Algorithm SHA256).",
+        lCopyHash: "Kopieren", lCopied: "✓ Kopiert",
+        lHashPending: "SHA-256 wird mit dem nächsten Build veröffentlicht",
+        lHashHint: "Entwicklung & Technik: Ha1ne & R3take.",
+        lLogBadge: "Changelog", lLogTitle: "Update-Verlauf",
+        lLog1Ver: "UI-Neubau", lLog1Text: "Neugestaltete Oberfläche mit flüssigen Animationen und direktem .exe-Download.",
+        lLog2Ver: "Basis-Release", lLog2Text: "Erster Release des zentralen 99 SQUAD Clients."
+      },
+      ja: {
+        pageTitle: "99SQ Launcher — 99 SQUAD", backProjects: "← プロジェクト一覧へ",
+        lBadge: "Windows Client • 稼働中",
+        lLead: "99 SQUADのゲームやツール、アップデートを一括管理できるWindows向け統合クライアント。",
+        lBtnTokyo: "Tokyo Incident ページ →", lBtnBug: "バグを報告",
+        lInsideBadge: "収録内容", lInsideTitle: "ランチャーでできること",
+        lInside1: "Tokyo Incident — 最新ビルドへ素早くアクセス",
+        lInside2: "99 SQUAD開発のユーティリティ＆アプリ",
+        lInside3: "刷新されたUIと.exeの直接ダウンロード",
+        lInside4: "スタジオのニュース・SNSへのクイックアクセス",
+        lReqBadge: "動作環境", lReqTitle: "システム要件",
+        lReq1: "OS: Windows 10 / 11 (64-bit)", lReq2: "メモリ: 2GB以上",
+        lReq3: "ネットワーク: 更新用インターネット接続",
+        lReq4: "SmartScreen: 「詳細情報」→「実行」で起動できます",
+        lHashBadge: "セキュリティ", lHashTitle: "SHA-256 チェック",
+        lHashDesc: "実行前にインストーラーのハッシュ値を確認できます (Get-FileHash 99SQLauncher.exe -Algorithm SHA256)。",
+        lCopyHash: "コピー", lCopied: "✓ コピー済み",
+        lHashPending: "SHA-256ハッシュは次のビルド公開時に掲載予定",
+        lHashHint: "開発・技術担当: Ha1ne & R3take",
+        lLogBadge: "Changelog", lLogTitle: "更新履歴",
+        lLog1Ver: "UI刷新", lLog1Text: "滑らかなアニメーションを備えた新UIと直接.exeダウンロードに対応。",
+        lLog2Ver: "初期リリース", lLog2Text: "99 SQUAD作品向けの統合ランチャーを公開。"
+      }
+    };
+  </script>
+  <script src="shared.js"></script>
+  <script>
+    const hashEl = document.getElementById("launcherHashValue");
+    const copyBtn = document.getElementById("copyHashBtn");
+
+    function updateHashDisplay() {
+      const dict = getMergedDict(getSiteLang());
+      if (LAUNCHER_SHA256) {
+        hashEl.textContent = LAUNCHER_SHA256;
+        copyBtn.disabled = false;
+      } else {
+        hashEl.textContent = dict.lHashPending;
+        copyBtn.disabled = true;
+      }
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      if (!LAUNCHER_SHA256) return;
+      try {
+        await navigator.clipboard.writeText(LAUNCHER_SHA256);
+        const dict = getMergedDict(getSiteLang());
+        copyBtn.textContent = dict.lCopied;
+        setTimeout(() => { copyBtn.textContent = dict.lCopyHash; }, 1600);
+      } catch (_) {}
+    });
+
+    window.onSiteLanguageChange = updateHashDisplay;
+    initSharedSite();
+  </script>
+</body>
+</html>

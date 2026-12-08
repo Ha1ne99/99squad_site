@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Редактор новостей — 99 SQUAD</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="darkreader-lock" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2303060c' stroke='%237dd3fc' stroke-width='3'/%3E%3Ctext x='32' y='30' text-anchor='middle' fill='%23f0f9ff' font-family='sans-serif' font-weight='800' font-size='18'%3E99%3C/text%3E%3Ctext x='32' y='48' text-anchor='middle' fill='%237dd3fc' font-family='sans-serif' font-weight='800' font-size='18'%3ESQ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .editor-hero { padding: 140px 0 64px; }
+    .editor-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }
+    .panel {
+      padding: 28px; border-radius: 26px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .panel h1 { font-family: 'Unbounded', sans-serif; font-size: 1.55rem; margin-bottom: 8px; }
+    .panel h2 { font-family: 'Unbounded', sans-serif; font-size: 1.1rem; margin-bottom: 14px; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ice); letter-spacing: 0.04em; text-transform: uppercase; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 14px; border-radius: 14px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04);
+      color: var(--text); font-family: inherit; font-size: 13.5px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ice); }
+    .field textarea { min-height: 92px; resize: vertical; }
+    .checks { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 18px; font-size: 13.5px; color: var(--muted); }
+    .checks label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+
+    .lang-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .lang-tab {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04); color: var(--muted); font-weight: 600;
+      font-size: 12.5px; cursor: pointer; font-family: inherit;
+    }
+    .lang-tab.active { background: var(--btn-grad); color: #06101f; border-color: transparent; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    pre.code-out {
+      margin-top: 16px; padding: 14px; border-radius: 16px;
+      background: #04070e; border: 1px solid var(--border);
+      color: #bae6fd; font-size: 12px; line-height: 1.5; max-height: 300px;
+      overflow: auto; white-space: pre-wrap; word-break: break-word;
+    }
+    .status-msg { margin-top: 10px; font-size: 13px; color: #6ee7b7; min-height: 20px; }
+
+    @media (max-width: 960px) { .editor-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .editor-hero { padding: 104px 0 40px; }
+      .panel { padding: 20px; border-radius: 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .btn-row .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body data-atmosphere="winter">
+  <div class="bg-ambient"></div>
+  <div class="bg-grid"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div class="garland-top" id="topGarland" aria-hidden="true"></div>
+
+  <header class="navbar-wrap">
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <span class="logo-badge">
+          <svg class="santa-hat hat-nav" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
+          <span>99</span><span>SQ</span>
+        </span>
+        <span>99SQ EDITOR</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="news.html">Новости</a></li>
+        <li><a href="chudoos.html">ChudoOS</a></li>
+        <li><a href="launcher.html">Launcher</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="menu-toggle" id="menuToggle" aria-label="Меню">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html">Главная</a>
+    <a href="news.html">Новости</a>
+    <a href="chudoos.html">ChudoOS</a>
+    <a href="launcher.html">Launcher</a>
+  </div>
+
+  <main class="container editor-hero">
+    <div class="editor-layout">
+      <section class="panel">
+        <h1>Редактор новостей 99 SQUAD</h1>
+        <p class="sub">Заполни поля, включи предпросмотр на сайте или скопируй готовый объект в <code>news-db.js</code>.</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>ID поста</label>
+            <input type="number" id="edId" />
+          </div>
+          <div class="field">
+            <label>Дата</label>
+            <input type="text" id="edDate" />
+          </div>
+          <div class="field">
+            <label>Автор</label>
+            <input type="text" id="edAuthor" value="Ha1ne" />
+          </div>
+          <div class="field">
+            <label>Категория</label>
+            <select id="edCategory">
+              <option value="studio">Студия (studio)</option>
+              <option value="launcher">Лаунчер (launcher)</option>
+              <option value="games">Игры (games)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>Статус</label>
+            <select id="edStatus">
+              <option value="published">Опубликовано (published)</option>
+              <option value="planned">Запланировано (planned)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Кнопка (текст / ссылка)</label>
+            <input type="text" id="edBtnLabel" placeholder="Открыть →" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Ссылка кнопки (например: chudoos.html или https://...)</label>
+          <input type="text" id="edBtnUrl" placeholder="index.html#projects" />
+        </div>
+
+        <div class="checks">
+          <label><input type="checkbox" id="edFeatured" checked /> Закрепить крупной карточкой (featured)</label>
+          <label><input type="checkbox" id="edShowHome" checked /> Показывать на главной (showOnHome)</label>
+        </div>
+
+        <div class="lang-tabs" id="langTabs">
+          <button type="button" class="lang-tab active" data-ed-lang="ru">RU</button>
+          <button type="button" class="lang-tab" data-ed-lang="ua">UA</button>
+          <button type="button" class="lang-tab" data-ed-lang="en">EN</button>
+          <button type="button" class="lang-tab" data-ed-lang="pl">PL</button>
+          <button type="button" class="lang-tab" data-ed-lang="de">DE</button>
+          <button type="button" class="lang-tab" data-ed-lang="ja">JP</button>
+        </div>
+
+        <div class="field">
+          <label>Заголовок (<span class="edLangCode">RU</span>)</label>
+          <input type="text" id="edTitle" placeholder="Например: Вышло крупное обновление..." />
+        </div>
+        <div class="field">
+          <label>Краткое описание (<span class="edLangCode">RU</span>)</label>
+          <textarea id="edSummary" placeholder="Короткий анонс для карточки..."></textarea>
+        </div>
+        <div class="field">
+          <label>Полный текст (<span class="edLangCode">RU</span>)</label>
+          <textarea id="edContent" style="min-height: 120px;" placeholder="Подробности обновления..."></textarea>
+        </div>
+        <div class="field">
+          <label>Ключевые пункты (по одному в строке, опционально)</label>
+          <textarea id="edHighlights" placeholder="Пункт 1&#10;Пункт 2"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnSavePreview">Применить предпросмотр</button>
+          <button type="button" class="btn btn-ghost" id="btnCopyJs">Скопировать JS для news-db.js</button>
+          <button type="button" class="btn btn-ghost" id="btnResetPreview">Сбросить предпросмотр</button>
+        </div>
+        <div class="status-msg" id="edStatusMsg"></div>
+      </section>
+
+      <aside class="panel">
+        <h2>Живой предпросмотр и код</h2>
+        <div class="card" style="padding: 22px; margin-bottom: 16px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:var(--muted);">
+            <span class="card-badge" style="margin:0;" id="prevCat">Студия</span>
+            <span id="prevDate">08.12.2026</span>
+          </div>
+          <h3 id="prevTitle" style="font-family:'Unbounded',sans-serif; font-size:1.05rem; margin-bottom:8px;">Заголовок новости</h3>
+          <p id="prevSummary" style="color:var(--muted); font-size:0.9rem;">Краткий текст карточки появится здесь.</p>
+        </div>
+        <div class="btn-row">
+          <a href="news.html" class="btn btn-ghost">Открыть news.html →</a>
+          <a href="index.html#latest-news" class="btn btn-ghost">Открыть главную →</a>
+        </div>
+        <pre class="code-out" id="jsOutput"></pre>
+      </aside>
+    </div>
+  </main>
+
+  <script src="news-db.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    initSharedSite();
+
+    const db = Array.isArray(window.NEWS_DB) ? window.NEWS_DB : [];
+    const maxId = db.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0);
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+
+    document.getElementById("edId").value = maxId + 1;
+    document.getElementById("edDate").value = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`;
+
+    let edLang = "ru";
+    const draftData = {
+      title: { ru: "", ua: "", en: "", pl: "", de: "", ja: "" },
+      summary: { ru: "", ua: "", en: "", pl: "", de: "", ja: "" },
+      content: { ru: "", ua: "", en: "", pl: "", de: "", ja: "" },
+      highlights: { ru: "", ua: "", en: "", pl: "", de: "", ja: "" }
+    };
+
+    const elTitle = document.getElementById("edTitle");
+    const elSummary = document.getElementById("edSummary");
+    const elContent = document.getElementById("edContent");
+    const elHighlights = document.getElementById("edHighlights");
+    const statusMsg = document.getElementById("edStatusMsg");
+
+    function saveCurrentLangFields() {
+      draftData.title[edLang] = elTitle.value;
+      draftData.summary[edLang] = elSummary.value;
+      draftData.content[edLang] = elContent.value;
+      draftData.highlights[edLang] = elHighlights.value;
+    }
+
+    function loadCurrentLangFields() {
+      elTitle.value = draftData.title[edLang] || "";
+      elSummary.value = draftData.summary[edLang] || "";
+      elContent.value = draftData.content[edLang] || "";
+      elHighlights.value = draftData.highlights[edLang] || "";
+      document.querySelectorAll(".edLangCode").forEach((s) => { s.textContent = edLang.toUpperCase(); });
+    }
+
+    function cleanLocaleObj(map, isArray) {
+      const out = {};
+      Object.keys(map).forEach((k) => {
+        const val = (map[k] || "").trim();
+        if (!val) return;
+        out[k] = isArray ? val.split(/\r?\n/).map((s) => s.trim()).filter(Boolean) : val;
+      });
+      if (!Object.keys(out).length) return isArray ? undefined : { ru: "" };
+      return out;
+    }
+
+    function buildPostObject() {
+      saveCurrentLangFields();
+      const post = {
+        id: Number(document.getElementById("edId").value) || (maxId + 1),
+        featured: document.getElementById("edFeatured").checked,
+        showOnHome: document.getElementById("edShowHome").checked,
+        status: document.getElementById("edStatus").value,
+        category: document.getElementById("edCategory").value,
+        date: document.getElementById("edDate").value.trim(),
+        author: document.getElementById("edAuthor").value.trim() || "Ha1ne",
+        title: cleanLocaleObj(draftData.title, false),
+        summary: cleanLocaleObj(draftData.summary, false),
+        content: cleanLocaleObj(draftData.content, false)
+      };
+      const hl = cleanLocaleObj(draftData.highlights, true);
+      if (hl) post.highlights = hl;
+      const btnLabel = document.getElementById("edBtnLabel").value.trim();
+      const btnUrl = document.getElementById("edBtnUrl").value.trim();
+      if (btnLabel && btnUrl) {
+        post.buttons = [{ label: { ru: btnLabel, en: btnLabel }, url: btnUrl, style: "primary", disabled: false }];
+      }
+      return post;
+    }
+
+    function refreshPreview() {
+      const post = buildPostObject();
+      document.getElementById("prevTitle").textContent = post.title[edLang] || post.title.ru || "Заголовок новости";
+      document.getElementById("prevSummary").textContent = post.summary[edLang] || post.summary.ru || "Краткий текст карточки появится здесь.";
+      document.getElementById("prevDate").textContent = post.date;
+      document.getElementById("prevCat").textContent = post.category;
+      document.getElementById("jsOutput").textContent = JSON.stringify(post, null, 2) + ",";
+    }
+
+    document.querySelectorAll("[data-ed-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        saveCurrentLangFields();
+        edLang = btn.dataset.edLang;
+        document.querySelectorAll("[data-ed-lang]").forEach((b) => b.classList.toggle("active", b === btn));
+        loadCurrentLangFields();
+        refreshPreview();
+      });
+    });
+
+    document.querySelectorAll("input, select, textarea").forEach((inp) => {
+      inp.addEventListener("input", refreshPreview);
+      inp.addEventListener("change", refreshPreview);
+    });
+
+    document.getElementById("btnSavePreview").addEventListener("click", () => {
+      const post = buildPostObject();
+      localStorage.setItem("99sq_news_preview", JSON.stringify([post, ...db]));
+      statusMsg.textContent = "Предпросмотр сохранён в браузере! Открой главную или news.html.";
+    });
+
+    document.getElementById("btnResetPreview").addEventListener("click", () => {
+      localStorage.removeItem("99sq_news_preview");
+      statusMsg.textContent = "Предпросмотр сброшен — снова используется news-db.js.";
+    });
+
+    document.getElementById("btnCopyJs").addEventListener("click", async () => {
+      refreshPreview();
+      try {
+        await navigator.clipboard.writeText(document.getElementById("jsOutput").textContent);
+        statusMsg.textContent = "Готовый JS-объект скопирован! Вставь его в начало массива window.NEWS_DB в news-db.js.";
+      } catch (_) {}
+    });
+
+    refreshPreview();
+  </script>
+</body>
+</html>
