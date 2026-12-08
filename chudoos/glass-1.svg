@@ -1,35 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844">
   <defs>
     <linearGradient id="bgGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="50%" stop-color="#1e1b4b"/>
-      <stop offset="100%" stop-color="#0c4a6e"/>
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="50%" stop-color="#27272a"/>
+      <stop offset="100%" stop-color="#3f3f46"/>
     </linearGradient>
     <radialGradient id="orb1" cx="25%" cy="20%" r="45%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="orb2" cx="80%" cy="70%" r="50%">
-      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#d4d4d8" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#d4d4d8" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="390" height="844" rx="46" fill="url(#bgGlass)"/>
   <rect width="390" height="844" rx="46" fill="url(#orb1)"/>
   <rect width="390" height="844" rx="46" fill="url(#orb2)"/>
   <rect x="135" y="16" width="120" height="32" rx="16" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
-  <text x="34" y="42" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">21:00</text>
-  <rect x="24" y="72" width="164" height="164" rx="28" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
-  <text x="42" y="106" fill="#e0f2fe" font-family="sans-serif" font-size="12" font-weight="700">CHUDO OS</text>
+  <text x="34" y="42" fill="#f4f4f5" font-family="sans-serif" font-size="14" font-weight="700">21:00</text>
+  <rect x="24" y="72" width="164" height="164" rx="28" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
+  <text x="42" y="106" fill="#d4d4d8" font-family="sans-serif" font-size="12" font-weight="700">CHUDO OS</text>
   <text x="42" y="152" fill="#ffffff" font-family="sans-serif" font-size="38" font-weight="800">90%</text>
-  <text x="42" y="182" fill="#bae6fd" font-family="sans-serif" font-size="13" font-weight="600">Liquid Glass</text>
-  <rect x="42" y="200" width="128" height="8" rx="4" fill="rgba(255,255,255,0.2)"/>
+  <text x="42" y="182" fill="#e4e4e7" font-family="sans-serif" font-size="13" font-weight="600">Gray Glass</text>
+  <rect x="42" y="200" width="128" height="8" rx="4" fill="rgba(255,255,255,0.18)"/>
   <rect x="42" y="200" width="115" height="8" rx="4" fill="#ffffff"/>
-  <rect x="202" y="72" width="164" height="164" rx="28" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.32)" stroke-width="1.5"/>
-  <text x="222" y="108" fill="#e0f2fe" font-family="sans-serif" font-size="12" font-weight="700">GLASS UI</text>
+  <rect x="202" y="72" width="164" height="164" rx="28" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.32)" stroke-width="1.5"/>
+  <text x="222" y="108" fill="#d4d4d8" font-family="sans-serif" font-size="12" font-weight="700">GLASS UI</text>
   <text x="222" y="156" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="800">BLUR</text>
-  <text x="222" y="190" fill="#e2e8f0" font-family="sans-serif" font-size="13">Frosted Depth • 99SQ</text>
-  <g fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.38)" stroke-width="1.4">
+  <text x="222" y="190" fill="#e4e4e7" font-family="sans-serif" font-size="13">Frosted Gray • 99SQ</text>
+  <g fill="rgba(255,255,255,0.13)" stroke="rgba(255,255,255,0.34)" stroke-width="1.4">
     <rect x="28" y="264" width="72" height="72" rx="20"/>
     <rect x="115" y="264" width="72" height="72" rx="20"/>
     <rect x="202" y="264" width="72" height="72" rx="20"/>
@@ -40,22 +40,22 @@
     <rect x="289" y="362" width="72" height="72" rx="20"/>
   </g>
   <circle cx="64" cy="300" r="16" fill="rgba(255,255,255,0.85)"/>
-  <circle cx="151" cy="300" r="16" fill="rgba(125,211,252,0.9)"/>
-  <circle cx="238" cy="300" r="16" fill="rgba(196,181,253,0.9)"/>
-  <circle cx="325" cy="300" r="16" fill="rgba(249,168,212,0.9)"/>
-  <circle cx="64" cy="398" r="16" fill="rgba(110,231,183,0.9)"/>
-  <circle cx="151" cy="398" r="16" fill="rgba(253,230,138,0.9)"/>
-  <circle cx="238" cy="398" r="16" fill="rgba(147,197,253,0.9)"/>
-  <circle cx="325" cy="398" r="16" fill="rgba(255,255,255,0.9)"/>
-  <rect x="24" y="468" width="342" height="120" rx="28" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.36)" stroke-width="1.5"/>
+  <circle cx="151" cy="300" r="16" fill="rgba(228,228,231,0.75)"/>
+  <circle cx="238" cy="300" r="16" fill="rgba(212,212,216,0.7)"/>
+  <circle cx="325" cy="300" r="16" fill="rgba(244,244,245,0.85)"/>
+  <circle cx="64" cy="398" r="16" fill="rgba(212,212,216,0.7)"/>
+  <circle cx="151" cy="398" r="16" fill="rgba(244,244,245,0.8)"/>
+  <circle cx="238" cy="398" r="16" fill="rgba(228,228,231,0.75)"/>
+  <circle cx="325" cy="398" r="16" fill="rgba(255,255,255,0.85)"/>
+  <rect x="24" y="468" width="342" height="120" rx="28" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
   <text x="46" y="506" fill="#ffffff" font-family="sans-serif" font-size="17" font-weight="700">99SQ Launcher</text>
-  <text x="46" y="534" fill="#e2e8f0" font-family="sans-serif" font-size="13">iOS Home Screen • Glass Preset</text>
-  <rect x="46" y="550" width="122" height="22" rx="11" fill="rgba(255,255,255,0.2)"/>
-  <text x="64" y="565" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="700">LIQUID GLASS</text>
-  <rect x="24" y="728" width="342" height="86" rx="32" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-  <rect x="46" y="745" width="52" height="52" rx="16" fill="rgba(255,255,255,0.32)"/>
-  <rect x="122" y="745" width="52" height="52" rx="16" fill="rgba(125,211,252,0.45)"/>
-  <rect x="198" y="745" width="52" height="52" rx="16" fill="rgba(192,132,252,0.45)"/>
-  <rect x="274" y="745" width="52" height="52" rx="16" fill="rgba(255,255,255,0.32)"/>
-  <rect x="132" y="828" width="126" height="5" rx="2.5" fill="rgba(255,255,255,0.75)"/>
+  <text x="46" y="534" fill="#d4d4d8" font-family="sans-serif" font-size="13">iOS Home Screen • Gray Glass</text>
+  <rect x="46" y="550" width="114" height="22" rx="11" fill="rgba(255,255,255,0.18)"/>
+  <text x="64" y="565" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="700">GRAY GLASS</text>
+  <rect x="24" y="728" width="342" height="86" rx="32" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.38)" stroke-width="1.5"/>
+  <rect x="46" y="745" width="52" height="52" rx="16" fill="rgba(255,255,255,0.28)"/>
+  <rect x="122" y="745" width="52" height="52" rx="16" fill="rgba(228,228,231,0.32)"/>
+  <rect x="198" y="745" width="52" height="52" rx="16" fill="rgba(212,212,216,0.28)"/>
+  <rect x="274" y="745" width="52" height="52" rx="16" fill="rgba(255,255,255,0.28)"/>
+  <rect x="132" y="828" width="126" height="5" rx="2.5" fill="rgba(255,255,255,0.7)"/>
 </svg>

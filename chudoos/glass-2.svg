@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844">
   <defs>
     <linearGradient id="bgGlass2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0c4a6e"/>
-      <stop offset="50%" stop-color="#312e81"/>
-      <stop offset="100%" stop-color="#581c87"/>
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="50%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#3f3f46"/>
     </linearGradient>
   </defs>
   <rect width="390" height="844" rx="46" fill="url(#bgGlass2)"/>
   <rect x="135" y="16" width="120" height="32" rx="16" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
-  <text x="34" y="42" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">Control Center</text>
-  <rect x="24" y="78" width="164" height="164" rx="28" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.36)" stroke-width="1.5"/>
-  <circle cx="70" cy="126" r="24" fill="rgba(56,189,248,0.85)"/>
-  <circle cx="142" cy="126" r="24" fill="rgba(52,211,153,0.85)"/>
-  <circle cx="70" cy="194" r="24" fill="rgba(255,255,255,0.28)"/>
-  <circle cx="142" cy="194" r="24" fill="rgba(255,255,255,0.28)"/>
-  <rect x="202" y="78" width="164" height="164" rx="28" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.36)" stroke-width="1.5"/>
-  <text x="224" y="118" fill="#e0f2fe" font-family="sans-serif" font-size="12" font-weight="700">NOW PLAYING</text>
+  <text x="34" y="42" fill="#f4f4f5" font-family="sans-serif" font-size="14" font-weight="700">Control Center</text>
+  <rect x="24" y="78" width="164" height="164" rx="28" fill="rgba(255,255,255,0.13)" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
+  <circle cx="70" cy="126" r="24" fill="rgba(255,255,255,0.75)"/>
+  <circle cx="142" cy="126" r="24" fill="rgba(212,212,216,0.6)"/>
+  <circle cx="70" cy="194" r="24" fill="rgba(255,255,255,0.24)"/>
+  <circle cx="142" cy="194" r="24" fill="rgba(255,255,255,0.24)"/>
+  <rect x="202" y="78" width="164" height="164" rx="28" fill="rgba(255,255,255,0.13)" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
+  <text x="224" y="118" fill="#d4d4d8" font-family="sans-serif" font-size="12" font-weight="700">NOW PLAYING</text>
   <text x="224" y="152" fill="#ffffff" font-family="sans-serif" font-size="17" font-weight="700">Tokyo Night</text>
-  <text x="224" y="176" fill="#e2e8f0" font-family="sans-serif" font-size="13">99 SQUAD OST</text>
-  <rect x="224" y="198" width="120" height="6" rx="3" fill="rgba(255,255,255,0.25)"/>
+  <text x="224" y="176" fill="#d4d4d8" font-family="sans-serif" font-size="13">99 SQUAD OST</text>
+  <rect x="224" y="198" width="120" height="6" rx="3" fill="rgba(255,255,255,0.2)"/>
   <rect x="224" y="198" width="90" height="6" rx="3" fill="#ffffff"/>
-  <rect x="24" y="264" width="164" height="210" rx="28" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
-  <rect x="24" y="344" width="164" height="130" rx="24" fill="rgba(255,255,255,0.28)"/>
+  <rect x="24" y="264" width="164" height="210" rx="28" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.32)" stroke-width="1.5"/>
+  <rect x="24" y="344" width="164" height="130" rx="24" fill="rgba(255,255,255,0.24)"/>
   <text x="44" y="446" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="700">BRIGHTNESS 72%</text>
-  <rect x="202" y="264" width="164" height="210" rx="28" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
-  <rect x="202" y="304" width="164" height="170" rx="24" fill="rgba(255,255,255,0.32)"/>
+  <rect x="202" y="264" width="164" height="210" rx="28" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.32)" stroke-width="1.5"/>
+  <rect x="202" y="304" width="164" height="170" rx="24" fill="rgba(255,255,255,0.28)"/>
   <text x="222" y="446" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="700">VOLUME 85%</text>
-  <rect x="24" y="498" width="342" height="92" rx="26" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.36)" stroke-width="1.5"/>
-  <text x="48" y="542" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="700">Focus Mode • Glass</text>
-  <text x="48" y="566" fill="#e2e8f0" font-family="sans-serif" font-size="13">Translucent blur &amp; specular borders</text>
-  <rect x="132" y="828" width="126" height="5" rx="2.5" fill="rgba(255,255,255,0.75)"/>
+  <rect x="24" y="498" width="342" height="92" rx="26" fill="rgba(255,255,255,0.13)" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
+  <text x="48" y="542" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="700">Focus Mode • Gray Glass</text>
+  <text x="48" y="566" fill="#d4d4d8" font-family="sans-serif" font-size="13">Neutral frosted glass &amp; specular borders</text>
+  <rect x="132" y="828" width="126" height="5" rx="2.5" fill="rgba(255,255,255,0.7)"/>
 </svg>

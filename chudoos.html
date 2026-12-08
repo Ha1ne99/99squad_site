@@ -72,28 +72,27 @@
     html[data-chudo-theme="glass"],
     body[data-chudo-theme="glass"] {
       color-scheme: dark;
-      --bg: #0b1224;
+      --bg: #1b1d22;
       --bg-layer:
-        radial-gradient(55% 45% at 12% 14%, rgba(56, 189, 248, 0.52), transparent 65%),
-        radial-gradient(50% 45% at 88% 18%, rgba(168, 85, 247, 0.5), transparent 65%),
-        radial-gradient(55% 45% at 50% 62%, rgba(14, 165, 233, 0.35), transparent 65%),
-        radial-gradient(55% 45% at 78% 92%, rgba(236, 72, 153, 0.36), transparent 68%);
-      --surface: linear-gradient(145deg, rgba(255, 255, 255, 0.19) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.12) 100%);
-      --surface-2: linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
-      --nav-bg: rgba(255, 255, 255, 0.12);
-      --border: rgba(255, 255, 255, 0.34);
-      --border-strong: rgba(255, 255, 255, 0.65);
-      --text: #ffffff;
-      --muted: rgba(240, 249, 255, 0.86);
-      --accent: #e0f2fe;
-      --accent-soft: rgba(255, 255, 255, 0.16);
-      --btn-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(186, 230, 253, 0.26) 100%);
+        radial-gradient(55% 45% at 15% 12%, rgba(255, 255, 255, 0.14), transparent 65%),
+        radial-gradient(50% 45% at 85% 20%, rgba(212, 212, 216, 0.12), transparent 65%),
+        radial-gradient(55% 45% at 50% 75%, rgba(161, 161, 170, 0.1), transparent 68%);
+      --surface: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.11) 100%);
+      --surface-2: linear-gradient(145deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.07) 100%);
+      --nav-bg: rgba(120, 124, 134, 0.2);
+      --border: rgba(255, 255, 255, 0.28);
+      --border-strong: rgba(255, 255, 255, 0.56);
+      --text: #f4f4f5;
+      --muted: #d4d4d8;
+      --accent: #f4f4f5;
+      --accent-soft: rgba(255, 255, 255, 0.14);
+      --btn-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(212, 212, 216, 0.2) 100%);
       --btn-text: #ffffff;
       --shadow:
-        0 24px 60px rgba(3, 8, 26, 0.48),
-        inset 0 1px 1px rgba(255, 255, 255, 0.6),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.15);
-      --blur: blur(28px) saturate(190%) brightness(1.06);
+        0 24px 60px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+      --blur: blur(28px) saturate(110%) brightness(1.06);
       --orb-opacity: 1;
     }
 
@@ -138,19 +137,19 @@
     .glass-orb.one {
       width: 520px; height: 520px;
       top: -100px; left: -80px;
-      background: rgba(56, 189, 248, 0.58);
+      background: rgba(244, 244, 245, 0.22);
     }
 
     .glass-orb.two {
       width: 560px; height: 560px;
       top: 18%; right: -120px;
-      background: rgba(168, 85, 247, 0.54);
+      background: rgba(212, 212, 216, 0.18);
     }
 
     .glass-orb.three {
       width: 500px; height: 500px;
       bottom: -110px; left: 26%;
-      background: rgba(236, 72, 153, 0.42);
+      background: rgba(161, 161, 170, 0.18);
     }
 
     body[data-chudo-theme="glass"] .btn-primary {
@@ -185,7 +184,7 @@
     }
 
     body[data-chudo-theme="glass"] .lightbox-box {
-      background: rgba(18, 28, 56, 0.72);
+      background: rgba(42, 44, 52, 0.78);
     }
 
     .container {
@@ -528,7 +527,7 @@
 
     .theme-dot.light { background: #ffffff; }
     .theme-dot.dark { background: #050608; }
-    .theme-dot.glass { background: linear-gradient(135deg, #38bdf8, #c084fc); }
+    .theme-dot.glass { background: linear-gradient(135deg, #e4e4e7, #52525b); }
 
     .progress-row {
       display: flex;
@@ -1297,7 +1296,7 @@
 
       const themeColorMeta = document.querySelector('meta[name="theme-color"]');
       if (themeColorMeta) {
-        themeColorMeta.content = currentTheme === "light" ? "#ffffff" : (currentTheme === "dark" ? "#050608" : "#0b1224");
+        themeColorMeta.content = currentTheme === "light" ? "#ffffff" : (currentTheme === "dark" ? "#050608" : "#1b1d22");
       }
 
       document.querySelectorAll("[data-set-chudo-theme]").forEach((btn) => {
