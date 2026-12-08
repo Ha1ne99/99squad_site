@@ -4,459 +4,1329 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChudoOS — 99 SQUAD</title>
-  <meta name="description" content="ChudoOS — лаунчер интерфейса и функций iOS для Android от 99 SQUAD. Готовность 90%, доработка до идеала этой зимой." />
+  <meta name="description" content="ChudoOS — лаунчер интерфейса и функций iOS для Android от 99 SQUAD. Светлая, тёмная и стеклянная темы со скриншотами." />
   <meta name="robots" content="index, follow" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="darkreader-lock" />
-  <meta name="theme-color" content="#060911" />
+  <meta name="theme-color" content="#050608" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2303060c' stroke='%237dd3fc' stroke-width='3'/%3E%3Ctext x='32' y='30' text-anchor='middle' fill='%23f0f9ff' font-family='sans-serif' font-weight='800' font-size='18'%3E99%3C/text%3E%3Ctext x='32' y='48' text-anchor='middle' fill='%237dd3fc' font-family='sans-serif' font-weight='800' font-size='18'%3ESQ%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="99 SQUAD" />
   <meta property="og:title" content="ChudoOS — 99 SQUAD" />
-  <meta property="og:description" content="Лаунчер интерфейса и функций iOS для Android. Готовность 90%, планы довести до идеала этой зимой." />
+  <meta property="og:description" content="Скриншоты и обзор ChudoOS в Белой, Чёрной и Стеклянной темах." />
   <meta property="og:image" content="https://i.postimg.cc/C5BprwtB/Gemini-Generated-Image-3bs4bp3bs4bp3bs4.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ChudoOS — 99 SQUAD" />
-  <meta name="twitter:description" content="Лаунчер интерфейса и функций iOS для Android от 99 SQUAD." />
-  <meta name="twitter:image" content="https://i.postimg.cc/C5BprwtB/Gemini-Generated-Image-3bs4bp3bs4bp3bs4.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="shared.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    .project-hero {
-      padding: 152px 0 36px;
+    /* =====================================================================
+       ТЕМЫ СТРАНИЦЫ CHUDO OS: БЕЛАЯ (light) | ЧЁРНАЯ (dark) | СТЕКЛО (glass)
+       ===================================================================== */
+    :root,
+    body[data-chudo-theme="dark"] {
+      --bg: #050608;
+      --bg-layer:
+        radial-gradient(60% 45% at 15% 5%, rgba(56, 189, 248, 0.12), transparent 70%),
+        radial-gradient(50% 45% at 85% 20%, rgba(37, 99, 235, 0.1), transparent 70%);
+      --surface: #0e1015;
+      --surface-2: #151821;
+      --nav-bg: rgba(14, 16, 21, 0.88);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --btn-bg: linear-gradient(135deg, #f8fafc 0%, #7dd3fc 100%);
+      --btn-text: #050608;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --blur: blur(0px);
+      --orb-opacity: 0;
     }
 
-    .project-hero-card {
-      position: relative;
-      padding: 52px 48px;
-      border-radius: 32px;
-      background: linear-gradient(135deg, var(--surface), rgba(8, 10, 18, 0.96));
+    body[data-chudo-theme="light"] {
+      --bg: #f2f5fa;
+      --bg-layer:
+        radial-gradient(65% 50% at 10% 0%, rgba(59, 130, 246, 0.14), transparent 70%),
+        radial-gradient(55% 45% at 90% 15%, rgba(14, 165, 233, 0.12), transparent 70%);
+      --surface: #ffffff;
+      --surface-2: #e9eff8;
+      --nav-bg: rgba(255, 255, 255, 0.86);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(37, 99, 235, 0.28);
+      --text: #0f172a;
+      --muted: #526277;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --btn-bg: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      --btn-text: #ffffff;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      --blur: blur(0px);
+      --orb-opacity: 0;
+    }
+
+    body[data-chudo-theme="glass"] {
+      --bg: #080d1f;
+      --bg-layer:
+        radial-gradient(65% 55% at 15% 10%, rgba(56, 189, 248, 0.28), transparent 68%),
+        radial-gradient(55% 50% at 85% 22%, rgba(168, 85, 247, 0.28), transparent 68%),
+        radial-gradient(60% 50% at 50% 90%, rgba(236, 72, 153, 0.18), transparent 70%);
+      --surface: rgba(255, 255, 255, 0.08);
+      --surface-2: rgba(255, 255, 255, 0.14);
+      --nav-bg: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.24);
+      --border-strong: rgba(255, 255, 255, 0.48);
+      --text: #ffffff;
+      --muted: #dbeafe;
+      --accent: #7dd3fc;
+      --accent-soft: rgba(255, 255, 255, 0.16);
+      --btn-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(186, 230, 253, 0.88) 100%);
+      --btn-text: #081226;
+      --shadow: 0 24px 60px rgba(4, 9, 26, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      --blur: blur(22px) saturate(165%);
+      --orb-opacity: 1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background: var(--bg-layer);
+      transition: background 0.45s ease;
+    }
+
+    .glass-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: var(--orb-opacity);
+      transition: opacity 0.45s ease;
+      overflow: hidden;
+    }
+
+    .glass-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+    }
+
+    .glass-orb.one {
+      width: 440px; height: 440px;
+      top: -80px; left: -60px;
+      background: rgba(56, 189, 248, 0.42);
+    }
+
+    .glass-orb.two {
+      width: 480px; height: 480px;
+      top: 25%; right: -100px;
+      background: rgba(168, 85, 247, 0.38);
+    }
+
+    .glass-orb.three {
+      width: 420px; height: 420px;
+      bottom: -100px; left: 30%;
+      background: rgba(244, 114, 182, 0.28);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Верхняя панель навигации */
+    .topbar-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      padding: 16px 20px 0;
+    }
+
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      min-height: 64px;
+      padding: 10px 14px 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: 999px;
+      background: var(--nav-bg);
       border: 1px solid var(--border);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      box-shadow: var(--shadow);
+      transition: background 0.35s ease, border-color 0.35s ease;
     }
 
-    .back-link {
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .back-pill:hover {
+      transform: translateX(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .brand-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Видный переключатель тем */
+    .theme-segmented {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+    }
+
+    .theme-seg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .theme-seg-btn:hover {
+      color: var(--text);
+    }
+
+    .theme-seg-btn.active {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Переключатель языков */
+    .lang-switcher { position: relative; }
+
+    .lang-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lang-pill-btn:hover { border-color: var(--border-strong); }
+
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 165px;
+      padding: 6px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 2px;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .lang-switcher.open .lang-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .lang-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .lang-opt:hover, .lang-opt.active {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 36px;
+    }
+
+    .hero-panel {
+      padding: 48px;
+      border-radius: 34px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .badge-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
-      margin-bottom: 22px;
-      transition: color var(--transition);
-    }
-
-    .back-link:hover { color: var(--ice); }
-
-    .project-hero-card h1 {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(2.1rem, 5vw, 3.6rem);
-      font-weight: 800;
-      line-height: 1.08;
-      margin-bottom: 16px;
-      background: var(--title-grad);
-      background-clip: text;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .project-lead {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 680px;
-      margin-bottom: 28px;
-    }
-
-    .progress-box {
-      max-width: 520px;
-      padding: 18px 20px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.03);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
       border: 1px solid var(--border);
-      margin-bottom: 28px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
     }
 
-    .progress-head {
+    .hero h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.04;
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Блок видного выбора темы в Hero */
+    .theme-showcase-box {
+      padding: 26px;
+      border-radius: 26px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+    }
+
+    .theme-showcase-box h2 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .theme-showcase-box p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .theme-cards-stack {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .theme-choice-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-choice-btn:hover {
+      transform: translateX(3px);
+      border-color: var(--border-strong);
+    }
+
+    .theme-choice-btn.active {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: transparent;
+    }
+
+    .theme-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(148, 163, 184, 0.5);
+      flex-shrink: 0;
+    }
+
+    .theme-dot.light { background: #ffffff; }
+    .theme-dot.dark { background: #050608; }
+    .theme-dot.glass { background: linear-gradient(135deg, #38bdf8, #c084fc); }
+
+    .progress-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .progress-track {
-      height: 10px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.08);
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
       overflow: hidden;
     }
 
     .progress-fill {
       width: 90%;
       height: 100%;
-      border-radius: var(--radius-pill);
-      background: var(--btn-grad);
+      border-radius: 999px;
+      background: var(--btn-bg);
     }
 
-    .project-actions {
+    /* Галерея скриншотов */
+    .screenshots-section {
+      padding: 36px 0 64px;
+    }
+
+    .gallery-header {
       display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
       flex-wrap: wrap;
-      gap: 12px;
+      margin-bottom: 30px;
     }
 
-    .details-grid {
+    .gallery-header h2 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+      margin-bottom: 6px;
+    }
+
+    .gallery-header p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .screen-card {
+      padding: 20px;
+      border-radius: 30px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+
+    .screen-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-strong);
+    }
+
+    .phone-frame {
+      position: relative;
+      aspect-ratio: 9 / 18.5;
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .phone-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .screen-card:hover .phone-frame img {
+      transform: scale(1.025);
+    }
+
+    .screen-caption h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .screen-caption p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .screen-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Особенности */
+    .features-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
-      padding-bottom: 48px;
+      padding-bottom: 72px;
     }
 
-    .detail-card {
+    .feature-card {
       padding: 28px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      box-shadow: var(--shadow);
     }
 
-    .detail-card h3 {
+    .feature-card h3 {
       font-family: 'Unbounded', sans-serif;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       margin-bottom: 10px;
     }
 
-    .detail-card p {
+    .feature-card p {
       color: var(--muted);
-      font-size: 0.94rem;
-      line-height: 1.65;
+      font-size: 0.92rem;
     }
 
-    @media (max-width: 900px) {
-      .details-grid { grid-template-columns: 1fr; }
-      .project-hero-card { padding: 36px 24px; }
+    /* Футер */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .footer-nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-nav a:hover { color: var(--accent); }
+
+    /* Лайтбокс / Модалка */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(3, 6, 14, 0.84);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .lightbox-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 30px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      color: var(--text);
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .lightbox-head h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1rem;
+    }
+
+    .close-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .lightbox-img-wrap {
+      width: 100%;
+      max-height: 68vh;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .lightbox-img-wrap img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-panel { grid-template-columns: 1fr; padding: 34px 24px; }
+      .screenshots-grid, .features-grid { grid-template-columns: 1fr; }
+      .topbar { border-radius: 24px; }
+    }
+
+    @media (max-width: 640px) {
+      .theme-seg-btn span.t-label { display: none; }
+      .theme-seg-btn { padding: 8px 12px; }
     }
   </style>
 </head>
-<body data-atmosphere="winter">
-  <div class="bg-ambient"></div>
-  <div class="bg-grid"></div>
-  <canvas id="snowCanvas" aria-hidden="true"></canvas>
-  <div class="garland-top" id="topGarland" aria-hidden="true"></div>
+<body data-chudo-theme="glass">
+  <div class="ambient-backdrop"></div>
+  <div class="glass-orbs" aria-hidden="true">
+    <div class="glass-orb one"></div>
+    <div class="glass-orb two"></div>
+    <div class="glass-orb three"></div>
+  </div>
 
-  <!-- Навигация -->
-  <header class="navbar-wrap">
-    <nav class="navbar">
-      <a href="index.html" class="brand">
-        <span class="logo-badge">
-          <svg class="santa-hat hat-nav" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
-          <span>99</span><span>SQ</span>
-        </span>
-        <span>99SQ COMPANY</span>
-      </a>
-
-      <ul class="nav-links">
-        <li><a href="index.html" data-i18n="navHome">Главная</a></li>
-        <li><a href="news.html" data-i18n="navNews">Новости</a></li>
-        <li><a href="index.html#projects" class="active" data-i18n="navProjects">Проекты</a></li>
-        <li><a href="index.html#team" data-i18n="navTeam">Команда</a></li>
-        <li><a href="index.html#roadmap" data-i18n="navRoadmap">Дорожная карта</a></li>
-        <li><a href="index.html#faq" data-i18n="navFaq">FAQ</a></li>
-        <li><a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <div class="dropdown-switcher" id="atmoSwitcher">
-          <button class="icon-pill-btn" id="atmoToggle" aria-label="Сменить атмосферу">
-            <span id="currentAtmoIcon">❄️</span>
-            <span class="atmo-text-label" id="currentAtmoLabel" data-i18n="atmoWinter">Зима</span>
-            <span style="font-size: 10px; opacity: 0.7;">▾</span>
-          </button>
-          <div class="dropdown-menu">
-            <button class="dropdown-option" data-set-atmo="winter"><span data-i18n="atmoWinter">Зима</span><span class="opt-code">❄️</span></button>
-            <button class="dropdown-option" data-set-atmo="sakura"><span data-i18n="atmoSakura">Сакура</span><span class="opt-code">🌸</span></button>
-            <button class="dropdown-option" data-set-atmo="classic"><span data-i18n="atmoClassic">Классика</span><span class="opt-code">🌙</span></button>
-          </div>
-        </div>
-
-        <div class="dropdown-switcher" id="langSwitcher">
-          <button class="icon-pill-btn" id="langToggle" aria-label="Выбрать язык">
-            <span id="currentLangLabel">RU</span>
-            <span style="font-size: 10px; opacity: 0.7;">▾</span>
-          </button>
-          <div class="dropdown-menu">
-            <button class="dropdown-option" data-set-lang="ua"><span>Українська</span><span class="opt-code">UA</span></button>
-            <button class="dropdown-option" data-set-lang="ru"><span>Русский</span><span class="opt-code">RU</span></button>
-            <button class="dropdown-option" data-set-lang="en"><span>English</span><span class="opt-code">EN</span></button>
-            <button class="dropdown-option" data-set-lang="pl"><span>Polski</span><span class="opt-code">PL</span></button>
-            <button class="dropdown-option" data-set-lang="de"><span>Deutsch</span><span class="opt-code">DE</span></button>
-            <button class="dropdown-option" data-set-lang="ja"><span>日本語</span><span class="opt-code">JP</span></button>
-          </div>
-        </div>
-
-        <button class="btn btn-primary has-snow" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
-        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
+  <!-- Верхняя панель -->
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <div class="brand-group">
+        <a href="index.html#projects" class="back-pill" data-i18n="backHome">← 99 SQUAD</a>
+        <span class="brand-title">ChudoOS</span>
       </div>
-    </nav>
-  </header>
 
-  <!-- Мобильное меню -->
-  <div class="mobile-drawer" id="mobileDrawer">
-    <a href="index.html" data-i18n="mobHome">Главная страница</a>
-    <a href="news.html" data-i18n="navNews">Новости</a>
-    <a href="index.html#projects" class="active" data-i18n="navProjects">Проекты</a>
-    <a href="index.html#team" data-i18n="navTeam">Команда</a>
-    <a href="index.html#roadmap" data-i18n="navRoadmap">Дорожная карта</a>
-    <a href="index.html#faq" data-i18n="navFaq">FAQ</a>
-    <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
-    <button class="btn btn-primary has-snow" style="margin-top: 8px;" data-modal="launcherModal" data-i18n="btnLauncher">Скачать лаунчер</button>
+      <div class="topbar-controls">
+        <!-- Видный переключатель 3 тем прямо в шапке -->
+        <div class="theme-segmented" role="group" aria-label="Тема ChudoOS">
+          <button class="theme-seg-btn" data-set-chudo-theme="light">
+            <span>☀️</span><span class="t-label" data-i18n="themeLight">Белая тема</span>
+          </button>
+          <button class="theme-seg-btn" data-set-chudo-theme="dark">
+            <span>🌑</span><span class="t-label" data-i18n="themeDark">Чёрная тема</span>
+          </button>
+          <button class="theme-seg-btn active" data-set-chudo-theme="glass">
+            <span>🪟</span><span class="t-label" data-i18n="themeGlass">Тема со стеклом</span>
+          </button>
+        </div>
 
-    <div class="mobile-controls-grid">
-      <button data-set-atmo="winter">❄️ <span data-i18n="atmoWinter">Зима</span></button>
-      <button data-set-atmo="sakura">🌸 <span data-i18n="atmoSakura">Сакура</span></button>
-      <button data-set-atmo="classic">🌙 <span data-i18n="atmoClassic">Классика</span></button>
-    </div>
-
-    <div class="mobile-controls-grid">
-      <button data-set-lang="ua">UA</button>
-      <button data-set-lang="ru">RU</button>
-      <button data-set-lang="en">EN</button>
-      <button data-set-lang="pl">PL</button>
-      <button data-set-lang="de">DE</button>
-      <button data-set-lang="ja">JP</button>
-    </div>
+        <!-- Переключатель 6 языков -->
+        <div class="lang-switcher" id="langSwitcher">
+          <button class="lang-pill-btn" id="langToggle" aria-label="Выбрать язык">
+            <span id="currentLangLabel">RU</span>
+            <span style="font-size: 10px; opacity: 0.75;">▾</span>
+          </button>
+          <div class="lang-menu">
+            <button class="lang-opt" data-set-lang="ua"><span>Українська</span><span>UA</span></button>
+            <button class="lang-opt" data-set-lang="ru"><span>Русский</span><span>RU</span></button>
+            <button class="lang-opt" data-set-lang="en"><span>English</span><span>EN</span></button>
+            <button class="lang-opt" data-set-lang="pl"><span>Polski</span><span>PL</span></button>
+            <button class="lang-opt" data-set-lang="de"><span>Deutsch</span><span>DE</span></button>
+            <button class="lang-opt" data-set-lang="ja"><span>日本語</span><span>JP</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
   </div>
 
   <main class="container">
-    <section class="project-hero">
-      <div class="project-hero-card">
-        <a href="index.html#projects" class="back-link" data-i18n="backToProjects">← Назад к проектам</a>
+    <!-- Hero с видной панелью тем -->
+    <section class="hero">
+      <div class="hero-panel">
         <div>
-          <span class="card-badge badge-progress" data-i18n="chudoBadge">Android • В разработке</span>
+          <span class="badge-pill" data-i18n="heroBadge">ChudoOS • Android iOS Launcher</span>
+          <h1>ChudoOS</h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            Отдельная витрина проекта ChudoOS: интерфейс и функции iOS для Android в трёх стилях оформления. Переключите тему справа или сверху — изменится и стиль страницы, и все скриншоты ниже.
+          </p>
+          <div class="hero-actions">
+            <a href="#screenshots" class="btn btn-primary" data-i18n="btnScreens">Смотреть скриншоты ↓</a>
+            <a href="https://t.me/deveddevedsquad" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="btnTelegram">Telegram ↗</a>
+            <a href="news.html" class="btn btn-ghost" data-i18n="btnNews">Новости 99SQ</a>
+          </div>
         </div>
-        <h1>ChudoOS</h1>
-        <p class="project-lead" data-i18n="chudoLead">
-          Лаунчер для Android от 99 SQUAD, переносящий интерфейс, плавность и отдельные функции iOS. Этой зимой планируем довести проект до идеала.
-        </p>
 
-        <div class="progress-box">
-          <div class="progress-head">
-            <span data-i18n="chudoProgressLabel">Готовность интерфейса и функций</span>
-            <span style="color: var(--ice);">90%</span>
+        <!-- Видный блок переключения Белой / Чёрной / Стеклянной тем -->
+        <aside class="theme-showcase-box">
+          <h2 data-i18n="themeBoxTitle">Стиль и скриншоты</h2>
+          <p data-i18n="themeBoxDesc">Выберите режим оформления — галерея ниже сразу покажет скриншоты из папки chudoos/ для выбранной темы.</p>
+
+          <div class="theme-cards-stack">
+            <button class="theme-choice-btn" data-set-chudo-theme="light">
+              <span data-i18n="themeLightFull">☀️ Белая тема</span>
+              <span class="theme-dot light"></span>
+            </button>
+            <button class="theme-choice-btn" data-set-chudo-theme="dark">
+              <span data-i18n="themeDarkFull">🌑 Чёрная тема</span>
+              <span class="theme-dot dark"></span>
+            </button>
+            <button class="theme-choice-btn active" data-set-chudo-theme="glass">
+              <span data-i18n="themeGlassFull">🪟 Тема со стеклом</span>
+              <span class="theme-dot glass"></span>
+            </button>
+          </div>
+
+          <div class="progress-row">
+            <span data-i18n="progressLabel">Готовность ChudoOS</span>
+            <span>90%</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill"></div>
           </div>
-        </div>
-
-        <div class="project-actions">
-          <a href="#" data-link="telegram" class="btn btn-primary has-snow" data-i18n="chudoBtnTelegram">Следить в Telegram ↗</a>
-          <a href="#" data-link="googleForm" class="btn btn-ghost has-snow" data-i18n="chudoBtnFeedback">Предложить идею / баг-репорт</a>
-          <a href="news.html" class="btn btn-ghost" data-i18n="btnNews">Читать новости</a>
-        </div>
-
-        <svg class="snowman-deco snowman-header" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-blue"/></svg>
+        </aside>
       </div>
     </section>
 
-    <section style="padding-top: 12px;">
-      <div class="details-grid">
-        <article class="card detail-card">
-          <span class="card-badge" data-i18n="feat1Badge">Интерфейс</span>
-          <h3 data-i18n="feat1Title">Стиль iOS на Android</h3>
-          <p data-i18n="feat1Desc">Чистый рабочий стол, знакомая сетка иконок, плавные жесты и аккуратные анимации переходов.</p>
-        </article>
+    <!-- Галерея скриншотов из папки chudoos/ -->
+    <section class="screenshots-section" id="screenshots">
+      <div class="gallery-header">
+        <div>
+          <span class="badge-pill" id="activeThemePill">🪟 Тема со стеклом</span>
+          <h2 data-i18n="galleryTitle">Скриншоты интерфейса</h2>
+          <p data-i18n="gallerySubtitle">Нажмите на любой скриншот, чтобы открыть его крупнее.</p>
+        </div>
 
-        <article class="card detail-card">
-          <span class="card-badge" data-i18n="feat2Badge">Функционал</span>
-          <h3 data-i18n="feat2Title">Удобные системные фичи</h3>
-          <p data-i18n="feat2Desc">Адаптация полезных возможностей iOS, быстрый доступ и оптимизация под повседневное использование.</p>
-        </article>
-
-        <article class="card detail-card">
-          <span class="card-badge badge-progress" data-i18n="feat3Badge">План на эту зиму</span>
-          <h3 data-i18n="feat3Title">Финальная полировка</h3>
-          <p data-i18n="feat3Desc">В планах на зиму 2026–2027 — устранить все мелкие недочёты, доработать детали и довести ChudoOS до идеала.</p>
-        </article>
+        <div class="theme-segmented">
+          <button class="theme-seg-btn" data-set-chudo-theme="light">☀️ <span data-i18n="themeLight">Белая тема</span></button>
+          <button class="theme-seg-btn" data-set-chudo-theme="dark">🌑 <span data-i18n="themeDark">Чёрная тема</span></button>
+          <button class="theme-seg-btn active" data-set-chudo-theme="glass">🪟 <span data-i18n="themeGlass">Тема со стеклом</span></button>
+        </div>
       </div>
+
+      <div class="screenshots-grid" id="screenshotsGrid"></div>
+    </section>
+
+    <!-- Ключевые особенности -->
+    <section class="features-grid">
+      <article class="feature-card">
+        <span class="badge-pill" data-i18n="feat1Tag">Дизайн</span>
+        <h3 data-i18n="feat1Title">Стиль iOS на Android</h3>
+        <p data-i18n="feat1Desc">Плавные переходы, аккуратная сетка иконок, виджеты и удобный центр управления.</p>
+      </article>
+      <article class="feature-card">
+        <span class="badge-pill" data-i18n="feat2Tag">Темы</span>
+        <h3 data-i18n="feat2Title">3 режима оформления</h3>
+        <p data-i18n="feat2Desc">Белая классика, глубокая OLED-чёрная и современное матовое стекло (Liquid Glass).</p>
+      </article>
+      <article class="feature-card">
+        <span class="badge-pill" data-i18n="feat3Tag">Зима 2026–2027</span>
+        <h3 data-i18n="feat3Title">Доведение до идеала</h3>
+        <p data-i18n="feat3Desc">В планах на эту зиму — отполировать анимации и выпустить идеальную версию ChudoOS.</p>
+      </article>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <div class="logo-badge large">
-        <svg class="santa-hat hat-footer" viewBox="0 0 120 96"><use href="#icon-santa-hat"/></svg>
-        <span>99</span><span>SQ</span>
-      </div>
-
-      <div class="footer-meta">
-        <span>99SQUAD STUDIO</span>
-        <span>2026 YEAR</span>
-        <span class="holiday-badge has-snow snow-alt" data-i18n="footerHoliday">❄️ С наступающим 2027!</span>
-      </div>
-
-      <div class="footer-credits">
-        <div><span class="dev-handle">Ha1ne</span> — <span data-i18n="creditHaineRole">Создатель сайта, разработчик и тех. администратор</span></div>
-        <div><span class="dev-handle">R3take</span> — <span data-i18n="creditR3takeRole">Создатель некоторых приложений и других технических работ</span></div>
-      </div>
-
-      <div class="footer-links">
+    <div class="container">
+      <div class="footer-nav">
         <a href="index.html" data-i18n="navHome">Главная</a>
-        <a href="news.html" data-i18n="navNews">Новости</a>
         <a href="index.html#projects" data-i18n="navProjects">Проекты</a>
-        <a href="index.html#team" data-i18n="navTeam">Команда</a>
-        <a href="index.html#roadmap" data-i18n="navRoadmap">Дорожная карта</a>
-        <a href="index.html#faq" data-i18n="navFaq">FAQ</a>
-        <a href="#" data-modal="launcherModal" data-i18n="footerLauncher">Лаунчер</a>
-        <a href="#" data-modal="socialsModal" data-i18n="navSocials">Соцсети</a>
+        <a href="news.html" data-i18n="navNews">Новости</a>
+        <a href="https://t.me/deveddevedsquad" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://discord.gg/wpga5X8v9" target="_blank" rel="noopener noreferrer">Discord</a>
       </div>
-
-      <svg class="snowman-deco snowman-footer" viewBox="0 0 120 144" title="❄️"><use href="#icon-snowman-red"/></svg>
+      <div>99 SQUAD • ChudoOS — Ha1ne</div>
     </div>
   </footer>
 
-  <div class="modal-backdrop" id="launcherModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>99SQ Launcher</h3>
-        <button class="modal-close" data-close>&times;</button>
+  <!-- Модалка просмотра скриншота -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <div class="lightbox-box">
+      <div class="lightbox-head">
+        <h3 id="lightboxTitle"></h3>
+        <button class="close-btn" id="lightboxClose">&times;</button>
       </div>
-      <p data-i18n="modalLauncherDesc">Единый лаунчер для быстрого доступа к играм, программам и обновлениям от 99 SQUAD.</p>
-      <a href="#" data-link="launcher" class="btn btn-primary has-snow" style="width: 100%;" data-i18n="modalLauncherBtn">Скачать для Windows (.exe)</a>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="socialsModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 data-i18n="modalSocialsTitle">Соцсети 99 SQUAD</h3>
-        <button class="modal-close" data-close>&times;</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
       </div>
-      <p data-i18n="modalSocialsDesc">Подписывайтесь, чтобы следить за разработкой проектов и обновлениями студии.</p>
-      <div class="social-list">
-        <a href="#" data-link="telegram" class="btn btn-ghost has-snow">Telegram</a>
-        <a href="#" data-link="discord" class="btn btn-ghost has-snow snow-alt">Discord</a>
-        <a href="#" data-link="youtube" class="btn btn-ghost has-snow">YouTube</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="formPendingModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 data-i18n="modalFormPendingTitle">Google Форма скоро откроется</h3>
-        <button class="modal-close" data-close>&times;</button>
-      </div>
-      <p data-i18n="modalFormPendingDesc">Ссылка на Google Форму для заявок и баг-репортов сейчас подключается. Пока вы можете написать нам напрямую в Telegram или Discord.</p>
-      <div class="social-list">
-        <a href="#" data-link="telegram" class="btn btn-primary has-snow" data-i18n="modalFormTelegram">Написать в Telegram ↗</a>
-        <a href="#" data-link="discord" class="btn btn-ghost has-snow" data-i18n="modalFormDiscord">Зайти в Discord ↗</a>
+      <p id="lightboxDesc" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 14px;"></p>
+      <div class="lightbox-controls">
+        <button class="btn btn-ghost" id="prevScreen">←</button>
+        <span id="lightboxCounter" style="font-size: 12.5px; color: var(--muted);"></span>
+        <button class="btn btn-ghost" id="nextScreen">→</button>
       </div>
     </div>
   </div>
 
   <script>
-    window.PAGE_TRANSLATIONS = {
+    /* =====================================================================
+       СКРИНШОТЫ ПО ТЕМАМ (папка chudoos/ в репозитории)
+       Замени пути на свои .png / .jpg скриншоты внутри папки chudoos/
+       ===================================================================== */
+    const SCREENSHOTS_CONFIG = {
+      light: [
+        {
+          src: "chudoos/light-1.svg",
+          title: {
+            ru: "Рабочий стол • Белая", ua: "Робочий стіл • Біла", en: "Home Screen • Light",
+            pl: "Ekran główny • Jasny", de: "Startbildschirm • Hell", ja: "ホーム画面 • ライト"
+          },
+          desc: {
+            ru: "Светлые виджеты, чистый фон и аккуратная сетка иконок.",
+            ua: "Світлі віджети, чистий фон та охайна сітка іконок.",
+            en: "Bright widgets, clean backdrop, and crisp icon grid.",
+            pl: "Jasne widżety, czyste tło i przejrzysta siatka ikon.",
+            de: "Helle Widgets, klarer Hintergrund und aufgeräumtes Icon-Raster.",
+            ja: "明るいウィジェットとすっきりとしたアイコン配置。"
+          }
+        },
+        {
+          src: "chudoos/light-2.svg",
+          title: {
+            ru: "Центр управления • Белая", ua: "Центр керування • Біла", en: "Control Center • Light",
+            pl: "Centrum sterowania • Jasny", de: "Kontrollzentrum • Hell", ja: "コントロールセンター • ライト"
+          },
+          desc: {
+            ru: "Быстрые переключатели, плеер и ползунки яркости и звука.",
+            ua: "Швидкі перемикачі, плеєр та повзунки яскравості й звуку.",
+            en: "Quick toggles, media widget, and smooth brightness/volume sliders.",
+            pl: "Szybkie przełączniki, odtwarzacz oraz suwaki jasności i dźwięku.",
+            de: "Schnellschalter, Player sowie Helligkeits- und Lautstärkeregler.",
+            ja: "クイックトグル、音楽プレイヤー、明るさ・音量スライダー。"
+          }
+        },
+        {
+          src: "chudoos/light-3.svg",
+          title: {
+            ru: "Экран блокировки • Белая", ua: "Екран блокування • Біла", en: "Lock Screen • Light",
+            pl: "Ekran blokady • Jasny", de: "Sperrbildschirm • Hell", ja: "ロック画面 • ライト"
+          },
+          desc: {
+            ru: "Крупные часы, уведомления и быстрый доступ к камере и фонарику.",
+            ua: "Великий годинник, сповіщення та швидкий доступ до камери й ліхтарика.",
+            en: "Bold clock typography, notifications, and quick lockscreen shortcuts.",
+            pl: "Duży zegar, powiadomienia oraz szybkie skróty na ekranie blokady.",
+            de: "Große Uhr, Benachrichtigungen und Schnellzugriffe.",
+            ja: "大きな時計表示と通知、ロック画面のクイックショートカット。"
+          }
+        }
+      ],
+      dark: [
+        {
+          src: "chudoos/dark-1.svg",
+          title: {
+            ru: "Рабочий стол • Чёрная", ua: "Робочий стіл • Чорна", en: "Home Screen • Dark",
+            pl: "Ekran główny • Ciemny", de: "Startbildschirm • Dunkel", ja: "ホーム画面 • ダーク"
+          },
+          desc: {
+            ru: "Глубокий OLED-чёрный фон без лишнего свечения и контрастные иконки.",
+            ua: "Глибокий OLED-чорний фон без зайвого світіння та контрастні іконки.",
+            en: "Deep OLED black backdrop with high-contrast icons and widgets.",
+            pl: "Głęboka czerń OLED bez zbędnych odblasków i kontrastowe ikony.",
+            de: "Tiefes OLED-Schwarz mit kontrastreichen Icons und Widgets.",
+            ja: "目に優しいOLEDブラック背景と高コントラストなアイコン。"
+          }
+        },
+        {
+          src: "chudoos/dark-2.svg",
+          title: {
+            ru: "Центр управления • Чёрная", ua: "Центр керування • Чорна", en: "Control Center • Dark",
+            pl: "Centrum sterowania • Ciemny", de: "Kontrollzentrum • Dunkel", ja: "コントロールセンター • ダーク"
+          },
+          desc: {
+            ru: "Тёмные плитки управления и акцентные индикаторы уровня.",
+            ua: "Темні плитки керування й акцентні індикатори рівня.",
+            en: "Dark control tiles with sharp accent sliders.",
+            pl: "Ciemne kafelki sterowania z wyraźnymi suwakami.",
+            de: "Dunkle Steuerkacheln mit klaren Akzent-Reglern.",
+            ja: "ダーク仕様のコントロールタイルと視認性の高いスライダー。"
+          }
+        },
+        {
+          src: "chudoos/dark-3.svg",
+          title: {
+            ru: "Экран блокировки • Чёрная", ua: "Екран блокування • Чорна", en: "Lock Screen • Dark",
+            pl: "Ekran blokady • Ciemny", de: "Sperrbildschirm • Dunkel", ja: "ロック画面 • ダーク"
+          },
+          desc: {
+            ru: "Ночной экран блокировки с мягким градиентом и тёмными виджетами.",
+            ua: "Нічний екран блокування з м'яким градієнтом і темними віджетами.",
+            en: "Night lock screen with subtle top glow and dark notification cards.",
+            pl: "Nocny ekran blokady z subtelnym gradientem i ciemnymi kartami.",
+            de: "Nacht-Sperrbildschirm mit sanftem Glow und dunklen Karten.",
+            ja: "落ち着いた夜間向けロック画面とダークウィジェット。"
+          }
+        }
+      ],
+      glass: [
+        {
+          src: "chudoos/glass-1.svg",
+          title: {
+            ru: "Рабочий стол • Стекло", ua: "Робочий стіл • Скло", en: "Home Screen • Glass",
+            pl: "Ekran główny • Szkło", de: "Startbildschirm • Glas", ja: "ホーム画面 • ガラス"
+          },
+          desc: {
+            ru: "Полупрозрачные стеклянные виджеты с размытием и световыми бликами.",
+            ua: "Напівпрозорі скляні віджети з розмиттям і світловими відблисками.",
+            en: "Translucent frosted-glass widgets with blur and specular edges.",
+            pl: "Półprzezroczyste szklane widżety z rozmyciem i świetlistymi krawędziami.",
+            de: "Halbtransparente Glas-Widgets mit Unschärfe und Lichtkanten.",
+            ja: "すりガラス調の半透明ウィジェットと光のハイライト。"
+          }
+        },
+        {
+          src: "chudoos/glass-2.svg",
+          title: {
+            ru: "Центр управления • Стекло", ua: "Центр керування • Скло", en: "Control Center • Glass",
+            pl: "Centrum sterowania • Szkło", de: "Kontrollzentrum • Glas", ja: "コントロールセンター • ガラス"
+          },
+          desc: {
+            ru: "Стеклянные модули поверх градиента и мягкие полупрозрачные ползунки.",
+            ua: "Скляні модулі поверх градієнта й м'які напівпрозорі повзунки.",
+            en: "Liquid Glass control panels floating over vibrant gradients.",
+            pl: "Szklane moduły nad gradientem oraz półprzezroczyste suwaki.",
+            de: "Schwebende Glas-Module über lebendigen Farbverläufen.",
+            ja: "グラデーションに浮かぶガラス質感のコントロールパネル。"
+          }
+        },
+        {
+          src: "chudoos/glass-3.svg",
+          title: {
+            ru: "Экран блокировки • Стекло", ua: "Екран блокування • Скло", en: "Lock Screen • Glass",
+            pl: "Ekran blokady • Szkło", de: "Sperrbildschirm • Glas", ja: "ロック画面 • ガラス"
+          },
+          desc: {
+            ru: "Полупрозрачные часы глубины, стеклянные карточки и мягкое свечение.",
+            ua: "Напівпрозорий годинник глибини, скляні картки та м'яке світіння.",
+            en: "Translucent depth clock, frosted notification pills, and soft ambient glow.",
+            pl: "Półprzezroczysty zegar głębi, szklane karty i delikatna poświata.",
+            de: "Transparente Tiefen-Uhr, Frostglas-Karten und sanftes Leuchten.",
+            ja: "半透明のデプス時計とすりガラス風通知カード。"
+          }
+        }
+      ]
+    };
+
+    const TRANSLATIONS = {
       ru: {
-        pageTitle: "ChudoOS — 99 SQUAD",
-        backToProjects: "← Назад к проектам",
-        chudoBadge: "Android • В разработке",
-        chudoLead: "Лаунчер для Android от 99 SQUAD, переносящий интерфейс, плавность и отдельные функции iOS. Этой зимой планируем довести проект до идеала.",
-        chudoProgressLabel: "Готовность интерфейса и функций",
-        chudoBtnTelegram: "Следить в Telegram ↗",
-        chudoBtnFeedback: "Предложить идею / баг-репорт",
-        feat1Badge: "Интерфейс", feat1Title: "Стиль iOS на Android",
-        feat1Desc: "Чистый рабочий стол, знакомая сетка иконок, плавные жесты и аккуратные анимации переходов.",
-        feat2Badge: "Функционал", feat2Title: "Удобные системные фичи",
-        feat2Desc: "Адаптация полезных возможностей iOS, быстрый доступ и оптимизация под повседневное использование.",
-        feat3Badge: "План на эту зиму", feat3Title: "Финальная полировка",
-        feat3Desc: "В планах на зиму 2026–2027 — устранить все мелкие недочёты, доработать детали и довести ChudoOS до идеала."
+        code: "RU", pageTitle: "ChudoOS — 99 SQUAD", backHome: "← 99 SQUAD",
+        navHome: "Главная", navProjects: "Проекты", navNews: "Новости",
+        themeLight: "Белая тема", themeDark: "Чёрная тема", themeGlass: "Тема со стеклом",
+        themeLightFull: "☀️ Белая тема", themeDarkFull: "🌑 Чёрная тема", themeGlassFull: "🪟 Тема со стеклом",
+        heroBadge: "ChudoOS • Android iOS Launcher",
+        heroDesc: "Отдельная витрина проекта ChudoOS: интерфейс и функции iOS для Android в трёх стилях оформления. Переключите тему справа или сверху — изменится и стиль страницы, и все скриншоты ниже.",
+        btnScreens: "Смотреть скриншоты ↓", btnTelegram: "Telegram ↗", btnNews: "Новости 99SQ",
+        themeBoxTitle: "Стиль и скриншоты",
+        themeBoxDesc: "Выберите режим оформления — галерея ниже сразу покажет скриншоты из папки chudoos/ для выбранной темы.",
+        progressLabel: "Готовность ChudoOS",
+        galleryTitle: "Скриншоты интерфейса",
+        gallerySubtitle: "Нажмите на любой скриншот, чтобы открыть его крупнее.",
+        clickZoom: "Открыть крупнее ↗",
+        feat1Tag: "Дизайн", feat1Title: "Стиль iOS на Android",
+        feat1Desc: "Плавные переходы, аккуратная сетка иконок, виджеты и удобный центр управления.",
+        feat2Tag: "Темы", feat2Title: "3 режима оформления",
+        feat2Desc: "Белая классика, глубокая OLED-чёрная и современное матовое стекло (Liquid Glass).",
+        feat3Tag: "Зима 2026–2027", feat3Title: "Доведение до идеала",
+        feat3Desc: "В планах на эту зиму — отполировать анимации и выпустить идеальную версию ChudoOS."
       },
       ua: {
-        pageTitle: "ChudoOS — 99 SQUAD",
-        backToProjects: "← Назад до проєктів",
-        chudoBadge: "Android • У розробці",
-        chudoLead: "Лаунчер для Android від 99 SQUAD, який переносить інтерфейс, плавність і окремі функції iOS. Цієї зими плануємо довести проєкт до ідеалу.",
-        chudoProgressLabel: "Готовність інтерфейсу та функцій",
-        chudoBtnTelegram: "Стежити в Telegram ↗",
-        chudoBtnFeedback: "Запропонувати ідею / баг-репорт",
-        feat1Badge: "Інтерфейс", feat1Title: "Стиль iOS на Android",
-        feat1Desc: "Чистий робочий стіл, знайома сітка іконок, плавні жести та акуратні анімації переходів.",
-        feat2Badge: "Функціонал", feat2Title: "Зручні системні фічі",
-        feat2Desc: "Адаптація корисних можливостей iOS, швидкий доступ та оптимізація для щоденного використання.",
-        feat3Badge: "План на цю зиму", feat3Title: "Фінальне полірування",
-        feat3Desc: "У планах на зиму 2026–2027 — усунути дрібні недоліки, допрацювати деталі й довести ChudoOS до ідеалу."
+        code: "UA", pageTitle: "ChudoOS — 99 SQUAD", backHome: "← 99 SQUAD",
+        navHome: "Головна", navProjects: "Проєкти", navNews: "Новини",
+        themeLight: "Біла тема", themeDark: "Чорна тема", themeGlass: "Тема зі склом",
+        themeLightFull: "☀️ Біла тема", themeDarkFull: "🌑 Чорна тема", themeGlassFull: "🪟 Тема зі склом",
+        heroBadge: "ChudoOS • Android iOS Launcher",
+        heroDesc: "Окрема вітрина проєкту ChudoOS: інтерфейс і функції iOS для Android у трьох стилях оформлення. Перемкніть тему праворуч або зверху — зміниться і стиль сторінки, і всі скріншоти нижче.",
+        btnScreens: "Дивитись скріншоти ↓", btnTelegram: "Telegram ↗", btnNews: "Новини 99SQ",
+        themeBoxTitle: "Стиль і скріншоти",
+        themeBoxDesc: "Оберіть режим оформлення — галерея нижче одразу покаже скріншоти з папки chudoos/ для вибраної теми.",
+        progressLabel: "Готовність ChudoOS",
+        galleryTitle: "Скріншоти інтерфейсу",
+        gallerySubtitle: "Натисніть на будь-який скріншот, щоб відкрити його ближче.",
+        clickZoom: "Відкрити ближче ↗",
+        feat1Tag: "Дизайн", feat1Title: "Стиль iOS на Android",
+        feat1Desc: "Плавні переходи, охайна сітка іконок, віджети та зручний центр керування.",
+        feat2Tag: "Теми", feat2Title: "3 режими оформлення",
+        feat2Desc: "Біла класика, глибока OLED-чорна та сучасне матове скло (Liquid Glass).",
+        feat3Tag: "Зима 2026–2027", feat3Title: "Доведення до ідеалу",
+        feat3Desc: "У планах на цю зиму — відполірувати анімації та випустити ідеальну версію ChudoOS."
       },
       en: {
-        pageTitle: "ChudoOS — 99 SQUAD",
-        backToProjects: "← Back to Projects",
-        chudoBadge: "Android • In Development",
-        chudoLead: "An Android launcher by 99 SQUAD bringing the iOS interface, smoothness, and selected features. Planned to be polished to perfection this winter.",
-        chudoProgressLabel: "Interface & features readiness",
-        chudoBtnTelegram: "Follow on Telegram ↗",
-        chudoBtnFeedback: "Suggest Idea / Report Bug",
-        feat1Badge: "Interface", feat1Title: "iOS Style on Android",
-        feat1Desc: "Clean home screen, familiar icon grid, fluid gestures, and crisp transition animations.",
-        feat2Badge: "Features", feat2Title: "Handy System Tools",
-        feat2Desc: "Adaptation of useful iOS features, quick actions, and optimization for daily use.",
-        feat3Badge: "Winter Goal", feat3Title: "Final Polish",
-        feat3Desc: "For winter 2026–2027 we aim to fix every rough edge, refine the details, and perfect ChudoOS."
+        code: "EN", pageTitle: "ChudoOS — 99 SQUAD", backHome: "← 99 SQUAD",
+        navHome: "Home", navProjects: "Projects", navNews: "News",
+        themeLight: "Light Theme", themeDark: "Dark Theme", themeGlass: "Glass Theme",
+        themeLightFull: "☀️ Light Theme", themeDarkFull: "🌑 Dark Theme", themeGlassFull: "🪟 Glass Theme",
+        heroBadge: "ChudoOS • Android iOS Launcher",
+        heroDesc: "Dedicated showcase for ChudoOS: iOS interface and features on Android in three visual styles. Switch the theme on the top or right — both the page style and all screenshots below update instantly.",
+        btnScreens: "View Screenshots ↓", btnTelegram: "Telegram ↗", btnNews: "99SQ News",
+        themeBoxTitle: "Style & Screenshots",
+        themeBoxDesc: "Choose an appearance mode — the gallery below loads matching screenshots from the chudoos/ folder.",
+        progressLabel: "ChudoOS Readiness",
+        galleryTitle: "Interface Screenshots",
+        gallerySubtitle: "Click any screenshot to inspect it in full size.",
+        clickZoom: "Inspect screenshot ↗",
+        feat1Tag: "Design", feat1Title: "iOS Style on Android",
+        feat1Desc: "Fluid transitions, clean icon grid, widgets, and a responsive Control Center.",
+        feat2Tag: "Themes", feat2Title: "3 Visual Modes",
+        feat2Desc: "Crisp Light mode, pure OLED Dark mode, and modern frosted Liquid Glass.",
+        feat3Tag: "Winter 2026–2027", feat3Title: "Polished to Perfection",
+        feat3Desc: "This winter we plan to refine animations and deliver the final polished ChudoOS release."
       },
       pl: {
-        pageTitle: "ChudoOS — 99 SQUAD",
-        backToProjects: "← Powrót do projektów",
-        chudoBadge: "Android • W trakcie prac",
-        chudoLead: "Launcher na Androida od 99 SQUAD przenoszący styl i wybrane funkcje iOS. Tej zimy planujemy doprowadzić go do perfekcji.",
-        chudoProgressLabel: "Gotowość interfejsu i funkcji",
-        chudoBtnTelegram: "Śledź na Telegramie ↗",
-        chudoBtnFeedback: "Zgłoś pomysł / błąd",
-        feat1Badge: "Interfejs", feat1Title: "Styl iOS na Androidzie",
-        feat1Desc: "Przejrzysty ekran główny, znajoma siatka ikon, płynne gesty i dopracowane animacje.",
-        feat2Badge: "Funkcje", feat2Title: "Przydatne narzędzia",
-        feat2Desc: "Adaptacja wybranych możliwości iOS oraz optymalizacja do codziennego użytku.",
-        feat3Badge: "Plan na zimę", feat3Title: "Ostatnie szlify",
-        feat3Desc: "Zimą 2026–2027 planujemy usunąć drobne niedociągnięcia i dopracować ChudoOS do ideału."
+        code: "PL", pageTitle: "ChudoOS — 99 SQUAD", backHome: "← 99 SQUAD",
+        navHome: "Główna", navProjects: "Projekty", navNews: "Nowości",
+        themeLight: "Jasny motyw", themeDark: "Ciemny motyw", themeGlass: "Szklany motyw",
+        themeLightFull: "☀️ Jasny motyw", themeDarkFull: "🌑 Ciemny motyw", themeGlassFull: "🪟 Szklany motyw",
+        heroBadge: "ChudoOS • Android iOS Launcher",
+        heroDesc: "Osobna wizytówka projektu ChudoOS: styl i funkcje iOS dla Androida w trzech wariantach wyglądu. Przełącz motyw — zmieni się wygląd strony i zrzuty ekranu poniżej.",
+        btnScreens: "Zobacz zrzuty ↓", btnTelegram: "Telegram ↗", btnNews: "Nowości 99SQ",
+        themeBoxTitle: "Styl i zrzuty ekranu",
+        themeBoxDesc: "Wybierz motyw — galeria poniżej natychmiast pokaże zrzuty z folderu chudoos/ dla tego stylu.",
+        progressLabel: "Gotowość ChudoOS",
+        galleryTitle: "Zrzuty interfejsu",
+        gallerySubtitle: "Kliknij dowolny zrzut, aby powiększyć podgląd.",
+        clickZoom: "Powiększ ↗",
+        feat1Tag: "Design", feat1Title: "Styl iOS na Androidzie",
+        feat1Desc: "Płynne przejścia, przejrzysta siatka ikon, widżety i centrum sterowania.",
+        feat2Tag: "Motywy", feat2Title: "3 tryby wyglądu",
+        feat2Desc: "Jasna klasyka, głęboka czerń OLED oraz nowoczesne matowe szkło.",
+        feat3Tag: "Zima 2026–2027", feat3Title: "Dopracowanie do ideału",
+        feat3Desc: "Tej zimy planujemy dopracować animacje i wydać idealną wersję ChudoOS."
       },
       de: {
-        pageTitle: "ChudoOS — 99 SQUAD",
-        backToProjects: "← Zurück zu Projekten",
-        chudoBadge: "Android • In Entwicklung",
-        chudoLead: "Ein Android-Launcher von 99 SQUAD im iOS-Look mit ausgewählten Funktionen. Diesen Winter bringen wir ihn zur Perfektion.",
-        chudoProgressLabel: "Fertigstellung von UI & Funktionen",
-        chudoBtnTelegram: "Auf Telegram folgen ↗",
-        chudoBtnFeedback: "Idee / Bug melden",
-        feat1Badge: "Oberfläche", feat1Title: "iOS-Look auf Android",
-        feat1Desc: "Aufgeräumter Startbildschirm, vertrautes Icon-Raster, flüssige Gesten und Übergänge.",
-        feat2Badge: "Funktionen", feat2Title: "Nützliche System-Features",
-        feat2Desc: "Umsetzung praktischer iOS-Funktionen und Optimierung für den Alltag.",
-        feat3Badge: "Winter-Ziel", feat3Title: "Feinschliff",
-        feat3Desc: "Für den Winter 2026–2027 wollen wir alle Details ausfeilen und ChudoOS perfektionieren."
+        code: "DE", pageTitle: "ChudoOS — 99 SQUAD", backHome: "← 99 SQUAD",
+        navHome: "Startseite", navProjects: "Projekte", navNews: "Neuigkeiten",
+        themeLight: "Helles Theme", themeDark: "Dunkles Theme", themeGlass: "Glas-Theme",
+        themeLightFull: "☀️ Helles Theme", themeDarkFull: "🌑 Dunkles Theme", themeGlassFull: "🪟 Glas-Theme",
+        heroBadge: "ChudoOS • Android iOS Launcher",
+        heroDesc: "Eigene Showcase-Seite für ChudoOS: iOS-Oberfläche und Funktionen für Android in drei Designs. Beim Umschalten des Themes ändern sich sowohl das Seitendesign als auch alle Screenshots.",
+        btnScreens: "Screenshots ansehen ↓", btnTelegram: "Telegram ↗", btnNews: "99SQ News",
+        themeBoxTitle: "Design & Screenshots",
+        themeBoxDesc: "Wähle ein Theme — die Galerie unten lädt sofort die passenden Screenshots aus dem Ordner chudoos/.",
+        progressLabel: "ChudoOS Fortschritt",
+        galleryTitle: "UI-Screenshots",
+        gallerySubtitle: "Klicke auf einen Screenshot für die Großansicht.",
+        clickZoom: "Vergrößern ↗",
+        feat1Tag: "Design", feat1Title: "iOS-Look auf Android",
+        feat1Desc: "Flüssige Übergänge, klares Icon-Raster, Widgets und Kontrollzentrum.",
+        feat2Tag: "Themes", feat2Title: "3 Design-Modi",
+        feat2Desc: "Helles Design, tiefes OLED-Schwarz und modernes Milchglas (Liquid Glass).",
+        feat3Tag: "Winter 2026–2027", feat3Title: "Feinschliff bis zur Perfektion",
+        feat3Desc: "Diesen Winter optimieren wir alle Animationen für den perfekten ChudoOS-Release."
       },
       ja: {
-        pageTitle: "ChudoOS — 99 SQUAD",
-        backToProjects: "← プロジェクト一覧へ戻る",
-        chudoBadge: "Android • 開発中",
-        chudoLead: "iOSのUIと機能をAndroidで再現する99 SQUAD製ランチャー。今冬中に完成度を高める予定です。",
-        chudoProgressLabel: "UI・機能の完成度",
-        chudoBtnTelegram: "Telegramでフォロー ↗",
-        chudoBtnFeedback: "アイデア・バグ報告",
-        feat1Badge: "UI", feat1Title: "AndroidでiOSスタイル",
-        feat1Desc: "すっきりしたホーム画面、馴染みのあるアイコン配置、滑らかなジェスチャーとアニメーション。",
-        feat2Badge: "機能", feat2Title: "便利なシステム機能",
-        feat2Desc: "iOSの便利な機能をAndroid向けに最適化し、日常使いしやすい設計に仕上げています。",
-        feat3Badge: "今冬の目標", feat3Title: "最終ブラッシュアップ",
-        feat3Desc: "2026〜2027年冬までに細部を仕上げ、ChudoOSを理想的な状態へ完成させます。"
+        code: "JP", pageTitle: "ChudoOS — 99 SQUAD", backHome: "← 99 SQUAD",
+        navHome: "ホーム", navProjects: "プロジェクト", navNews: "ニュース",
+        themeLight: "ライトテーマ", themeDark: "ダークテーマ", themeGlass: "ガラステーマ",
+        themeLightFull: "☀️ ライトテーマ", themeDarkFull: "🌑 ダークテーマ", themeGlassFull: "🪟 ガラステーマ",
+        heroBadge: "ChudoOS • Android iOS Launcher",
+        heroDesc: "ChudoOS専用ショーケースページ：Android向けiOS風UIを3つのスタイルで体験できます。テーマを切り替えるとページ全体と下のスクリーンショットが切り替わります。",
+        btnScreens: "スクリーンショットを見る ↓", btnTelegram: "Telegram ↗", btnNews: "99SQ ニュース",
+        themeBoxTitle: "スタイルとスクリーンショット",
+        themeBoxDesc: "テーマを選ぶと、chudoos/ フォルダ内の対応スクリーンショットへ即座に切り替わります。",
+        progressLabel: "ChudoOS 完成度",
+        galleryTitle: "UIスクリーンショット",
+        gallerySubtitle: "クリックすると拡大表示できます。",
+        clickZoom: "拡大する ↗",
+        feat1Tag: "デザイン", feat1Title: "AndroidでiOSスタイル",
+        feat1Desc: "滑らかなアニメーション、整ったアイコン配置、ウィジェットとコントロールセンター。",
+        feat2Tag: "テーマ", feat2Title: "3種類のテーマ",
+        feat2Desc: "清潔感のあるライト、OLED対応ダーク、そして最新のすりガラス（Liquid Glass）。",
+        feat3Tag: "2026–2027 冬", feat3Title: "理想の完成度へ",
+        feat3Desc: "今冬中に細部のアニメーションを磨き上げ、完成版ChudoOSをリリース予定です。"
       }
     };
-  </script>
-  <script src="shared.js"></script>
-  <script>
-    initSharedSite();
+
+    const THEME_META = {
+      light: { key: "themeLightFull" },
+      dark: { key: "themeDarkFull" },
+      glass: { key: "themeGlassFull" }
+    };
+
+    let currentLang = localStorage.getItem("99sq_lang") || "ru";
+    if (!TRANSLATIONS[currentLang]) currentLang = "ru";
+
+    let currentTheme = localStorage.getItem("99sq_chudo_theme") || "glass";
+    if (!THEME_META[currentTheme]) currentTheme = "glass";
+
+    let lightboxIndex = 0;
+
+    const langSwitcher = document.getElementById("langSwitcher");
+    const currentLangLabel = document.getElementById("currentLangLabel");
+    const screenshotsGrid = document.getElementById("screenshotsGrid");
+    const activeThemePill = document.getElementById("activeThemePill");
+    const lightboxModal = document.getElementById("lightboxModal");
+
+    function pickLang(val) {
+      if (!val) return "";
+      if (typeof val === "string") return val;
+      return val[currentLang] || val.ru || val.en || Object.values(val)[0] || "";
+    }
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderScreenshots() {
+      const dict = TRANSLATIONS[currentLang];
+      const list = SCREENSHOTS_CONFIG[currentTheme] || SCREENSHOTS_CONFIG.glass;
+
+      activeThemePill.textContent = dict[THEME_META[currentTheme].key];
+
+      screenshotsGrid.innerHTML = list.map((item, idx) => `
+        <article class="screen-card" data-screen-idx="${idx}">
+          <div class="phone-frame">
+            <img src="${esc(item.src)}" alt="${esc(pickLang(item.title))}" loading="lazy" />
+          </div>
+          <div class="screen-caption">
+            <h3>${esc(pickLang(item.title))}</h3>
+            <p>${esc(pickLang(item.desc))}</p>
+            <span class="screen-tag">${esc(dict.clickZoom)}</span>
+          </div>
+        </article>
+      `).join("");
+
+      screenshotsGrid.querySelectorAll("[data-screen-idx]").forEach((card) => {
+        card.addEventListener("click", () => {
+          openLightbox(Number(card.dataset.screenIdx));
+        });
+      });
+    }
+
+    function openLightbox(idx) {
+      const list = SCREENSHOTS_CONFIG[currentTheme] || SCREENSHOTS_CONFIG.glass;
+      if (!list.length) return;
+      lightboxIndex = (idx + list.length) % list.length;
+      const item = list[lightboxIndex];
+
+      document.getElementById("lightboxTitle").textContent = pickLang(item.title);
+      document.getElementById("lightboxImg").src = item.src;
+      document.getElementById("lightboxImg").alt = pickLang(item.title);
+      document.getElementById("lightboxDesc").textContent = pickLang(item.desc);
+      document.getElementById("lightboxCounter").textContent = `${lightboxIndex + 1} / ${list.length}`;
+      lightboxModal.classList.add("open");
+    }
+
+    function applyChudoTheme(theme) {
+      currentTheme = THEME_META[theme] ? theme : "glass";
+      document.body.dataset.chudoTheme = currentTheme;
+      localStorage.setItem("99sq_chudo_theme", currentTheme);
+
+      document.querySelectorAll("[data-set-chudo-theme]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.setChudoTheme === currentTheme);
+      });
+
+      renderScreenshots();
+    }
+
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : "ru";
+      const dict = TRANSLATIONS[currentLang];
+      document.documentElement.lang = currentLang === "ua" ? "uk" : currentLang;
+      document.title = dict.pageTitle;
+      currentLangLabel.textContent = dict.code;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.setLang === currentLang);
+      });
+
+      localStorage.setItem("99sq_lang", currentLang);
+      renderScreenshots();
+    }
+
+    document.querySelectorAll("[data-set-chudo-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => applyChudoTheme(btn.dataset.setChudoTheme));
+    });
+
+    document.getElementById("langToggle").addEventListener("click", (e) => {
+      e.stopPropagation();
+      langSwitcher.classList.toggle("open");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!langSwitcher.contains(e.target)) langSwitcher.classList.remove("open");
+    });
+
+    document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.dataset.setLang);
+        langSwitcher.classList.remove("open");
+      });
+    });
+
+    document.getElementById("lightboxClose").addEventListener("click", () => lightboxModal.classList.remove("open"));
+    document.getElementById("prevScreen").addEventListener("click", () => openLightbox(lightboxIndex - 1));
+    document.getElementById("nextScreen").addEventListener("click", () => openLightbox(lightboxIndex + 1));
+    lightboxModal.addEventListener("click", (e) => {
+      if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightboxModal.classList.contains("open")) return;
+      if (e.key === "Escape") lightboxModal.classList.remove("open");
+      if (e.key === "ArrowLeft") openLightbox(lightboxIndex - 1);
+      if (e.key === "ArrowRight") openLightbox(lightboxIndex + 1);
+    });
+
+    applyLanguage(currentLang);
+    applyChudoTheme(currentTheme);
   </script>
 </body>
 </html>
