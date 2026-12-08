@@ -16,8 +16,8 @@
       telegram: "https://t.me/deveddevedsquad",
       discord: "https://discord.gg/wpga5X8v9",
       youtube: "https://www.youtube.com/@Ha1ne99",
-      // Вставьте сюда ссылку на вашу Google Форму (например: "https://forms.gle/...")
-      googleForm: ""
+      // Ссылка на Google Форму (вступление в команду / обратная связь)
+      googleForm: "https://docs.google.com/forms/d/e/1FAIpQLSd1sCTYrIy8KXcevVIxrnuW0swCYLbA8YjnlGElph6iScilLg/viewform?usp=publish-editor"
     }
   };
 
