@@ -6,6 +6,8 @@
   <title>ChudoOS — 99 SQUAD</title>
   <meta name="description" content="ChudoOS — лаунчер интерфейса и функций iOS для Android от 99 SQUAD. Светлая, тёмная и стеклянная темы со скриншотами." />
   <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="darkreader-lock" />
   <meta name="theme-color" content="#050608" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2303060c' stroke='%237dd3fc' stroke-width='3'/%3E%3Ctext x='32' y='30' text-anchor='middle' fill='%23f0f9ff' font-family='sans-serif' font-weight='800' font-size='18'%3E99%3C/text%3E%3Ctext x='32' y='48' text-anchor='middle' fill='%237dd3fc' font-family='sans-serif' font-weight='800' font-size='18'%3ESQ%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
@@ -21,16 +23,18 @@
        ТЕМЫ СТРАНИЦЫ CHUDO OS: БЕЛАЯ (light) | ЧЁРНАЯ (dark) | СТЕКЛО (glass)
        ===================================================================== */
     :root,
+    html[data-chudo-theme="dark"],
     body[data-chudo-theme="dark"] {
+      color-scheme: dark;
       --bg: #050608;
       --bg-layer:
         radial-gradient(60% 45% at 15% 5%, rgba(56, 189, 248, 0.12), transparent 70%),
         radial-gradient(50% 45% at 85% 20%, rgba(37, 99, 235, 0.1), transparent 70%);
       --surface: #0e1015;
       --surface-2: #151821;
-      --nav-bg: rgba(14, 16, 21, 0.88);
+      --nav-bg: rgba(14, 16, 21, 0.9);
       --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(255, 255, 255, 0.22);
+      --border-strong: rgba(255, 255, 255, 0.24);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
@@ -38,55 +42,63 @@
       --btn-bg: linear-gradient(135deg, #f8fafc 0%, #7dd3fc 100%);
       --btn-text: #050608;
       --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      --blur: blur(0px);
+      --blur: none;
       --orb-opacity: 0;
     }
 
+    html[data-chudo-theme="light"],
     body[data-chudo-theme="light"] {
-      --bg: #f2f5fa;
+      color-scheme: light;
+      --bg: #ffffff;
       --bg-layer:
-        radial-gradient(65% 50% at 10% 0%, rgba(59, 130, 246, 0.14), transparent 70%),
-        radial-gradient(55% 45% at 90% 15%, rgba(14, 165, 233, 0.12), transparent 70%);
+        radial-gradient(70% 50% at 15% 0%, rgba(219, 234, 254, 0.55), transparent 65%),
+        radial-gradient(60% 45% at 90% 10%, rgba(241, 245, 249, 0.9), transparent 70%);
       --surface: #ffffff;
-      --surface-2: #e9eff8;
-      --nav-bg: rgba(255, 255, 255, 0.86);
+      --surface-2: #f4f6fa;
+      --nav-bg: rgba(255, 255, 255, 0.94);
       --border: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(37, 99, 235, 0.28);
+      --border-strong: rgba(37, 99, 235, 0.35);
       --text: #0f172a;
-      --muted: #526277;
+      --muted: #475569;
       --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.1);
-      --btn-bg: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --btn-bg: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
       --btn-text: #ffffff;
-      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
-      --blur: blur(0px);
+      --shadow: 0 14px 38px rgba(15, 23, 42, 0.07);
+      --blur: none;
       --orb-opacity: 0;
     }
 
+    html[data-chudo-theme="glass"],
     body[data-chudo-theme="glass"] {
-      --bg: #080d1f;
+      color-scheme: dark;
+      --bg: #0b1224;
       --bg-layer:
-        radial-gradient(65% 55% at 15% 10%, rgba(56, 189, 248, 0.28), transparent 68%),
-        radial-gradient(55% 50% at 85% 22%, rgba(168, 85, 247, 0.28), transparent 68%),
-        radial-gradient(60% 50% at 50% 90%, rgba(236, 72, 153, 0.18), transparent 70%);
-      --surface: rgba(255, 255, 255, 0.08);
-      --surface-2: rgba(255, 255, 255, 0.14);
-      --nav-bg: rgba(255, 255, 255, 0.1);
-      --border: rgba(255, 255, 255, 0.24);
-      --border-strong: rgba(255, 255, 255, 0.48);
+        radial-gradient(55% 45% at 12% 14%, rgba(56, 189, 248, 0.52), transparent 65%),
+        radial-gradient(50% 45% at 88% 18%, rgba(168, 85, 247, 0.5), transparent 65%),
+        radial-gradient(55% 45% at 50% 62%, rgba(14, 165, 233, 0.35), transparent 65%),
+        radial-gradient(55% 45% at 78% 92%, rgba(236, 72, 153, 0.36), transparent 68%);
+      --surface: linear-gradient(145deg, rgba(255, 255, 255, 0.19) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.12) 100%);
+      --surface-2: linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
+      --nav-bg: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.34);
+      --border-strong: rgba(255, 255, 255, 0.65);
       --text: #ffffff;
-      --muted: #dbeafe;
-      --accent: #7dd3fc;
+      --muted: rgba(240, 249, 255, 0.86);
+      --accent: #e0f2fe;
       --accent-soft: rgba(255, 255, 255, 0.16);
-      --btn-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(186, 230, 253, 0.88) 100%);
-      --btn-text: #081226;
-      --shadow: 0 24px 60px rgba(4, 9, 26, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      --blur: blur(22px) saturate(165%);
+      --btn-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(186, 230, 253, 0.26) 100%);
+      --btn-text: #ffffff;
+      --shadow:
+        0 24px 60px rgba(3, 8, 26, 0.48),
+        inset 0 1px 1px rgba(255, 255, 255, 0.6),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.15);
+      --blur: blur(28px) saturate(190%) brightness(1.06);
       --orb-opacity: 1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background-color: var(--bg); }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -124,21 +136,56 @@
     }
 
     .glass-orb.one {
-      width: 440px; height: 440px;
-      top: -80px; left: -60px;
-      background: rgba(56, 189, 248, 0.42);
+      width: 520px; height: 520px;
+      top: -100px; left: -80px;
+      background: rgba(56, 189, 248, 0.58);
     }
 
     .glass-orb.two {
-      width: 480px; height: 480px;
-      top: 25%; right: -100px;
-      background: rgba(168, 85, 247, 0.38);
+      width: 560px; height: 560px;
+      top: 18%; right: -120px;
+      background: rgba(168, 85, 247, 0.54);
     }
 
     .glass-orb.three {
-      width: 420px; height: 420px;
-      bottom: -100px; left: 30%;
-      background: rgba(244, 114, 182, 0.28);
+      width: 500px; height: 500px;
+      bottom: -110px; left: 26%;
+      background: rgba(236, 72, 153, 0.42);
+    }
+
+    body[data-chudo-theme="glass"] .btn-primary {
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    body[data-chudo-theme="glass"] .theme-choice-btn.active {
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    body[data-chudo-theme="light"] .theme-choice-btn {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+    }
+
+    body[data-chudo-theme="light"] .theme-choice-btn.active {
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    body[data-chudo-theme="light"] .lang-menu,
+    body[data-chudo-theme="light"] .lightbox-box {
+      background: #ffffff;
+    }
+
+    body[data-chudo-theme="glass"] .lightbox-box {
+      background: rgba(18, 28, 56, 0.72);
     }
 
     .container {
@@ -672,6 +719,8 @@
       max-width: 440px;
       background: var(--surface);
       border: 1px solid var(--border-strong);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
       border-radius: 30px;
       padding: 22px;
       box-shadow: var(--shadow);
@@ -756,19 +805,6 @@
       </div>
 
       <div class="topbar-controls">
-        <!-- Видный переключатель 3 тем прямо в шапке -->
-        <div class="theme-segmented" role="group" aria-label="Тема ChudoOS">
-          <button class="theme-seg-btn" data-set-chudo-theme="light">
-            <span>☀️</span><span class="t-label" data-i18n="themeLight">Белая тема</span>
-          </button>
-          <button class="theme-seg-btn" data-set-chudo-theme="dark">
-            <span>🌑</span><span class="t-label" data-i18n="themeDark">Чёрная тема</span>
-          </button>
-          <button class="theme-seg-btn active" data-set-chudo-theme="glass">
-            <span>🪟</span><span class="t-label" data-i18n="themeGlass">Тема со стеклом</span>
-          </button>
-        </div>
-
         <!-- Переключатель 6 языков -->
         <div class="lang-switcher" id="langSwitcher">
           <button class="lang-pill-btn" id="langToggle" aria-label="Выбрать язык">
@@ -843,12 +879,6 @@
           <span class="badge-pill" id="activeThemePill">🪟 Тема со стеклом</span>
           <h2 data-i18n="galleryTitle">Скриншоты интерфейса</h2>
           <p data-i18n="gallerySubtitle">Нажмите на любой скриншот, чтобы открыть его крупнее.</p>
-        </div>
-
-        <div class="theme-segmented">
-          <button class="theme-seg-btn" data-set-chudo-theme="light">☀️ <span data-i18n="themeLight">Белая тема</span></button>
-          <button class="theme-seg-btn" data-set-chudo-theme="dark">🌑 <span data-i18n="themeDark">Чёрная тема</span></button>
-          <button class="theme-seg-btn active" data-set-chudo-theme="glass">🪟 <span data-i18n="themeGlass">Тема со стеклом</span></button>
         </div>
       </div>
 
@@ -1063,7 +1093,7 @@
         themeLight: "Белая тема", themeDark: "Чёрная тема", themeGlass: "Тема со стеклом",
         themeLightFull: "☀️ Белая тема", themeDarkFull: "🌑 Чёрная тема", themeGlassFull: "🪟 Тема со стеклом",
         heroBadge: "ChudoOS • Android iOS Launcher",
-        heroDesc: "Отдельная витрина проекта ChudoOS: интерфейс и функции iOS для Android в трёх стилях оформления. Переключите тему справа или сверху — изменится и стиль страницы, и все скриншоты ниже.",
+        heroDesc: "Отдельная витрина проекта ChudoOS: интерфейс и функции iOS для Android в трёх стилях оформления. Выберите тему справа — изменится и стиль страницы, и все скриншоты ниже.",
         btnScreens: "Смотреть скриншоты ↓", btnTelegram: "Telegram ↗", btnNews: "Новости 99SQ",
         themeBoxTitle: "Стиль и скриншоты",
         themeBoxDesc: "Выберите режим оформления — галерея ниже сразу покажет скриншоты из папки chudoos/ для выбранной темы.",
@@ -1084,7 +1114,7 @@
         themeLight: "Біла тема", themeDark: "Чорна тема", themeGlass: "Тема зі склом",
         themeLightFull: "☀️ Біла тема", themeDarkFull: "🌑 Чорна тема", themeGlassFull: "🪟 Тема зі склом",
         heroBadge: "ChudoOS • Android iOS Launcher",
-        heroDesc: "Окрема вітрина проєкту ChudoOS: інтерфейс і функції iOS для Android у трьох стилях оформлення. Перемкніть тему праворуч або зверху — зміниться і стиль сторінки, і всі скріншоти нижче.",
+        heroDesc: "Окрема вітрина проєкту ChudoOS: інтерфейс і функції iOS для Android у трьох стилях оформлення. Оберіть тему праворуч — зміниться і стиль сторінки, і всі скріншоти нижче.",
         btnScreens: "Дивитись скріншоти ↓", btnTelegram: "Telegram ↗", btnNews: "Новини 99SQ",
         themeBoxTitle: "Стиль і скріншоти",
         themeBoxDesc: "Оберіть режим оформлення — галерея нижче одразу покаже скріншоти з папки chudoos/ для вибраної теми.",
@@ -1105,7 +1135,7 @@
         themeLight: "Light Theme", themeDark: "Dark Theme", themeGlass: "Glass Theme",
         themeLightFull: "☀️ Light Theme", themeDarkFull: "🌑 Dark Theme", themeGlassFull: "🪟 Glass Theme",
         heroBadge: "ChudoOS • Android iOS Launcher",
-        heroDesc: "Dedicated showcase for ChudoOS: iOS interface and features on Android in three visual styles. Switch the theme on the top or right — both the page style and all screenshots below update instantly.",
+        heroDesc: "Dedicated showcase for ChudoOS: iOS interface and features on Android in three visual styles. Choose a theme on the right — both the page style and all screenshots below update instantly.",
         btnScreens: "View Screenshots ↓", btnTelegram: "Telegram ↗", btnNews: "99SQ News",
         themeBoxTitle: "Style & Screenshots",
         themeBoxDesc: "Choose an appearance mode — the gallery below loads matching screenshots from the chudoos/ folder.",
@@ -1261,8 +1291,14 @@
 
     function applyChudoTheme(theme) {
       currentTheme = THEME_META[theme] ? theme : "glass";
+      document.documentElement.dataset.chudoTheme = currentTheme;
       document.body.dataset.chudoTheme = currentTheme;
       localStorage.setItem("99sq_chudo_theme", currentTheme);
+
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeColorMeta) {
+        themeColorMeta.content = currentTheme === "light" ? "#ffffff" : (currentTheme === "dark" ? "#050608" : "#0b1224");
+      }
 
       document.querySelectorAll("[data-set-chudo-theme]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.setChudoTheme === currentTheme);
